@@ -14356,7 +14356,8 @@ paths:
         Get Survey Usage by Channel API provides usage data per channel (email and
         SMS) for one or more surveys, including the number of survey requests sent,
         opened, clicked and completed. For each survey, metrics are returned in
-        total as well as broken down by channel for the given date range.
+        total as well as broken down by channel for the given date range. Results
+        can optionally be narrowed down to a single channel or to a single contact.
       tags:
       - Survey
       parameters:
@@ -14406,20 +14407,42 @@ paths:
           application/json:
             schema:
               type: object
+              required:
+              - surveyIds
+              - startDate
+              - endDate
               properties:
                 surveyIds:
                   type: array
                   description: List of Survey Ids for which usage data is required.
+                    Accepts 1 to 50 survey ids. Duplicate ids are ignored.
+                  minItems: 1
+                  maxItems: 50
                   items:
                     type: integer
                 startDate:
                   type: string
-                  description: Start date for filtering in ISO 8601 format
-                    (`yyyy-MM-dd`).
+                  description: Start date for filtering in `yyyy-MM-dd` format
+                    (inclusive), interpreted in the time zone given by the
+                    `time-zone-id` header.
                 endDate:
                   type: string
-                  description: End date for filtering in ISO 8601 format
-                    (`yyyy-MM-dd`).
+                  description: End date for filtering in `yyyy-MM-dd` format
+                    (inclusive). The date range can span up to 731 days (about
+                    2 years).
+                channel:
+                  type: string
+                  description: Channel to return usage data for. Use `text` as an
+                    alias of `sms`. If omitted, usage data for both channels (email
+                    and sms) is returned.
+                  enum:
+                  - email
+                  - sms
+                  - text
+                contactId:
+                  type: integer
+                  description: Id of the Customer. When provided, the report is
+                    limited to that contact.
               example:
                 surveyIds:
                 - 65348
@@ -14455,12 +14478,14 @@ paths:
                           description: Id of the Survey.
                         total:
                           description: Usage metrics of the survey aggregated across
-                            all channels.
+                            the channels included in the response.
                           allOf:
                           - "$ref": "#/components/schemas/SurveyUsageChannelMetrics"
                         channels:
                           type: array
                           description: Usage metrics of the survey for each channel.
+                            Only the requested channel is returned when the
+                            `channel` filter is used.
                           items:
                             type: object
                             properties:
