@@ -14467,6 +14467,15 @@ paths:
                   endDate:
                     type: string
                     description: End date of the requested period.
+                  channel:
+                    type: string
+                    description: Channel the usage data is filtered by, as passed
+                      in the request. Returned only when `channel` is passed in
+                      the request.
+                  contactId:
+                    type: integer
+                    description: Id of the Customer the usage data is limited to.
+                      Returned only when `contactId` is passed in the request.
                   surveys:
                     type: array
                     description: Usage data for each of the requested surveys.
@@ -39739,7 +39748,8 @@ components:
       properties:
         requestSent:
           type: integer
-          description: Number of survey requests sent.
+          description: Number of survey requests sent. Only requests that were
+            delivered are counted.
         opened:
           type: integer
           description: Number of survey requests opened by customers.
