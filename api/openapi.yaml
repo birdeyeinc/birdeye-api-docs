@@ -14348,6 +14348,204 @@ paths:
                   value:
                     code: 89
                     message: Rate limit exceeded
+  "/v1/survey/usage/by-channel":
+    post:
+      summary: Get Survey Usage by Channel
+      operationId: getSurveyUsageByChannel
+      description: >-
+        Get Survey Usage by Channel API provides usage data per channel (email and
+        SMS) for one or more surveys, including the number of survey requests sent,
+        opened, clicked and completed. For each survey, metrics are returned in
+        total as well as broken down by channel for the given date range.
+      tags:
+      - Survey
+      parameters:
+      - name: x-business-number
+        in: header
+        description: The Business Number of the Enterprise.
+        required: true
+        example: '166255873971050'
+        schema:
+          type: string
+      - name: time-zone-id
+        in: header
+        description: Timezone ID for date filtering. Defaults to UTC.
+        required: false
+        example: UTC
+        schema:
+          type: string
+          default: UTC
+      - name: x-api-key
+        in: header
+        description: e.g. [Required] Partner specific API key provided by Birdeye
+          for data exchange.
+        required: true
+        example: "[Required] Partner specific API key provided by Birdeye for data
+          exchange."
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Media type of the JSON request body.
+        required: false
+        example: application/json
+        schema:
+          type: string
+          default: application/json
+      - name: Accept
+        in: header
+        description: e.g. application/json
+        required: false
+        example: application/json
+        schema:
+          type: string
+          default: application/json
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                surveyIds:
+                  type: array
+                  description: List of Survey Ids for which usage data is required.
+                  items:
+                    type: integer
+                startDate:
+                  type: string
+                  description: Start date for filtering in ISO 8601 format
+                    (`yyyy-MM-dd`).
+                endDate:
+                  type: string
+                  description: End date for filtering in ISO 8601 format
+                    (`yyyy-MM-dd`).
+              example:
+                surveyIds:
+                - 65348
+                startDate: '2026-01-01'
+                endDate: '2026-12-31'
+            example:
+              surveyIds:
+              - 65348
+              startDate: '2026-01-01'
+              endDate: '2026-12-31'
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  startDate:
+                    type: string
+                    description: Start date of the requested period.
+                  endDate:
+                    type: string
+                    description: End date of the requested period.
+                  surveys:
+                    type: array
+                    description: Usage data for each of the requested surveys.
+                    items:
+                      type: object
+                      properties:
+                        surveyId:
+                          type: integer
+                          description: Id of the Survey.
+                        total:
+                          description: Usage metrics of the survey aggregated across
+                            all channels.
+                          allOf:
+                          - "$ref": "#/components/schemas/SurveyUsageChannelMetrics"
+                        channels:
+                          type: array
+                          description: Usage metrics of the survey for each channel.
+                          items:
+                            type: object
+                            properties:
+                              channel:
+                                type: string
+                                description: Channel through which the survey requests
+                                  were sent, e.g. `email` or `sms`.
+                              metrics:
+                                description: Usage metrics of the survey for the
+                                  channel.
+                                allOf:
+                                - "$ref": "#/components/schemas/SurveyUsageChannelMetrics"
+              example:
+                startDate: '2026-01-01'
+                endDate: '2026-12-31'
+                surveys:
+                - surveyId: 65348
+                  total:
+                    requestSent: 11993
+                    opened: 7678
+                    linkClicked: 931
+                    partiallyCompleted: 87
+                    fullyCompleted: 654
+                    totalResponses: 741
+                  channels:
+                  - channel: email
+                    metrics:
+                      requestSent: 11993
+                      opened: 7678
+                      linkClicked: 931
+                      partiallyCompleted: 87
+                      fullyCompleted: 654
+                      totalResponses: 741
+                  - channel: sms
+                    metrics:
+                      requestSent: 0
+                      opened: 0
+                      linkClicked: 0
+                      partiallyCompleted: 0
+                      fullyCompleted: 0
+                      totalResponses: 0
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1315Model"
+              examples:
+                response:
+                  value:
+                    code: 1315
+                    message: Invalid survey.
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1011Model"
+              examples:
+                response:
+                  value:
+                    code: 1011
+                    message: Business id is invalid
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
   "/v1/survey/business/{business_id}/all":
     get:
       responses:
@@ -39511,6 +39709,28 @@ components:
         dataPresent:
           type: boolean
           description: Indicates whether report data is present.
+    SurveyUsageChannelMetrics:
+      type: object
+      properties:
+        requestSent:
+          type: integer
+          description: Number of survey requests sent.
+        opened:
+          type: integer
+          description: Number of survey requests opened by customers.
+        linkClicked:
+          type: integer
+          description: Number of survey link clicks.
+        partiallyCompleted:
+          type: integer
+          description: Number of survey responses that were partially completed.
+        fullyCompleted:
+          type: integer
+          description: Number of survey responses that were fully completed.
+        totalResponses:
+          type: integer
+          description: Total number of survey responses received (partially
+            completed and fully completed).
     Apiary_getAllSurveys_Response200:
       type: array
       items:
