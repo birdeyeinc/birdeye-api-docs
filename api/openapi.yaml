@@ -14448,11 +14448,15 @@ paths:
                 - 65348
                 startDate: '2026-01-01'
                 endDate: '2026-12-31'
+                channel: email
+                contactId: 1234567
             example:
               surveyIds:
               - 65348
               startDate: '2026-01-01'
               endDate: '2026-12-31'
+              channel: email
+              contactId: 1234567
       responses:
         '200':
           description: OK
@@ -14510,32 +14514,26 @@ paths:
               example:
                 startDate: '2026-01-01'
                 endDate: '2026-12-31'
+                channel: email
+                contactId: 1234567
                 surveys:
                 - surveyId: 65348
                   total:
-                    requestSent: 11993
-                    opened: 7678
-                    linkClicked: 931
-                    partiallyCompleted: 87
-                    fullyCompleted: 654
-                    totalResponses: 741
+                    requestSent: 3
+                    opened: 2
+                    linkClicked: 2
+                    partiallyCompleted: 0
+                    fullyCompleted: 1
+                    totalResponses: 1
                   channels:
                   - channel: email
                     metrics:
-                      requestSent: 11993
-                      opened: 7678
-                      linkClicked: 931
-                      partiallyCompleted: 87
-                      fullyCompleted: 654
-                      totalResponses: 741
-                  - channel: sms
-                    metrics:
-                      requestSent: 0
-                      opened: 0
-                      linkClicked: 0
+                      requestSent: 3
+                      opened: 2
+                      linkClicked: 2
                       partiallyCompleted: 0
-                      fullyCompleted: 0
-                      totalResponses: 0
+                      fullyCompleted: 1
+                      totalResponses: 1
         '400':
           description: Bad Request
           content:
