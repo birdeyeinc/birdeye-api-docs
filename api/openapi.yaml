@@ -28077,6 +28077,1400 @@ paths:
           fetched."
         schema:
           type: string
+  "/v1/listing/reseller/summary":
+    get:
+      summary: Get Reseller Listing Summary
+      operationId: getResellerListingSummary
+      description: >-
+        Get Reseller Listing Summary API returns how many businesses, locations and listing sites the reseller has in Listings. Use a reseller API key.
+      tags:
+      - Listing
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye reseller business number.
+        schema:
+          type: string
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  locationId:
+                    type: integer
+                    description: Business id of the reseller.
+                  accountName:
+                    type: string
+                    description: Name of the reseller.
+                  accountCount:
+                    type: integer
+                    description: Number of businesses under the reseller.
+                  locationsCount:
+                    type: integer
+                    description: Number of locations under the reseller.
+                  sitesCount:
+                    type: integer
+                    description: Number of listing sites.
+                  listingEnabled:
+                    type: integer
+                    description: Listing setting of the reseller.
+                  listingSourceId:
+                    type: integer
+                    description: Listing source id of the reseller.
+                  siteTabs:
+                    type: array
+                    description: Site tabs configured for the reseller.
+                    items:
+                      type: object
+              example:
+                locationId: 1234567
+                accountName: Acme Marketing
+                accountCount: 29
+                locationsCount: 44
+                sitesCount: 52
+                listingEnabled: 0
+                listingSourceId: 8
+                siteTabs: []
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/listing/reseller/businesses":
+    post:
+      summary: Get Reseller Listing Status By Business
+      operationId: getResellerListingStatusByBusiness
+      description: >-
+        Get Reseller Listing Status By Business API returns listing sync status counts for each business under the reseller. Use a reseller API key.
+      tags:
+      - Listing
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye reseller business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      - name: sindex
+        in: query
+        required: false
+        description: Start index of the first record. Default `0`. Use a multiple of `count`.
+        schema:
+          type: integer
+          default: 0
+      - name: count
+        in: query
+        required: false
+        description: Number of records to return. Default `1000`.
+        schema:
+          type: integer
+          default: 1000
+      - name: sortBy
+        in: query
+        required: false
+        description: Field to sort by. `name` sorts by business name, `l_num` by business number.
+        schema:
+          type: string
+          enum:
+          - name
+          - l_num
+      - name: sortOrder
+        in: query
+        required: false
+        description: Sort order. `0` ascending, `1` descending.
+        schema:
+          type: integer
+          enum:
+          - 0
+          - 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                searchStr:
+                  type: string
+                  description: Search text matched against business names.
+            example:
+              searchStr: ''
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  totalSearches:
+                    type: integer
+                    description: Total number of businesses matching the request.
+                  businessList:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        parentId:
+                          type: integer
+                          description: Business id of the reseller or sub-reseller the business belongs to.
+                        parentName:
+                          type: string
+                          description: Name of the sub-reseller. Not returned when the parent is the reseller itself.
+                        accountId:
+                          type: integer
+                          description: Business id of the business.
+                        accountName:
+                          type: string
+                          description: Name of the business.
+                        accountNumber:
+                          type: integer
+                          description: Business number of the business.
+                        locationsCount:
+                          type: integer
+                          description: Number of locations.
+                        listingsCount:
+                          type: integer
+                          description: Number of listings.
+                        syncedCount:
+                          type: integer
+                          description: Listings in sync.
+                        submittedCount:
+                          type: integer
+                          description: Listings submitted and waiting for the site.
+                        errorsCount:
+                          type: integer
+                          description: Listings that need updates.
+                        optoutCount:
+                          type: integer
+                          description: Listings opted out.
+                        notConnectedCount:
+                          type: integer
+                          description: Listings not connected.
+              example:
+                totalSearches: 29
+                businessList:
+                - parentId: 1234567
+                  accountId: 2345678
+                  accountName: Sunrise Dental
+                  accountNumber: 169876543210123
+                  locationsCount: 2
+                  listingsCount: 46
+                  syncedCount: 30
+                  submittedCount: 10
+                  errorsCount: 4
+                  optoutCount: 0
+                  notConnectedCount: 2
+                - parentId: 1234599
+                  parentName: Acme West
+                  accountId: 2345690
+                  accountName: Harbor Grill
+                  accountNumber: 169876543210456
+                  locationsCount: 1
+                  listingsCount: 23
+                  syncedCount: 0
+                  submittedCount: 0
+                  errorsCount: 23
+                  optoutCount: 0
+                  notConnectedCount: 0
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/listing/reseller/sites":
+    post:
+      summary: Get Reseller Listing Status By Site
+      operationId: getResellerListingStatusBySite
+      description: >-
+        Get Reseller Listing Status By Site API returns listing sync status counts for each listing site (Google, Facebook, Bing, Apple and others) across all businesses under the reseller. Use a reseller API key.
+      tags:
+      - Listing
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye reseller business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      - name: sindex
+        in: query
+        required: false
+        description: Start index of the first record. Default `0`. Use a multiple of `count`.
+        schema:
+          type: integer
+          default: 0
+      - name: count
+        in: query
+        required: false
+        description: Number of records to return. Default `1000`.
+        schema:
+          type: integer
+          default: 1000
+      - name: sortBy
+        in: query
+        required: false
+        description: Field to sort by. When omitted, sites are returned in the default site order.
+        schema:
+          type: string
+          enum:
+          - syncCount
+      - name: sortOrder
+        in: query
+        required: false
+        description: Sort order. `0` ascending, `1` descending.
+        schema:
+          type: integer
+          enum:
+          - 0
+          - 1
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                sitesIds:
+                  type: array
+                  description: Ids of the listing sites to include. Use the `sourceId` values from this API. Send `[]` for all sites.
+                  items:
+                    type: integer
+                searchStr:
+                  type: string
+                  description: Search text matched against site names.
+            example:
+              sitesIds:
+              - 2
+              - 110
+              searchStr: ''
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  totalSearches:
+                    type: integer
+                    description: Total number of sites matching the request.
+                  showCTA:
+                    type: boolean
+                    description: Whether the dashboard shows a call to action for the reseller.
+                  siteList:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        sourceId:
+                          type: integer
+                          description: Id of the listing site.
+                        sourceName:
+                          type: string
+                          description: Name of the listing site.
+                        totalCount:
+                          type: integer
+                          description: Number of listings on the site.
+                        syncCount:
+                          type: integer
+                          description: Listings in sync. Used when sorting by `syncCount`.
+                        syncedCount:
+                          type: integer
+                          description: Listings synced.
+                        submittedCount:
+                          type: integer
+                          description: Listings submitted and waiting for the site.
+                        errorsCount:
+                          type: integer
+                          description: Listings that need updates.
+                        optoutCount:
+                          type: integer
+                          description: Listings opted out.
+                        notConnectedCount:
+                          type: integer
+                          description: Listings not connected.
+              example:
+                totalSearches: 2
+                showCTA: false
+                siteList:
+                - sourceId: 2
+                  sourceName: Google
+                  totalCount: 41
+                  syncCount: 12
+                  syncedCount: 12
+                  submittedCount: 20
+                  errorsCount: 5
+                  optoutCount: 0
+                  notConnectedCount: 4
+                - sourceId: 110
+                  sourceName: Facebook
+                  totalCount: 41
+                  syncCount: 9
+                  syncedCount: 9
+                  submittedCount: 0
+                  errorsCount: 0
+                  optoutCount: 0
+                  notConnectedCount: 32
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/listing/recommendations":
+    post:
+      summary: Get Listing Recommendations
+      operationId: getListingRecommendations
+      description: >-
+        Get Listing Recommendations API returns AI recommendations for listing fields, such as descriptions, photos and Q&A, with their expected impact on search ranking.
+      tags:
+      - Listing
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      - name: sindex
+        in: query
+        required: false
+        description: Start index of the first record. Default `0`. Use a multiple of `count`.
+        schema:
+          type: integer
+          default: 0
+      - name: count
+        in: query
+        required: false
+        description: Number of records to return. Default `1000`.
+        schema:
+          type: integer
+          default: 1000
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account.
+                  items:
+                    type: integer
+                recommendationStatus:
+                  type: string
+                  description: Status of the recommendations to return.
+                  enum:
+                  - PENDING
+                  - ACCEPTED
+                  - REJECTED
+                sortedBy:
+                  type: string
+                  description: Field to sort by.
+                  enum:
+                  - ranking_impact
+                  - updated_on
+                sortOrder:
+                  type: integer
+                  description: Sort order. `0` ascending, `1` descending.
+                rankingImpact:
+                  type: array
+                  description: Ranking impact filter, e.g. `high`, `medium`, `low`. Send `[]` for all.
+                  items:
+                    type: string
+                fieldIds:
+                  type: array
+                  description: Listing field filter. Send `[]` for all.
+                  items:
+                    type: integer
+            example:
+              businessNumbers:
+              - 169876543210123
+              recommendationStatus: PENDING
+              sortedBy: ranking_impact
+              sortOrder: 0
+              rankingImpact: []
+              fieldIds: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  size:
+                    type: integer
+                    description: Number of recommendations matching the request.
+                  recommendations:
+                    type: array
+                    items:
+                      type: object
+                      properties:
+                        valueId:
+                          type: string
+                          description: Id of the recommendation.
+                        field:
+                          type: string
+                          description: Listing field the recommendation is for, e.g. `shortDescription` or `photos`.
+                        value:
+                          type: string
+                          description: Recommended value.
+                        qnA:
+                          type: object
+                          description: Recommended question and answer, for Q&A recommendations.
+                        rankingImpact:
+                          type: string
+                          description: Expected impact on search ranking, e.g. `high`, `medium` or `low`.
+                        rankingImpactDesc:
+                          type: string
+                          description: Why the recommendation helps.
+                        clusteredKeywords:
+                          type: array
+                          description: Search keywords the recommendation targets.
+                          items:
+                            type: string
+                        potentialReach:
+                          type: integer
+                          description: Estimated searches the recommendation can reach.
+                        locationCount:
+                          type: integer
+                          description: Number of locations the recommendation applies to.
+                        recommendationStatus:
+                          type: string
+                          description: Status of the recommendation.
+                          enum:
+                          - PENDING
+                          - ACCEPTED
+                          - REJECTED
+                        feedbackGiven:
+                          type: boolean
+                          description: Whether feedback was given on the recommendation.
+                        updatedOn:
+                          type: string
+                          description: Date the recommendation was last updated.
+                        updatedBy:
+                          type: string
+                          description: Name of the user who last updated the recommendation.
+              example:
+                size: 1
+                recommendations:
+                - valueId: 64f1c2a9e4b0a1b2c3d4e5f6
+                  field: shortDescription
+                  value: Family-run dental clinic in Springfield offering cleanings, implants and emergency care.
+                  qnA: {}
+                  rankingImpact: low
+                  rankingImpactDesc: Adding "emergency dentist" and "dental implants" helps people looking for urgent care find you.
+                  clusteredKeywords:
+                  - emergency dentist
+                  - dental implants
+                  potentialReach: 0
+                  locationCount: 1
+                  recommendationStatus: PENDING
+                  feedbackGiven: false
+                  updatedOn: May 16, 2026
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/listing/recommendations/count":
+    post:
+      summary: Get Listing Recommendations Count
+      operationId: getListingRecommendationsCount
+      description: >-
+        Get Listing Recommendations Count API returns how many listing recommendations are pending, accepted and rejected.
+      tags:
+      - Listing
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account.
+                  items:
+                    type: integer
+                rankingImpact:
+                  type: array
+                  description: Ranking impact filter, e.g. `high`, `medium`, `low`. Send `[]` for all.
+                  items:
+                    type: string
+                fieldIds:
+                  type: array
+                  description: Listing field filter. Send `[]` for all.
+                  items:
+                    type: integer
+            example:
+              businessNumbers:
+              - 169876543210123
+              rankingImpact: []
+              fieldIds: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  pendingCount:
+                    type: integer
+                    description: Recommendations waiting for review.
+                  acceptedCount:
+                    type: integer
+                    description: Recommendations accepted.
+                  rejectedCount:
+                    type: integer
+                    description: Recommendations rejected.
+              example:
+                pendingCount: 2
+                acceptedCount: 5
+                rejectedCount: 1
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/listing/google-suggestions":
+    post:
+      summary: Get Google Suggestions
+      operationId: getGoogleSuggestions
+      description: >-
+        Get Google Suggestions API returns edits that Google suggested for the business profile, such as a new phone number or hours, so you can see when Google tries to change listing data.
+      tags:
+      - Listing
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      - name: sindex
+        in: query
+        required: false
+        description: Start index of the first record. Default `0`.
+        schema:
+          type: integer
+          default: 0
+      - name: count
+        in: query
+        required: false
+        description: Number of records to return. Default `1000`.
+        schema:
+          type: integer
+          default: 1000
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account.
+                  items:
+                    type: integer
+                suggestionStatus:
+                  type: string
+                  description: Status of the suggestions to return.
+                  enum:
+                  - PENDING_REVIEW
+                  - APPROVED
+                  - REJECTED
+                sortBy:
+                  type: string
+                  description: Field to sort by.
+                  enum:
+                  - LAST_UPDATED
+                sortOrder:
+                  type: string
+                  description: Sort order. `0` ascending, `1` descending.
+                fields:
+                  type: array
+                  description: Listing field filter. Send `[]` for all.
+                  items:
+                    type: string
+                searchText:
+                  type: string
+                  description: Search text matched against location names.
+                startDate:
+                  type: string
+                  description: Start date in `MM/dd/YYYY` format. When omitted, all records are included.
+                endDate:
+                  type: string
+                  description: End date in `MM/dd/YYYY` format.
+            example:
+              businessNumbers:
+              - 169876543210123
+              suggestionStatus: PENDING_REVIEW
+              sortBy: LAST_UPDATED
+              sortOrder: '1'
+              fields: []
+              searchText: ''
+              startDate: 10/01/2026
+              endDate: 11/30/2026
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  totalCount:
+                    type: integer
+                    description: Number of suggestions matching the request.
+                  listOfSuggestions:
+                    type: array
+                    description: Suggested edits, newest first by default.
+                    items:
+                      type: object
+              example:
+                totalCount: 0
+                listOfSuggestions: []
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/listing/google-suggestions/count":
+    post:
+      summary: Get Google Suggestions Count
+      operationId: getGoogleSuggestionsCount
+      description: >-
+        Get Google Suggestions Count API returns how many Google-suggested edits are pending, approved and rejected.
+      tags:
+      - Listing
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account.
+                  items:
+                    type: integer
+                fields:
+                  type: array
+                  description: Listing field filter. Send `[]` for all.
+                  items:
+                    type: string
+                searchText:
+                  type: string
+                  description: Search text matched against location names.
+                startDate:
+                  type: string
+                  description: Start date in `MM/dd/YYYY` format. When omitted, all records are included.
+                endDate:
+                  type: string
+                  description: End date in `MM/dd/YYYY` format.
+            example:
+              businessNumbers:
+              - 169876543210123
+              fields: []
+              searchText: ''
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total:
+                    type: integer
+                    description: Total suggestions.
+                  pending:
+                    type: integer
+                    description: Suggestions waiting for review.
+                  approved:
+                    type: integer
+                    description: Suggestions approved.
+                  rejected:
+                    type: integer
+                    description: Suggestions rejected.
+              example:
+                total: 7
+                pending: 2
+                approved: 4
+                rejected: 1
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/listing/duplicates":
+    post:
+      summary: Get Duplicate Listings
+      operationId: getDuplicateListings
+      description: >-
+        Get Duplicate Listings API returns duplicate listings found for the business locations, by suppression status.
+      tags:
+      - Listing
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      - name: sindex
+        in: query
+        required: false
+        description: Start index of the first record. Default `0`.
+        schema:
+          type: integer
+          default: 0
+      - name: count
+        in: query
+        required: false
+        description: Number of records to return. Default `1000`.
+        schema:
+          type: integer
+          default: 1000
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account.
+                  items:
+                    type: integer
+                suppressionStatus:
+                  type: array
+                  description: Suppression statuses of the duplicates to return.
+                  items:
+                    type: string
+                    enum:
+                    - POSSIBLE_DUPLICATE
+                    - PROCESSING_SUPPRESSION
+                    - FAILED_SUPPRESSION
+                    - SUPPRESSED
+                sortby:
+                  type: string
+                  description: Field to sort by.
+                  enum:
+                  - location
+                sortOrder:
+                  type: integer
+                  description: Sort order. `0` ascending, `1` descending.
+                isBulkAction:
+                  type: boolean
+                  description: Send `false`.
+                siteIds:
+                  type: array
+                  description: Ids of the listing sites to include, e.g. `2` for Google. Send `[]` for all sites.
+                  items:
+                    type: integer
+                searchStr:
+                  type: string
+                  description: Search text matched against location names.
+                startDate:
+                  type: string
+                  description: Start date in `MM/dd/YYYY` format. When omitted, all records are included.
+                endDate:
+                  type: string
+                  description: End date in `MM/dd/YYYY` format.
+            example:
+              businessNumbers:
+              - 169876543210123
+              suppressionStatus:
+              - POSSIBLE_DUPLICATE
+              sortby: location
+              sortOrder: 0
+              isBulkAction: false
+              siteIds: []
+              searchStr: ''
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                description: Duplicate listings grouped by location. An empty object is returned when there are no duplicates.
+              example:
+                {}
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/listing/duplicates/count":
+    post:
+      summary: Get Duplicate Listings Count
+      operationId: getDuplicateListingsCount
+      description: >-
+        Get Duplicate Listings Count API returns how many duplicate listings are possible duplicates, being suppressed, failed to suppress or suppressed.
+      tags:
+      - Listing
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account.
+                  items:
+                    type: integer
+                siteIds:
+                  type: array
+                  description: Ids of the listing sites to include, e.g. `2` for Google. Send `[]` for all sites.
+                  items:
+                    type: integer
+                searchStr:
+                  type: string
+                  description: Search text matched against location names.
+                startDate:
+                  type: string
+                  description: Start date in `MM/dd/YYYY` format. When omitted, all records are included.
+                endDate:
+                  type: string
+                  description: End date in `MM/dd/YYYY` format.
+            example:
+              businessNumbers:
+              - 169876543210123
+              siteIds: []
+              searchStr: ''
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  totalDuplicates:
+                    type: integer
+                    description: Total duplicate listings.
+                  possibleDuplicates:
+                    type: integer
+                    description: Possible duplicates waiting for review.
+                  processingSuppression:
+                    type: integer
+                    description: Duplicates being suppressed.
+                  failedSuppression:
+                    type: integer
+                    description: Duplicates that failed to suppress.
+                  suppressedCount:
+                    type: integer
+                    description: Duplicates suppressed.
+              example:
+                totalDuplicates: 6
+                possibleDuplicates: 3
+                processingSuppression: 1
+                failedSuppression: 0
+                suppressedCount: 2
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/listing/connection-status/{channel}":
+    post:
+      summary: Get Listing Connection Status
+      operationId: getListingConnectionStatus
+      description: >-
+        Get Listing Connection Status API returns how many of the business locations are not connected to the given channel.
+      tags:
+      - Listing
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      - name: channel
+        in: path
+        required: true
+        description: Channel to check, e.g. `gmb` for Google.
+        schema:
+          type: string
+          example: gmb
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account.
+                  items:
+                    type: integer
+            example:
+              businessNumbers:
+              - 169876543210123
+              - 169876543210456
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  totalLocations:
+                    type: integer
+                    description: Number of locations checked.
+                  unmapped:
+                    type: integer
+                    description: Locations not connected to the channel.
+              example:
+                totalLocations: 2
+                unmapped: 1
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
   "/v1/listing/public/product/setup/googleMerchant":
     post:
       responses:

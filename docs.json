@@ -618,7 +618,17 @@
                   "api/listing/get-google-keywords-count",
                   "api/listing/deactivate-listing",
                   "api/listing/retrieve-menu-details",
-                  "api/listing/get-hotel-attributes"
+                  "api/listing/get-hotel-attributes",
+                  "api/listing/get-reseller-listing-summary",
+                  "api/listing/get-reseller-listing-status-by-business",
+                  "api/listing/get-reseller-listing-status-by-site",
+                  "api/listing/get-listing-recommendations",
+                  "api/listing/get-listing-recommendations-count",
+                  "api/listing/get-google-suggestions",
+                  "api/listing/get-google-suggestions-count",
+                  "api/listing/get-duplicate-listings",
+                  "api/listing/get-duplicate-listings-count",
+                  "api/listing/get-listing-connection-status"
                 ],
                 "icon": "map-pin"
               },
