@@ -22,7 +22,7 @@ Updates an existing product on the business's Google Merchant profile. All requi
 | `productId` | string | Yes | — | Unique identifier of the product to update. Use [`get_product_listing_list`](/mcp/tools/listings/get-product-listing-list) with a title search if unknown |
 | `title` | string | Yes | — | Product title displayed on Google Merchant |
 | `imageLink` | string | Yes | — | Publicly accessible URL of the main product image |
-| `googleProductCategoryId` | string | Yes | — | Google product taxonomy ID. Use [`get_product_listing_options`](/mcp/tools/listings/get-product-listing-options) to look up valid IDs |
+| `googleProductCategoryId` | string | Yes | — | Google product taxonomy ID. Use `get_product_listing_options` to look up valid IDs |
 | `price` | object | Yes | — | Price object: `{ "amount": "1500.00", "currencyCode": "USD" }` |
 | `status` | string | Yes | — | `"PUBLISH"` (live) or `"DRAFT"` (saved, not published) |
 | `businessNumbers` | list[integer] | No | All locations | Enterprise location numbers to apply the update to |
@@ -38,7 +38,7 @@ Updates an existing product on the business's Google Merchant profile. All requi
 | Field | Type | Required | Description |
 |---|---|---|---|
 | `amount` | string | Yes | Price as a decimal string, e.g. `"1500.00"` |
-| `currencyCode` | string | Yes | ISO 4217 currency code, e.g. `"USD"`. Use [`get_product_listing_options`](/mcp/tools/listings/get-product-listing-options) with `actions=["PRODUCT_CURRENCY"]` for supported codes |
+| `currencyCode` | string | Yes | ISO 4217 currency code, e.g. `"USD"`. Use `get_product_listing_options` with `actions=["PRODUCT_CURRENCY"]` for supported codes |
 
 ## Example Usage
 
@@ -59,4 +59,4 @@ Update the title and description of our 'Teeth Whitening' product.
 - If the user provides a product name instead of a `productId`, call [`get_product_listing_list`](/mcp/tools/listings/get-product-listing-list) with the name as `search`, present results, and confirm the correct product.
 - This is a full replacement — always fetch the current product data first and carry forward any fields the user isn't explicitly changing.
 - `status` must be exactly `"PUBLISH"` or `"DRAFT"`.
-- If the user doesn't know the Google product category ID, call [`get_product_listing_options`](/mcp/tools/listings/get-product-listing-options) with `actions=["PRODUCT_GOOGLE_CATEGORY"]`.
+- If the user doesn't know the Google product category ID, call `get_product_listing_options` with `actions=["PRODUCT_GOOGLE_CATEGORY"]`.
