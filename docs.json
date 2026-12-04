@@ -423,7 +423,18 @@
                   "api/report/qr-scan-count-over-time",
                   "api/report/listing-profile-completeness-by-site",
                   "api/report/social-audience-growth",
-                  "api/report/inbox-active-conversations-over-time"
+                  "api/report/inbox-active-conversations-over-time",
+                  "api/report/social-location-insights-by-location",
+                  "api/report/social-top-posts-by-location",
+                  "api/report/social-engagement-rate",
+                  "api/report/social-video-views",
+                  "api/report/review-response-time-distribution",
+                  "api/report/responded-review-distribution",
+                  "api/report/review-response-rate-distribution",
+                  "api/report/review-tags-over-time",
+                  "api/report/review-tags-by-count",
+                  "api/report/leaderboard-reviews-requested",
+                  "api/report/qr-code-clicks-by-source"
                 ],
                 "icon": "chart-bar"
               },
@@ -466,7 +477,13 @@
                   "api/social/track-social-post",
                   "api/social/social-open-url-performance-report",
                   "api/social/upload-social-media",
-                  "api/social/track-social-media-upload"
+                  "api/social/track-social-media-upload",
+                  "api/social/get-social-drafts",
+                  "api/social/get-social-approvals",
+                  "api/social/get-failed-social-posts",
+                  "api/social/get-best-times-to-post",
+                  "api/social/get-best-times-to-post-per-week",
+                  "api/social/get-social-channels-by-location"
                 ],
                 "icon": "share-nodes"
               },

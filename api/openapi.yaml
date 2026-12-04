@@ -13290,6 +13290,2533 @@ paths:
                   value:
                     code: 89
                     message: Rate limit exceeded
+  "/v1/reports/social/location-insights-by-location/location-insights":
+    post:
+      summary: Social Location Insights By Location
+      operationId: getSocialLocationInsightsByLocation
+      description: Social Location Insights By Location API returns social reach, engagement and audience numbers for each location in the selected period.
+      tags:
+      - Report
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      - name: sindex
+        in: query
+        required: false
+        description: Start index of the first record. Default `0`.
+        schema:
+          type: integer
+          default: 0
+      - name: count
+        in: query
+        required: false
+        description: Number of records to return. Default `1000`.
+        schema:
+          type: integer
+          default: 1000
+      - name: sortBy
+        in: query
+        required: false
+        description: Field to sort by, e.g. `reach`, `impressions`, `engagement`, `publishedPosts`. Default `reach`.
+        schema:
+          type: string
+          default: reach
+      - name: sortOrder
+        in: query
+        required: false
+        description: Sort order. `0` ascending, `1` descending. Default `1`.
+        schema:
+          type: string
+          enum:
+          - '0'
+          - '1'
+          default: '1'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                startDate:
+                  type: string
+                  description: Start date in `MM/dd/YYYY` format.
+                endDate:
+                  type: string
+                  description: End date in `MM/dd/YYYY` format.
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  items:
+                    type: integer
+                socialChannels:
+                  type: array
+                  description: Social channels to include, e.g. `facebook`, `instagram`, `linkedin`, `tiktok`.
+                  items:
+                    type: string
+            example:
+              startDate: 11/01/2025
+              endDate: 11/30/2026
+              businessNumbers:
+              - 169876543210123
+              - 169876543210456
+              socialChannels:
+              - facebook
+              - instagram
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  total:
+                    type: integer
+                    description: Number of locations in the report.
+                  dataPoints:
+                    type: array
+                    description: One entry per location.
+                    items:
+                      type: object
+                      properties:
+                        actual:
+                          type: object
+                          description: Numbers for the selected period.
+                          properties:
+                            label:
+                              type: string
+                              description: Location name.
+                            publishedPosts:
+                              type: integer
+                              description: Posts published.
+                            reach:
+                              type: integer
+                              description: Accounts reached.
+                            impressions:
+                              type: integer
+                              description: Post impressions.
+                            engagement:
+                              type: integer
+                              description: Post engagements.
+                            engagementRate:
+                              type: number
+                              description: Engagement rate in percent.
+                            totalAudience:
+                              type: integer
+                              description: Followers at the end of the period.
+                            totalNetAudienceGrowth:
+                              type: integer
+                              description: Net follower change.
+                            likes:
+                              type: integer
+                              description: Likes.
+                            comments:
+                              type: integer
+                              description: Comments.
+                            shares:
+                              type: integer
+                              description: Shares.
+                            postLinkClicks:
+                              type: integer
+                              description: Link clicks.
+                            videoViews:
+                              type: integer
+                              description: Video views.
+                  dataPresent:
+                    type: boolean
+                    description: Whether the report has data.
+              example:
+                total: 2
+                dataPoints:
+                - actual:
+                    label: Sunrise Dental - Springfield
+                    publishedPosts: 18
+                    reach: 12450
+                    impressions: 20310
+                    engagement: 845
+                    engagementRate: 4.16
+                    totalAudience: 3620
+                    totalNetAudienceGrowth: 112
+                    likes: 610
+                    comments: 94
+                    shares: 41
+                    postLinkClicks: 100
+                    videoViews: 1280
+                dataPresent: true
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/reports/social/performance-by-location/location-top-posts":
+    post:
+      summary: Social Top Posts By Location
+      operationId: getSocialTopPostsByLocation
+      description: Social Top Posts By Location API returns the best performing social posts of the selected locations in the selected period.
+      tags:
+      - Report
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      - name: sindex
+        in: query
+        required: false
+        description: Start index of the first record. Default `0`. Use a multiple of `count`.
+        schema:
+          type: integer
+          default: 0
+      - name: count
+        in: query
+        required: false
+        description: Number of records to return. Default `1000`.
+        schema:
+          type: integer
+          default: 1000
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                startDate:
+                  type: string
+                  description: Start date in `MM/dd/YYYY` format.
+                endDate:
+                  type: string
+                  description: End date in `MM/dd/YYYY` format.
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  items:
+                    type: integer
+                socialChannels:
+                  type: array
+                  description: Social channels to include, e.g. `facebook`, `instagram`, `linkedin`, `tiktok`.
+                  items:
+                    type: string
+                fieldSort:
+                  type: string
+                  description: Field to rank the posts by, e.g. `engagement`.
+                order:
+                  type: string
+                  description: Sort order.
+                  enum:
+                  - asc
+                  - desc
+            example:
+              startDate: 11/01/2025
+              endDate: 11/30/2026
+              businessNumbers:
+              - 169876543210123
+              - 169876543210456
+              socialChannels: []
+              fieldSort: engagement
+              order: desc
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  posts:
+                    type: array
+                    description: Top posts.
+                    items:
+                      type: object
+                      properties:
+                        pageId:
+                          type: string
+                          description: Id of the social page.
+                        postId:
+                          type: string
+                          description: Id of the post on the channel.
+                        postUrl:
+                          type: string
+                          description: Link to the post.
+                        channel:
+                          type: string
+                          description: Social channel.
+                        postText:
+                          type: string
+                          description: Text of the post.
+                        imageUrls:
+                          type: array
+                          description: Image URLs.
+                          items:
+                            type: string
+                        likeCount:
+                          type: integer
+                          description: Likes.
+                        commentCount:
+                          type: integer
+                          description: Comments.
+                        shareCount:
+                          type: integer
+                          description: Shares.
+                        engagement:
+                          type: integer
+                          description: Engagements.
+                        engagementRate:
+                          type: number
+                          description: Engagement rate in percent.
+                        videoViews:
+                          type: integer
+                          description: Video views.
+                        publishedDate:
+                          type: string
+                          description: When the post was published.
+                        pageName:
+                          type: string
+                          description: Name of the social page.
+              example:
+                posts:
+                - pageId: '100987654321'
+                  postId: '100987654321_5550001'
+                  postUrl: https://www.facebook.com/100987654321/posts/5550001
+                  channel: facebook
+                  postText: Meet our new hygienist, Maria!
+                  imageUrls:
+                  - https://cdn.example.com/social/maria.jpg
+                  likeCount: 132
+                  commentCount: 18
+                  shareCount: 6
+                  engagement: 156
+                  engagementRate: 6.2
+                  videoViews: 0
+                  publishedDate: 10/14/2026
+                  pageName: Sunrise Dental Springfield
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/reports/social/{channel}/eng-rate":
+    post:
+      summary: Social Engagement Rate
+      operationId: getSocialEngagementRate
+      description: Social Engagement Rate API returns the post engagement rate of a social channel over time for the selected locations.
+      tags:
+      - Report
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      - name: channel
+        in: path
+        required: true
+        description: Social channel, e.g. `instagram`.
+        schema:
+          type: string
+          example: instagram
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                startDate:
+                  type: string
+                  description: Start date in `MM/dd/YYYY` format.
+                endDate:
+                  type: string
+                  description: End date in `MM/dd/YYYY` format.
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  items:
+                    type: integer
+            example:
+              startDate: 11/01/2025
+              endDate: 11/30/2026
+              businessNumbers:
+              - 169876543210123
+              - 169876543210456
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  summary:
+                    type: object
+                    description: Totals for the period, in `actual`.
+                  dataPoints:
+                    type: array
+                    description: Values over time, each in `actual`.
+                    items:
+                      type: object
+                  dateDiff:
+                    type: integer
+                    description: Number of days in the period.
+                  groupByType:
+                    type: string
+                    description: Time bucket of the data points.
+              example:
+                summary:
+                  actual:
+                    engRate: 3.8
+                dataPoints:
+                - actual:
+                    label: Oct 2026
+                    postEngRate: 3.5
+                - actual:
+                    label: Nov 2026
+                    postEngRate: 4.1
+                dateDiff: 395
+                groupByType: month
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/reports/social/profile-performance/video-views":
+    post:
+      summary: Social Video Views
+      operationId: getSocialVideoViews
+      description: Social Video Views API returns video views over time for the selected social channels and locations.
+      tags:
+      - Report
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                startDate:
+                  type: string
+                  description: Start date in `MM/dd/YYYY` format.
+                endDate:
+                  type: string
+                  description: End date in `MM/dd/YYYY` format.
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  items:
+                    type: integer
+                socialChannels:
+                  type: array
+                  description: Social channels to include, e.g. `facebook`, `instagram`, `linkedin`, `tiktok`.
+                  items:
+                    type: string
+            example:
+              startDate: 11/01/2025
+              endDate: 11/30/2026
+              businessNumbers:
+              - 169876543210123
+              - 169876543210456
+              socialChannels:
+              - tiktok
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  summary:
+                    type: object
+                    description: Totals for the period, in `actual`.
+                  dataPoints:
+                    type: array
+                    description: Values over time, each in `actual`.
+                    items:
+                      type: object
+                  dateDiff:
+                    type: integer
+                    description: Number of days in the period.
+                  groupByType:
+                    type: string
+                    description: Time bucket of the data points.
+              example:
+                summary:
+                  actual:
+                    impressions: 15420
+                    channelWiseData:
+                      tiktok: 15420
+                dataPoints:
+                - actual:
+                    label: Nov 2026
+                    impressions: 4210
+                dateDiff: 395
+                groupByType: month
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/reports/review/avg-response-time/time-distribution":
+    post:
+      summary: Review Response Time Distribution
+      operationId: getReviewResponseTimeDistribution
+      description: Review Response Time Distribution API returns how quickly reviews were responded to, split by star rating, for the selected period and locations.
+      tags:
+      - Report
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                startDate:
+                  type: string
+                  description: Start date in `MM/dd/YYYY` format.
+                endDate:
+                  type: string
+                  description: End date in `MM/dd/YYYY` format.
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  items:
+                    type: integer
+                reviewSites:
+                  type: array
+                  description: Review source ids to include, e.g. `2` for Google and `110` for Facebook. Send `[]` for all sources.
+                  items:
+                    type: integer
+            example:
+              startDate: 11/01/2025
+              endDate: 11/30/2026
+              businessNumbers:
+              - 169876543210123
+              - 169876543210456
+              reviewSites:
+              - 2
+              - 110
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  dataPoints:
+                    type: array
+                    description: Response time buckets, each in `actual`.
+                    items:
+                      type: object
+                  dataPresent:
+                    type: boolean
+                    description: Whether the report has data.
+                  dateDiff:
+                    type: integer
+                    description: Number of days in the period.
+                  groupByType:
+                    type: string
+                    description: Time bucket of the data points.
+              example:
+                dataPoints:
+                - actual:
+                    avgResponseByRating:
+                      '1': 6.5
+                      '2': 9.0
+                      '3': 12.25
+                      '4': 20.0
+                      '5': 26.75
+                dataPresent: true
+                dateDiff: 395
+                groupByType: ''
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/reports/review/response-rate/time/responded-review-distribution":
+    post:
+      summary: Responded Review Distribution
+      operationId: getRespondedReviewDistribution
+      description: Responded Review Distribution API returns how many reviews were received and responded to over time, split by star rating.
+      tags:
+      - Report
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                startDate:
+                  type: string
+                  description: Start date in `MM/dd/YYYY` format.
+                endDate:
+                  type: string
+                  description: End date in `MM/dd/YYYY` format.
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  items:
+                    type: integer
+                reviewSites:
+                  type: array
+                  description: Review source ids to include, e.g. `2` for Google and `110` for Facebook. Send `[]` for all sources.
+                  items:
+                    type: integer
+            example:
+              startDate: 11/01/2025
+              endDate: 11/30/2026
+              businessNumbers:
+              - 169876543210123
+              - 169876543210456
+              reviewSites:
+              - 2
+              - 110
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  summary:
+                    type: object
+                    description: Totals for the period.
+                    properties:
+                      actual:
+                        type: object
+                        description: Totals.
+                        properties:
+                          totalCount:
+                            type: integer
+                            description: Reviews received.
+                          respondedCount:
+                            type: integer
+                            description: Reviews responded to.
+                  dataPoints:
+                    type: array
+                    description: Values over time, each in `actual`.
+                    items:
+                      type: object
+                  dateDiff:
+                    type: integer
+                    description: Number of days in the period.
+                  groupByType:
+                    type: string
+                    description: Time bucket of the data points.
+                  dataPresent:
+                    type: boolean
+                    description: Whether the report has data.
+              example:
+                summary:
+                  actual:
+                    totalCount: 248
+                    respondedCount: 201
+                dataPoints:
+                - actual:
+                    label: Nov 2026
+                    totalCount: 21
+                    respondedCount: 18
+                    distributionByRating:
+                      '5':
+                        totalCount: 15
+                        respondedCount: 13
+                      '1':
+                        totalCount: 2
+                        respondedCount: 2
+                dateDiff: 395
+                groupByType: month
+                dataPresent: true
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/reports/review/response-rate/time/response-rate-distribution":
+    post:
+      summary: Review Response Rate Distribution
+      operationId: getReviewResponseRateDistribution
+      description: Review Response Rate Distribution API returns the review response rate and unresponded reviews, split by star rating, for the selected period and locations.
+      tags:
+      - Report
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                startDate:
+                  type: string
+                  description: Start date in `MM/dd/YYYY` format.
+                endDate:
+                  type: string
+                  description: End date in `MM/dd/YYYY` format.
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  items:
+                    type: integer
+                reviewSites:
+                  type: array
+                  description: Review source ids to include, e.g. `2` for Google and `110` for Facebook. Send `[]` for all sources.
+                  items:
+                    type: integer
+            example:
+              startDate: 11/01/2025
+              endDate: 11/30/2026
+              businessNumbers:
+              - 169876543210123
+              - 169876543210456
+              reviewSites:
+              - 2
+              - 110
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  summary:
+                    type: object
+                    description: Totals for the period.
+                    properties:
+                      actual:
+                        type: object
+                        description: Totals.
+                        properties:
+                          totalCount:
+                            type: integer
+                            description: Reviews received.
+                          responseRate:
+                            type: integer
+                            description: Response rate in percent.
+                          unrespondedRate:
+                            type: integer
+                            description: Unresponded rate in percent.
+                          unrespondedCount:
+                            type: integer
+                            description: Reviews not responded to.
+                          respondedCount:
+                            type: integer
+                            description: Reviews responded to.
+                  dataPoints:
+                    type: array
+                    description: Values by star rating, each in `actual`.
+                    items:
+                      type: object
+                  dateDiff:
+                    type: integer
+                    description: Number of days in the period.
+                  groupByType:
+                    type: string
+                    description: Time bucket of the data points.
+              example:
+                summary:
+                  actual:
+                    totalCount: 248
+                    responseRate: 81
+                    unrespondedRate: 19
+                    unrespondedCount: 47
+                    respondedCount: 201
+                dataPoints:
+                - actual:
+                    label: '5'
+                    totalCount: 180
+                    respondedCount: 150
+                    responseRate: 83
+                dateDiff: 395
+                groupByType: ''
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/reports/review/tags/time":
+    post:
+      summary: Review Tags Over Time
+      operationId: getReviewTagsOverTime
+      description: Review Tags Over Time API returns how many reviews carried a review tag over time for the selected locations.
+      tags:
+      - Report
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                startDate:
+                  type: string
+                  description: Start date in `MM/dd/YYYY` format.
+                endDate:
+                  type: string
+                  description: End date in `MM/dd/YYYY` format.
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  items:
+                    type: integer
+                tagId:
+                  type: integer
+                  description: Id of the review tag.
+            example:
+              startDate: 11/01/2025
+              endDate: 11/30/2026
+              businessNumbers:
+              - 169876543210123
+              - 169876543210456
+              tagId: 12345
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  summary:
+                    type: object
+                    description: Totals for the period.
+                    properties:
+                      actual:
+                        type: object
+                        description: Totals.
+                        properties:
+                          totalCount:
+                            type: integer
+                            description: Tagged reviews.
+                          tagName:
+                            type: string
+                            description: Name of the tag.
+                  dataPoints:
+                    type: array
+                    description: Values over time, each in `actual`.
+                    items:
+                      type: object
+                  dateDiff:
+                    type: integer
+                    description: Number of days in the period.
+                  groupByType:
+                    type: string
+                    description: Time bucket of the data points.
+                  dataPresent:
+                    type: boolean
+                    description: Whether the report has data.
+              example:
+                summary:
+                  actual:
+                    totalCount: 37
+                    tagName: Friendly staff
+                dataPoints:
+                - actual:
+                    label: November 2026
+                    shortLabel: Nov
+                    totalCount: 4
+                    startDate: 11/01/2026
+                    endDate: 11/30/2026
+                dateDiff: 395
+                groupByType: month
+                dataPresent: true
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/reports/review/tags/count":
+    post:
+      summary: Review Tags By Count
+      operationId: getReviewTagsByCount
+      description: Review Tags By Count API returns how many reviews carried each review tag for the selected period and locations.
+      tags:
+      - Report
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      - name: sindex
+        in: query
+        required: false
+        description: Start index of the first record. Default `0`.
+        schema:
+          type: integer
+          default: 0
+      - name: count
+        in: query
+        required: false
+        description: Number of records to return. Default `1000`.
+        schema:
+          type: integer
+          default: 1000
+      - name: sortBy
+        in: query
+        required: false
+        description: Field to sort by. Default `review-count`.
+        schema:
+          type: string
+          default: review-count
+      - name: sortOrder
+        in: query
+        required: false
+        description: Sort order. `0` ascending, `1` descending. Default `1`.
+        schema:
+          type: string
+          enum:
+          - '0'
+          - '1'
+          default: '1'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                startDate:
+                  type: string
+                  description: Start date in `MM/dd/YYYY` format.
+                endDate:
+                  type: string
+                  description: End date in `MM/dd/YYYY` format.
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  items:
+                    type: integer
+                tagIds:
+                  type: array
+                  description: Ids of the review tags. Send `[]` for all tags.
+                  items:
+                    type: integer
+            example:
+              startDate: 11/01/2025
+              endDate: 11/30/2026
+              businessNumbers:
+              - 169876543210123
+              - 169876543210456
+              tagIds:
+              - 12345
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  summary:
+                    type: object
+                    description: Totals for the period.
+                    properties:
+                      actual:
+                        type: object
+                        description: Totals.
+                        properties:
+                          totalCount:
+                            type: integer
+                            description: Tagged reviews.
+                  dataPoints:
+                    type: array
+                    description: One entry per tag, each in `actual`.
+                    items:
+                      type: object
+                  dateDiff:
+                    type: integer
+                    description: Number of days in the period.
+                  groupByType:
+                    type: string
+                    description: Time bucket of the data points.
+                  dataPresent:
+                    type: boolean
+                    description: Whether the report has data.
+              example:
+                summary:
+                  actual:
+                    totalCount: 37
+                dataPoints:
+                - actual:
+                    label: Friendly staff
+                    totalCount: 37
+                dateDiff: 395
+                groupByType: ''
+                dataPresent: true
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/reports/leaderboard/reviews-requested":
+    post:
+      summary: Leaderboard Reviews Requested
+      operationId: getLeaderboardReviewsRequested
+      description: Leaderboard Reviews Requested API returns how many review requests each employee sent, and how many were opened and clicked, for the selected period and locations.
+      tags:
+      - Report
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      - name: sindex
+        in: query
+        required: false
+        description: Start index of the first record. Default `0`.
+        schema:
+          type: integer
+          default: 0
+      - name: count
+        in: query
+        required: false
+        description: Number of records to return. Default `1000`.
+        schema:
+          type: integer
+          default: 1000
+      - name: sortBy
+        in: query
+        required: false
+        description: Field to sort by. Default `review-count`.
+        schema:
+          type: string
+          default: review-count
+      - name: sortOrder
+        in: query
+        required: false
+        description: Sort order. `0` ascending, `1` descending. Default `1`.
+        schema:
+          type: string
+          enum:
+          - '0'
+          - '1'
+          default: '1'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                startDate:
+                  type: string
+                  description: Start date in `MM/dd/YYYY` format.
+                endDate:
+                  type: string
+                  description: End date in `MM/dd/YYYY` format.
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  items:
+                    type: integer
+                employeeIds:
+                  type: array
+                  description: Employee ids to include. Send `[]` for all.
+                  items:
+                    type: integer
+            example:
+              startDate: 11/01/2025
+              endDate: 11/30/2026
+              businessNumbers:
+              - 169876543210123
+              - 169876543210456
+              employeeIds: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  summary:
+                    type: object
+                    description: Totals for the period.
+                    properties:
+                      actual:
+                        type: object
+                        description: Totals.
+                        properties:
+                          totalCount:
+                            type: integer
+                            description: Review requests sent.
+                  dataPoints:
+                    type: array
+                    description: One entry per employee.
+                    items:
+                      type: object
+                      properties:
+                        actual:
+                          type: object
+                          description: Numbers for the employee.
+                          properties:
+                            label:
+                              type: string
+                              description: Employee name.
+                            emailId:
+                              type: string
+                              description: Employee email.
+                            count:
+                              type: integer
+                              description: Review requests sent.
+                            openCount:
+                              type: integer
+                              description: Requests opened.
+                            clickCount:
+                              type: integer
+                              description: Requests clicked.
+                            employeeId:
+                              type: integer
+                              description: Employee id.
+              example:
+                summary:
+                  actual:
+                    totalCount: 412
+                dataPoints:
+                - actual:
+                    label: Jane Doe
+                    emailId: jane.doe@example.com
+                    count: 96
+                    openCount: 61
+                    clickCount: 24
+                    employeeId: 55231
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/reports/qr/by-source":
+    post:
+      summary: QR Code Clicks By Source
+      operationId: getQrCodeClicksBySource
+      description: QR Code Clicks By Source API returns how many times review site links were clicked after scanning the review QR codes, for each review site.
+      tags:
+      - Report
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      - name: sindex
+        in: query
+        required: false
+        description: Start index of the first record. Default `0`.
+        schema:
+          type: integer
+          default: 0
+      - name: count
+        in: query
+        required: false
+        description: Number of records to return. Default `1000`.
+        schema:
+          type: integer
+          default: 1000
+      - name: sortBy
+        in: query
+        required: false
+        description: Field to sort by.
+        schema:
+          type: string
+      - name: sortOrder
+        in: query
+        required: false
+        description: Sort order. `0` ascending, `1` descending. Default `0`.
+        schema:
+          type: string
+          enum:
+          - '0'
+          - '1'
+          default: '0'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                startDate:
+                  type: string
+                  description: Start date in `MM/dd/YYYY` format.
+                endDate:
+                  type: string
+                  description: End date in `MM/dd/YYYY` format.
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  items:
+                    type: integer
+            example:
+              startDate: 11/01/2025
+              endDate: 11/30/2026
+              businessNumbers:
+              - 169876543210123
+              - 169876543210456
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  summary:
+                    type: object
+                    description: Totals for the period.
+                    properties:
+                      actual:
+                        type: object
+                        description: Totals.
+                        properties:
+                          clickCount:
+                            type: integer
+                            description: Clicks after a QR code scan.
+                  dataPoints:
+                    type: array
+                    description: One entry per review site.
+                    items:
+                      type: object
+                      properties:
+                        actual:
+                          type: object
+                          description: Numbers for the site.
+                          properties:
+                            label:
+                              type: string
+                              description: Review site name.
+                            sourceId:
+                              type: integer
+                              description: Review site id.
+                            clickCount:
+                              type: integer
+                              description: Clicks.
+              example:
+                summary:
+                  actual:
+                    clickCount: 128
+                dataPoints:
+                - actual:
+                    label: Google
+                    sourceId: 2
+                    clickCount: 97
+                - actual:
+                    label: Facebook
+                    sourceId: 110
+                    clickCount: 31
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/social/post/draft/all":
+    post:
+      summary: Get Social Drafts
+      operationId: getSocialDrafts
+      description: Get Social Drafts API returns the draft social posts of the business.
+      tags:
+      - Social
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      - name: sindex
+        in: query
+        required: false
+        description: Start index of the first record. Default `0`. Use a multiple of `count`.
+        schema:
+          type: integer
+          default: 0
+      - name: count
+        in: query
+        required: false
+        description: Number of records to return. Default `1000`.
+        schema:
+          type: integer
+          default: 1000
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  items:
+                    type: integer
+                order:
+                  type: string
+                  description: Sort order of the drafts by date.
+                  enum:
+                  - asc
+                  - desc
+                searchStr:
+                  type: string
+                  description: Search text matched against the post text.
+                socialChannels:
+                  type: array
+                  description: Social channels to include, e.g. `facebook`, `instagram`. Send `[]` for all.
+                  items:
+                    type: string
+                tagIds:
+                  type: array
+                  description: Social tag ids to include. Send `[]` for all.
+                  items:
+                    type: integer
+            example:
+              businessNumbers:
+              - 169876543210123
+              order: desc
+              searchStr: ''
+              socialChannels: []
+              tagIds: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: array
+                    description: Draft posts.
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: Draft id.
+                        postText:
+                          type: string
+                          description: Text of the post.
+                        language:
+                          type: string
+                          description: Language of the post text.
+                        images:
+                          type: array
+                          description: Image URLs attached to the post.
+                          items:
+                            type: string
+                        videoUrl:
+                          type: string
+                          description: Video URL attached to the post.
+                        createdDate:
+                          type: string
+                          description: When the draft was created.
+                        createdBy:
+                          type: string
+                          description: Name of the user who created the draft.
+                        editedDate:
+                          type: string
+                          description: When the draft was last edited.
+                        editedBy:
+                          type: string
+                          description: Name of the user who last edited the draft.
+                        postingSites:
+                          type: array
+                          description: Channels the post is drafted for.
+                          items:
+                            type: string
+              example:
+                data:
+                - id: 48213
+                  postText: Weekend brunch is back! Book your table today.
+                  language: en
+                  images:
+                  - https://cdn.example.com/social/brunch.jpg
+                  videoUrl: ''
+                  createdDate: 11/20/2026
+                  createdBy: Jane Doe
+                  editedDate: 11/21/2026
+                  editedBy: Jane Doe
+                  postingSites:
+                  - facebook
+                  - instagram
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/social/approvals/all":
+    post:
+      summary: Get Social Posts For Approval
+      operationId: getSocialApprovals
+      description: Get Social Posts For Approval API returns the social posts that are waiting for approval, or were approved or rejected.
+      tags:
+      - Social
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      - name: sindex
+        in: query
+        required: false
+        description: Start index of the first record. Default `0`.
+        schema:
+          type: integer
+          default: 0
+      - name: count
+        in: query
+        required: false
+        description: Number of records to return. Default `1000`.
+        schema:
+          type: integer
+          default: 1000
+      - name: sortBy
+        in: query
+        required: false
+        description: Field to sort by.
+        schema:
+          type: string
+      - name: sortOrder
+        in: query
+        required: false
+        description: Sort order. `0` ascending, `1` descending.
+        schema:
+          type: string
+          enum:
+          - '0'
+          - '1'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                postStatus:
+                  type: array
+                  description: Approval statuses to include, e.g. `pending`.
+                  items:
+                    type: string
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  items:
+                    type: integer
+                socialChannels:
+                  type: array
+                  description: Social channels to include, e.g. `facebook`, `google`. Send `[]` for all.
+                  items:
+                    type: string
+                searchStr:
+                  type: string
+                  description: Search text matched against the post text.
+                timeZone:
+                  type: string
+                  description: Time zone used for the post dates, e.g. `America/Los_Angeles`.
+                tagIds:
+                  type: array
+                  description: Social tag ids to include. Send `[]` for all.
+                  items:
+                    type: integer
+            example:
+              postStatus:
+              - pending
+              businessNumbers:
+              - 169876543210123
+              socialChannels:
+              - facebook
+              - google
+              searchStr: ''
+              timeZone: America/Los_Angeles
+              tagIds: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  posts:
+                    type: array
+                    description: Posts that match the approval status.
+                    items:
+                      type: object
+                  totalCount:
+                    type: integer
+                    description: Number of posts that match the request.
+              example:
+                posts: []
+                totalCount: 0
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/social/post/failed/all":
+    post:
+      summary: Get Failed Social Posts
+      operationId: getFailedSocialPosts
+      description: Get Failed Social Posts API returns the social posts that failed to publish or were rejected by a channel.
+      tags:
+      - Social
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      - name: sindex
+        in: query
+        required: false
+        description: Start index of the first record. Default `0`. Use a multiple of `count`.
+        schema:
+          type: integer
+          default: 0
+      - name: count
+        in: query
+        required: false
+        description: Number of records to return. Default `1000`.
+        schema:
+          type: integer
+          default: 1000
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  items:
+                    type: integer
+                sortOrder:
+                  type: string
+                  description: Sort order of the posts by publish date.
+                  enum:
+                  - asc
+                  - desc
+                tagIds:
+                  type: array
+                  description: Social tag ids to include. Send `[]` for all.
+                  items:
+                    type: integer
+            example:
+              businessNumbers:
+              - 169876543210123
+              sortOrder: desc
+              tagIds: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  posts:
+                    type: array
+                    description: Failed posts.
+                    items:
+                      type: object
+                      properties:
+                        id:
+                          type: integer
+                          description: Post id.
+                        postText:
+                          type: string
+                          description: Text of the post.
+                        images:
+                          type: array
+                          description: Image URLs attached to the post.
+                          items:
+                            type: string
+                        videos:
+                          type: array
+                          description: Video URLs attached to the post.
+                          items:
+                            type: string
+                        publishDate:
+                          type: string
+                          description: When the post was due to publish.
+                        publishedBy:
+                          type: string
+                          description: Name of the user who scheduled the post.
+                        postingSites:
+                          type: array
+                          description: Channels the post was sent to.
+                          items:
+                            type: string
+                        isPublished:
+                          type: boolean
+                          description: Whether the post published on any channel.
+                        incompleteChannel:
+                          type: array
+                          description: Channels the post failed on.
+                          items:
+                            type: string
+              example:
+                posts:
+                - id: 90311
+                  postText: Happy Thanksgiving from all of us!
+                  images:
+                  - https://cdn.example.com/social/thanks.jpg
+                  videos: []
+                  publishDate: 11/26/2026 09:00 AM
+                  publishedBy: Jane Doe
+                  postingSites:
+                  - facebook
+                  - instagram
+                  isPublished: true
+                  incompleteChannel:
+                  - instagram
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/social/report/best-time":
+    post:
+      summary: Get Best Times To Post
+      operationId: getBestTimesToPost
+      description: Get Best Times To Post API returns the best days and hours to post for the account, based on the account's industry and country.
+      tags:
+      - Social
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reportType:
+                  type: string
+                  description: Goal the best times are calculated for, e.g. `INCREASE_ENGAGEMENT`.
+                channels:
+                  type: array
+                  description: Social channels to include, e.g. `facebook`, `instagram`.
+                  items:
+                    type: string
+            example:
+              reportType: INCREASE_ENGAGEMENT
+              channels:
+              - facebook
+              - instagram
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  dataPoints:
+                    type: array
+                    description: One entry per day of the week.
+                    items:
+                      type: object
+                      properties:
+                        actual:
+                          type: object
+                          description: Best times for the day.
+                          properties:
+                            label:
+                              type: string
+                              description: Day of the week.
+                            shortLabel:
+                              type: string
+                              description: Short day name.
+                            subDataPoints:
+                              type: array
+                              description: Time slots for the day.
+                              items:
+                                type: object
+              example:
+                dataPoints:
+                - actual:
+                    label: Monday
+                    shortLabel: Mon
+                    subDataPoints: []
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/social/post/best/time/per-week":
+    post:
+      summary: Get Best Times To Post Per Week
+      operationId: getBestTimesToPostPerWeek
+      description: Get Best Times To Post Per Week API returns the suggested posting time slots for the week, based on the account's industry and country.
+      tags:
+      - Social
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reportType:
+                  type: string
+                  description: Goal the best times are calculated for, e.g. `INCREASE_ENGAGEMENT`.
+                channels:
+                  type: array
+                  description: Social channels to include, e.g. `facebook`, `instagram`.
+                  items:
+                    type: string
+            example:
+              reportType: INCREASE_ENGAGEMENT
+              channels:
+              - facebook
+              - instagram
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  country:
+                    type: string
+                    description: Country the time slots are based on.
+                  timeSlots:
+                    type: array
+                    description: Suggested time slots.
+                    items:
+                      type: string
+              example:
+                country: US
+                timeSlots:
+                - Monday 11:00 AM
+                - Wednesday 1:00 PM
+                - Friday 10:00 AM
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/social/account/channels/all":
+    post:
+      summary: Get Social Channels By Location
+      operationId: getSocialChannelsByLocation
+      description: Get Social Channels By Location API returns the social pages connected to each location, grouped by channel.
+      tags:
+      - Social
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  items:
+                    type: integer
+            example:
+              businessNumbers:
+              - 169876543210123
+              - 169876543210456
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  data:
+                    type: object
+                    description: Connected pages keyed by channel, e.g. `facebook`, `instagram`, `twitter`. Each entry has the location and its page.
+              example:
+                data:
+                  facebook:
+                  - locationId: 1234567
+                    locationName: Sunrise Dental - Springfield
+                    address: 120 Main St, Springfield, IL 62701
+                    pageData:
+                      pageId: '100987654321'
+                      pageName: Sunrise Dental Springfield
+                  instagram: []
+                  twitter: []
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
   "/v1/survey/{survey_id}":
     get:
       responses:
