@@ -20910,6 +20910,15 @@ paths:
                           type: number
                         mentions:
                           type: integer
+                        mentionBreakdown:
+                          type: object
+                          properties:
+                            positive:
+                              type: integer
+                            negative:
+                              type: integer
+                            neutral:
+                              type: integer
               example:
                 totalCount: 2
                 dataPoints:
@@ -20917,10 +20926,18 @@ paths:
                   name: 194 - Greywolf Veterinary Hospital
                   score: 96.2
                   mentions: 120
+                  mentionBreakdown:
+                    positive: 90
+                    negative: 20
+                    neutral: 10
                 - id: 149546078886677
                   name: The animal hospital
                   score: 90.0
                   mentions: 87
+                  mentionBreakdown:
+                    positive: 60
+                    negative: 17
+                    neutral: 10
         '400':
           description: Bad Request
           content:
@@ -21377,6 +21394,170 @@ paths:
                 - Region1
                 - Region2
               groupByLevel: Region
+              userEmail: test@example.com
+  "/resources/v1/insight/sentiment/brand":
+    post:
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  sentimentScore:
+                    type: number
+                    description: Aggregate sentiment score for the brand.
+                  mentions:
+                    type: integer
+                    description: Total mention count across the brand.
+                  mentionBreakdown:
+                    type: object
+                    properties:
+                      positive:
+                        type: integer
+                        description: Count of positive mentions.
+                      negative:
+                        type: integer
+                        description: Count of negative mentions.
+                      neutral:
+                        type: integer
+                        description: Count of neutral mentions.
+              example:
+                sentimentScore: 75.6
+                mentions: 18308
+                mentionBreakdown:
+                  positive: 11024
+                  negative: 5984
+                  neutral: 1300
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/2003Model"
+              examples:
+                response:
+                  value:
+                    code: 2003
+                    message: userEmail is mandatory
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                response:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '404':
+          description: Not Found
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/2151Model"
+              examples:
+                response:
+                  value:
+                    code: 2151
+                    message: Not a valid reseller/enterprise id.
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1027Model"
+              examples:
+                response:
+                  value:
+                    code: 1027
+                    message: Invalid business number.
+      summary: Get Insight Sentiment Brand Info
+      operationId: getInsightSentimentBrandInfo
+      description: Insight Sentiment Brand Info API retrieves brand-level (account-wide)
+        sentiment score and mention counts, broken down by sentiment polarity, for
+        a given date range.
+      tags:
+      - Insight AI
+      parameters:
+      - name: Accept
+        in: header
+        description: e.g. application/json
+        required: false
+        example: application/json
+        schema:
+          type: string
+          default: application/json
+      - name: x-api-key
+        in: header
+        description: e.g. [Required] Partner specific API key provided by Birdeye
+          for data exchange.
+        required: false
+        example: "[Required] Partner specific API key provided by Birdeye for data
+          exchange."
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        description: e.g. [Required] User associated businessNumber.
+        required: false
+        example: "[Required] User associated businessNumber."
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Media type of the JSON request body.
+        required: false
+        example: application/json
+        schema:
+          type: string
+          default: application/json
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                reviewSources:
+                  type: array
+                  description: Filter mentions by review source (e.g. Google, Facebook).
+                    Omit to include all sources.
+                  items:
+                    type: string
+                ratings:
+                  type: array
+                  description: Filter mentions by star rating. Omit to include all
+                    ratings.
+                  items:
+                    type: integer
+                startDate:
+                  type: string
+                  description: Start of the date range. Defaults to last 90 days
+                    if omitted.
+                endDate:
+                  type: string
+                  description: End of the date range. Defaults to last 90 days if
+                    omitted.
+                userEmail:
+                  type: string
+                  description: Email of a valid user on the account, required to
+                    authorize the request.
+              required:
+                - userEmail
+            example:
+              reviewSources:
+              - Google
+              - Facebook
+              ratings:
+              - 1
+              - 2
+              - 3
+              - 4
+              - 5
+              startDate: 02/25/2025
+              endDate: 02/01/2026
               userEmail: test@example.com
   "/v1/insight/sentiment/over-time":
     post:

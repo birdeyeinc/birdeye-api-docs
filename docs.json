@@ -552,6 +552,7 @@
                   "api/insight-ai/get-insight-sentiment-score-benchmark",
                   "api/insight-ai/get-insight-sentiment-location-info",
                   "api/insight-ai/get-insight-sentiment-location-info-rank",
+                  "api/insight-ai/get-insight-sentiment-brand-info",
                   "api/insight-ai/get-insight-sentiment-over-time",
                   "api/insight-ai/get-insight-sentiment-category",
                   "api/insight-ai/get-insight-reputation-score-benchmark",
