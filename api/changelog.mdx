@@ -1,6 +1,14 @@
 ---
 title: "Change Logs"
 ---
+- <b>12/07/2026</b> - Added Insight Sentiment for Business API (`POST
+  /resources/v1/insight/sentiment/business`) to retrieve business-level
+  (account-wide) sentiment score and mention counts, broken down by sentiment
+  polarity, for a given date range.
+- <b>12/07/2026</b> - Added `mentionBreakdown` (`positive`, `negative`,
+  `neutral`) to the Insight Sentiment Location Info API (`POST
+  /v1/insight/sentiment/locationInfo`) and Insight Sentiment Location Info Rank
+  API (`POST /v1/insight/sentiment/locationInfo/rank`) responses.
 - <b>12/02/2026</b> - Added Get Survey Usage by Channel API (`POST
   /v1/survey/usage/by-channel`) to retrieve survey usage metrics (requests sent,
   opened, link clicked, partially completed, fully completed and total

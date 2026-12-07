@@ -21180,6 +21180,15 @@ paths:
                           type: number
                         mentions:
                           type: integer
+                        mentionBreakdown:
+                          type: object
+                          properties:
+                            positive:
+                              type: integer
+                            negative:
+                              type: integer
+                            neutral:
+                              type: integer
               example:
                 totalCount: 2
                 dataPoints:
@@ -21187,10 +21196,18 @@ paths:
                   name: 194 - Greywolf Veterinary Hospital
                   score: 96.2
                   mentions: 120
+                  mentionBreakdown:
+                    positive: 90
+                    negative: 20
+                    neutral: 10
                 - id: 149546078886677
                   name: The animal hospital
                   score: 90.0
                   mentions: 87
+                  mentionBreakdown:
+                    positive: 60
+                    negative: 17
+                    neutral: 10
         '400':
           description: Bad Request
           content:
@@ -21395,7 +21412,7 @@ paths:
                 - Region2
               groupByLevel: Region
               userEmail: test@example.com
-  "/resources/v1/insight/sentiment/brand":
+  "/resources/v1/insight/sentiment/business":
     post:
       responses:
         '200':
@@ -21405,12 +21422,12 @@ paths:
               schema:
                 type: object
                 properties:
-                  sentimentScore:
+                  score:
                     type: number
-                    description: Aggregate sentiment score for the brand.
+                    description: Aggregate sentiment score for the business.
                   mentions:
                     type: integer
-                    description: Total mention count across the brand.
+                    description: Total mention count across the business.
                   mentionBreakdown:
                     type: object
                     properties:
@@ -21424,7 +21441,7 @@ paths:
                         type: integer
                         description: Count of neutral mentions.
               example:
-                sentimentScore: 75.6
+                score: 75.6
                 mentions: 18308
                 mentionBreakdown:
                   positive: 11024
@@ -21474,9 +21491,9 @@ paths:
                   value:
                     code: 1027
                     message: Invalid business number.
-      summary: Get Insight Sentiment Brand Info
-      operationId: getInsightSentimentBrandInfo
-      description: Insight Sentiment Brand Info API retrieves brand-level (account-wide)
+      summary: Insight Sentiment for Business
+      operationId: getInsightSentimentBusinessInfo
+      description: Insight Sentiment for Business API retrieves business-level (account-wide)
         sentiment score and mention counts, broken down by sentiment polarity, for
         a given date range.
       tags:
