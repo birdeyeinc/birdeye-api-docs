@@ -434,7 +434,15 @@
                   "api/report/review-tags-over-time",
                   "api/report/review-tags-by-count",
                   "api/report/leaderboard-reviews-requested",
-                  "api/report/qr-code-clicks-by-source"
+                  "api/report/qr-code-clicks-by-source",
+                  "api/report/review-rating-distribution-over-time",
+                  "api/report/review-sentiment-distribution-over-time",
+                  "api/report/review-rating-by-source",
+                  "api/report/leaderboard-average-rating",
+                  "api/report/review-distribution-over-time",
+                  "api/report/review-distribution-by-location",
+                  "api/report/review-distribution-by-source",
+                  "api/report/leaderboard-reviews-received"
                 ],
                 "icon": "chart-bar"
               },
