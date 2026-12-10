@@ -426,7 +426,15 @@
                   "api/report/qr-scan-count-over-time",
                   "api/report/listing-profile-completeness-by-site",
                   "api/report/social-audience-growth",
-                  "api/report/inbox-active-conversations-over-time"
+                  "api/report/inbox-active-conversations-over-time",
+                  "api/report/review-rating-distribution-over-time",
+                  "api/report/review-sentiment-distribution-over-time",
+                  "api/report/review-rating-by-source",
+                  "api/report/leaderboard-average-rating",
+                  "api/report/review-distribution-over-time",
+                  "api/report/review-distribution-by-location",
+                  "api/report/review-distribution-by-source",
+                  "api/report/leaderboard-reviews-received"
                 ],
                 "icon": "chart-bar"
               },

@@ -13290,6 +13290,1370 @@ paths:
                   value:
                     code: 89
                     message: Rate limit exceeded
+  "/v1/reports/review/overview/rating-distribution/time":
+    post:
+      summary: Review Rating Distribution Over Time
+      operationId: getReviewRatingDistributionOverTime
+      description: Review Rating Distribution Over Time API returns, for each period, how many reviews were received at each star rating for the selected locations and sources.
+      tags:
+      - Report
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                startDate:
+                  type: string
+                  description: Start date in `MM/dd/YYYY` format.
+                endDate:
+                  type: string
+                  description: End date in `MM/dd/YYYY` format.
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  items:
+                    type: integer
+                reviewSites:
+                  type: array
+                  description: Review source ids to include, for example `2` Google and `110` Facebook. Send `[]` for all sources.
+                  items:
+                    type: integer
+            example:
+              startDate: 11/01/2026
+              endDate: 11/30/2026
+              businessNumbers:
+              - 169876543210123
+              - 169876543210456
+              reviewSites: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  dataPoints:
+                    type: array
+                    description: One entry per period.
+                    items:
+                      type: object
+                      properties:
+                        actual:
+                          type: object
+                          properties:
+                            label:
+                              type: string
+                              description: Period label.
+                            shortLabel:
+                              type: string
+                              description: Short period label.
+                            startDate:
+                              type: string
+                              description: Period start date.
+                            endDate:
+                              type: string
+                              description: Period end date.
+                            countByRating:
+                              type: object
+                              description: Review count for each star rating, keyed `1` to `5`.
+                              additionalProperties:
+                                type: integer
+                          description: Numbers for this entry.
+                  dataPresent:
+                    type: boolean
+                    description: Whether any reviews exist in the period.
+              example:
+                dataPoints:
+                - actual:
+                    label: Nov 01, 2026
+                    shortLabel: Nov 01
+                    startDate: 11/01/2026
+                    endDate: 11/01/2026
+                    countByRating:
+                      '1': 1
+                      '2': 0
+                      '3': 2
+                      '4': 6
+                      '5': 21
+                dataPresent: true
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/reports/review/overview/sentiment-distribution/time":
+    post:
+      summary: Review Sentiment Distribution Over Time
+      operationId: getReviewSentimentDistributionOverTime
+      description: Review Sentiment Distribution Over Time API returns, for each period, how many reviews were positive, neutral and negative for the selected locations and sources.
+      tags:
+      - Report
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                startDate:
+                  type: string
+                  description: Start date in `MM/dd/YYYY` format.
+                endDate:
+                  type: string
+                  description: End date in `MM/dd/YYYY` format.
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  items:
+                    type: integer
+                reviewSites:
+                  type: array
+                  description: Review source ids to include, for example `2` Google and `110` Facebook. Send `[]` for all sources.
+                  items:
+                    type: integer
+            example:
+              startDate: 11/01/2026
+              endDate: 11/30/2026
+              businessNumbers:
+              - 169876543210123
+              - 169876543210456
+              reviewSites: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  dataPoints:
+                    type: array
+                    description: One entry per period.
+                    items:
+                      type: object
+                      properties:
+                        actual:
+                          type: object
+                          properties:
+                            label:
+                              type: string
+                              description: Period label.
+                            shortLabel:
+                              type: string
+                              description: Short period label.
+                            startDate:
+                              type: string
+                              description: Period start date.
+                            endDate:
+                              type: string
+                              description: Period end date.
+                            countBySentiment:
+                              type: object
+                              description: Review count for each sentiment.
+                              additionalProperties:
+                                type: integer
+                          description: Numbers for this entry.
+                  dataPresent:
+                    type: boolean
+                    description: Whether any reviews exist in the period.
+              example:
+                dataPoints:
+                - actual:
+                    label: Nov 01, 2026
+                    shortLabel: Nov 01
+                    startDate: 11/01/2026
+                    endDate: 11/01/2026
+                    countBySentiment:
+                      positive: 24
+                      neutral: 3
+                      negative: 2
+                dataPresent: true
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/reports/review/source/review-rating":
+    post:
+      summary: Review Rating By Source
+      operationId: getReviewRatingBySource
+      description: Review Rating By Source API returns the review count and average rating for each review source, such as Google or Facebook, for the selected period and locations.
+      tags:
+      - Report
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      - name: sindex
+        in: query
+        required: false
+        description: Start index of the first record. Default `0`.
+        schema:
+          type: integer
+          default: 0
+      - name: count
+        in: query
+        required: false
+        description: Number of records to return. Default `1000`.
+        schema:
+          type: integer
+          default: 1000
+      - name: sortBy
+        in: query
+        required: false
+        description: Field to sort by.
+        schema:
+          type: string
+      - name: sortOrder
+        in: query
+        required: false
+        description: Sort order. `0` ascending, `1` descending. Default `1`.
+        schema:
+          type: string
+          enum:
+          - '0'
+          - '1'
+          default: '1'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                startDate:
+                  type: string
+                  description: Start date in `MM/dd/YYYY` format.
+                endDate:
+                  type: string
+                  description: End date in `MM/dd/YYYY` format.
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  items:
+                    type: integer
+                reviewSites:
+                  type: array
+                  description: Review source ids to include, for example `2` Google and `110` Facebook. Send `[]` for all sources.
+                  items:
+                    type: integer
+            example:
+              startDate: 11/01/2026
+              endDate: 11/30/2026
+              businessNumbers:
+              - 169876543210123
+              - 169876543210456
+              reviewSites: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  summary:
+                    type: object
+                    properties:
+                      actual:
+                        type: object
+                        properties:
+                          totalCount:
+                            type: integer
+                            description: Total reviews.
+                          avgRating:
+                            type: number
+                            description: Average rating.
+                        description: Totals.
+                    description: Totals for the period.
+                  dataPoints:
+                    type: array
+                    description: One entry per review source.
+                    items:
+                      type: object
+                      properties:
+                        actual:
+                          type: object
+                          properties:
+                            label:
+                              type: string
+                              description: Review source name.
+                            sourceId:
+                              type: integer
+                              description: Review source id.
+                            totalCount:
+                              type: integer
+                              description: Reviews from the source.
+                            avgRating:
+                              type: number
+                              description: Average rating from the source.
+                          description: Numbers for this entry.
+                  totalCount:
+                    type: integer
+                    description: Number of sources.
+              example:
+                summary:
+                  actual:
+                    totalCount: 56
+                    avgRating: 4.5
+                dataPoints:
+                - actual:
+                    label: Google
+                    sourceId: 2
+                    totalCount: 41
+                    avgRating: 4.6
+                - actual:
+                    label: Facebook
+                    sourceId: 110
+                    totalCount: 15
+                    avgRating: 4.2
+                totalCount: 2
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/reports/leaderboard/average-rating":
+    post:
+      summary: Leaderboard Average Rating
+      operationId: getLeaderboardAverageRating
+      description: Leaderboard Average Rating API returns the number of reviews and the average rating for each employee tagged on reviews, for the selected period and locations.
+      tags:
+      - Report
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      - name: sindex
+        in: query
+        required: false
+        description: Start index of the first record. Default `0`.
+        schema:
+          type: integer
+          default: 0
+      - name: count
+        in: query
+        required: false
+        description: Number of records to return. Default `1000`.
+        schema:
+          type: integer
+          default: 1000
+      - name: sortBy
+        in: query
+        required: false
+        description: Field to sort by. Default `review-count`.
+        schema:
+          type: string
+          default: review-count
+      - name: sortOrder
+        in: query
+        required: false
+        description: Sort order. `0` ascending, `1` descending. Default `1`.
+        schema:
+          type: string
+          enum:
+          - '0'
+          - '1'
+          default: '1'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                startDate:
+                  type: string
+                  description: Start date in `MM/dd/YYYY` format.
+                endDate:
+                  type: string
+                  description: End date in `MM/dd/YYYY` format.
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  items:
+                    type: integer
+                reviewSites:
+                  type: array
+                  description: Review source ids to include, for example `2` Google and `110` Facebook. Send `[]` for all sources.
+                  items:
+                    type: integer
+                employeeIds:
+                  type: array
+                  description: Employee ids to include. Send `[]` for all.
+                  items:
+                    type: integer
+            example:
+              startDate: 11/01/2026
+              endDate: 11/30/2026
+              businessNumbers:
+              - 169876543210123
+              - 169876543210456
+              reviewSites: []
+              employeeIds: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  summary:
+                    type: object
+                    properties:
+                      actual:
+                        type: object
+                        properties:
+                          totalCount:
+                            type: integer
+                            description: Total reviews.
+                          avgRating:
+                            type: number
+                            description: Average rating.
+                        description: Totals.
+                    description: Totals for the period.
+                  dataPoints:
+                    type: array
+                    description: One entry per employee.
+                    items:
+                      type: object
+                      properties:
+                        actual:
+                          type: object
+                          properties:
+                            userId:
+                              type: integer
+                              description: Employee id.
+                            label:
+                              type: string
+                              description: Employee name.
+                            emailId:
+                              type: string
+                              description: Employee email.
+                            totalCount:
+                              type: integer
+                              description: Reviews for the employee.
+                            avgRating:
+                              type: number
+                              description: Average rating for the employee.
+                          description: Numbers for this entry.
+                  totalCount:
+                    type: integer
+                    description: Number of employees.
+              example:
+                summary:
+                  actual:
+                    totalCount: 38
+                    avgRating: 4.7
+                dataPoints:
+                - actual:
+                    userId: 55231
+                    label: Jane Doe
+                    emailId: jane.doe@example.com
+                    totalCount: 21
+                    avgRating: 4.8
+                totalCount: 12
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/reports/review/overview/review-distribution/time":
+    post:
+      summary: Review Distribution Over Time
+      operationId: getReviewDistributionOverTime
+      description: Review Distribution Over Time API returns the total review count and the count at each star rating for each period, for the selected locations and sources.
+      tags:
+      - Report
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                startDate:
+                  type: string
+                  description: Start date in `MM/dd/YYYY` format.
+                endDate:
+                  type: string
+                  description: End date in `MM/dd/YYYY` format.
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  items:
+                    type: integer
+                reviewSites:
+                  type: array
+                  description: Review source ids to include, for example `2` Google and `110` Facebook. Send `[]` for all sources.
+                  items:
+                    type: integer
+            example:
+              startDate: 11/01/2026
+              endDate: 11/30/2026
+              businessNumbers:
+              - 169876543210123
+              - 169876543210456
+              reviewSites: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  summary:
+                    type: object
+                    properties:
+                      actual:
+                        type: object
+                        properties:
+                          totalCount:
+                            type: integer
+                            description: Total reviews.
+                        description: Totals.
+                    description: Totals for the period.
+                  dataPoints:
+                    type: array
+                    description: One entry per period.
+                    items:
+                      type: object
+                      properties:
+                        actual:
+                          type: object
+                          properties:
+                            label:
+                              type: string
+                              description: Period label.
+                            shortLabel:
+                              type: string
+                              description: Short period label.
+                            startDate:
+                              type: string
+                              description: Period start date.
+                            endDate:
+                              type: string
+                              description: Period end date.
+                            totalCount:
+                              type: integer
+                              description: Reviews in the period.
+                            countByRating:
+                              type: object
+                              description: Review count for each star rating, keyed `1` to `5`.
+                              additionalProperties:
+                                type: integer
+                          description: Numbers for this entry.
+              example:
+                summary:
+                  actual:
+                    totalCount: 56
+                dataPoints:
+                - actual:
+                    label: Nov 01, 2026
+                    shortLabel: Nov 01
+                    startDate: 11/01/2026
+                    endDate: 11/01/2026
+                    totalCount: 23
+                    countByRating:
+                      '1': 1
+                      '2': 0
+                      '3': 2
+                      '4': 8
+                      '5': 12
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/reports/review/by-location/review-distribution":
+    post:
+      summary: Review Distribution By Location
+      operationId: getReviewDistributionByLocation
+      description: Review Distribution By Location API returns the review count at each star rating for each location, for the selected period and sources.
+      tags:
+      - Report
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      - name: sindex
+        in: query
+        required: false
+        description: Start index of the first record. Default `0`.
+        schema:
+          type: integer
+          default: 0
+      - name: count
+        in: query
+        required: false
+        description: Number of records to return. Default `1000`.
+        schema:
+          type: integer
+          default: 1000
+      - name: sortBy
+        in: query
+        required: false
+        description: Field to sort by. Default `review-count`.
+        schema:
+          type: string
+          default: review-count
+      - name: sortOrder
+        in: query
+        required: false
+        description: Sort order. `0` ascending, `1` descending. Default `1`.
+        schema:
+          type: string
+          enum:
+          - '0'
+          - '1'
+          default: '1'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                startDate:
+                  type: string
+                  description: Start date in `MM/dd/YYYY` format.
+                endDate:
+                  type: string
+                  description: End date in `MM/dd/YYYY` format.
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  items:
+                    type: integer
+                reviewSites:
+                  type: array
+                  description: Review source ids to include, for example `2` Google and `110` Facebook. Send `[]` for all sources.
+                  items:
+                    type: integer
+            example:
+              startDate: 11/01/2026
+              endDate: 11/30/2026
+              businessNumbers:
+              - 169876543210123
+              - 169876543210456
+              reviewSites: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  summary:
+                    type: object
+                    properties:
+                      actual:
+                        type: object
+                        properties:
+                          totalCount:
+                            type: integer
+                            description: Total reviews.
+                        description: Totals.
+                    description: Totals for the period.
+                  dataPoints:
+                    type: array
+                    description: One entry per location.
+                    items:
+                      type: object
+                      properties:
+                        actual:
+                          type: object
+                          properties:
+                            label:
+                              type: string
+                              description: Location name.
+                            locationId:
+                              type: integer
+                              description: Location id.
+                            totalCount:
+                              type: integer
+                              description: Reviews for the location.
+                            countByRating:
+                              type: object
+                              description: Review count for each star rating, keyed `1` to `5`.
+                              additionalProperties:
+                                type: integer
+                          description: Numbers for this entry.
+                  totalCount:
+                    type: integer
+                    description: Number of locations.
+                  totalNonZeroCount:
+                    type: integer
+                    description: Locations with at least one review.
+              example:
+                summary:
+                  actual:
+                    totalCount: 56
+                dataPoints:
+                - actual:
+                    label: Downtown Austin, TX
+                    locationId: 1110001
+                    totalCount: 26
+                    countByRating:
+                      '1': 0
+                      '2': 0
+                      '3': 0
+                      '4': 6
+                      '5': 20
+                totalCount: 2
+                totalNonZeroCount: 2
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/reports/review/source/review-distribution":
+    post:
+      summary: Review Distribution By Source
+      operationId: getReviewDistributionBySource
+      description: Review Distribution By Source API returns the review count at each star rating for each review source, for the selected period and locations.
+      tags:
+      - Report
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      - name: sindex
+        in: query
+        required: false
+        description: Start index of the first record. Default `0`.
+        schema:
+          type: integer
+          default: 0
+      - name: count
+        in: query
+        required: false
+        description: Number of records to return. Default `1000`.
+        schema:
+          type: integer
+          default: 1000
+      - name: sortBy
+        in: query
+        required: false
+        description: Field to sort by. Default `review-count`.
+        schema:
+          type: string
+          default: review-count
+      - name: sortOrder
+        in: query
+        required: false
+        description: Sort order. `0` ascending, `1` descending. Default `1`.
+        schema:
+          type: string
+          enum:
+          - '0'
+          - '1'
+          default: '1'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                startDate:
+                  type: string
+                  description: Start date in `MM/dd/YYYY` format.
+                endDate:
+                  type: string
+                  description: End date in `MM/dd/YYYY` format.
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  items:
+                    type: integer
+                reviewSites:
+                  type: array
+                  description: Review source ids to include, for example `2` Google and `110` Facebook. Send `[]` for all sources.
+                  items:
+                    type: integer
+            example:
+              startDate: 11/01/2026
+              endDate: 11/30/2026
+              businessNumbers:
+              - 169876543210123
+              - 169876543210456
+              reviewSites: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  summary:
+                    type: object
+                    properties:
+                      actual:
+                        type: object
+                        properties:
+                          totalCount:
+                            type: integer
+                            description: Total reviews.
+                        description: Totals.
+                    description: Totals for the period.
+                  dataPoints:
+                    type: array
+                    description: One entry per review source.
+                    items:
+                      type: object
+                      properties:
+                        actual:
+                          type: object
+                          properties:
+                            label:
+                              type: string
+                              description: Review source name.
+                            sourceId:
+                              type: integer
+                              description: Review source id.
+                            totalCount:
+                              type: integer
+                              description: Reviews from the source.
+                            countByRating:
+                              type: object
+                              description: Review count for each star rating, keyed `1` to `5`.
+                              additionalProperties:
+                                type: integer
+                          description: Numbers for this entry.
+                  dataPresent:
+                    type: boolean
+                    description: Whether any reviews exist in the period.
+              example:
+                summary:
+                  actual:
+                    totalCount: 56
+                dataPoints:
+                - actual:
+                    label: Google
+                    sourceId: 2
+                    totalCount: 41
+                    countByRating:
+                      '1': 1
+                      '2': 0
+                      '3': 0
+                      '4': 7
+                      '5': 33
+                dataPresent: true
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+  "/v1/reports/leaderboard/reviews-received":
+    post:
+      summary: Leaderboard Reviews Received
+      operationId: getLeaderboardReviewsReceived
+      description: Leaderboard Reviews Received API returns how many reviews each employee was tagged on, for the selected period and locations.
+      tags:
+      - Report
+      parameters:
+      - name: x-api-key
+        in: header
+        required: true
+        description: Your API key from Birdeye.
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        required: true
+        description: Your Birdeye business number.
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        required: false
+        description: Media type of the JSON request body.
+        schema:
+          type: string
+          default: application/json
+      - name: sindex
+        in: query
+        required: false
+        description: Start index of the first record. Default `0`.
+        schema:
+          type: integer
+          default: 0
+      - name: count
+        in: query
+        required: false
+        description: Number of records to return. Default `1000`.
+        schema:
+          type: integer
+          default: 1000
+      - name: sortBy
+        in: query
+        required: false
+        description: Field to sort by. Default `review-count`.
+        schema:
+          type: string
+          default: review-count
+      - name: sortOrder
+        in: query
+        required: false
+        description: Sort order. `0` ascending, `1` descending. Default `1`.
+        schema:
+          type: string
+          enum:
+          - '0'
+          - '1'
+          default: '1'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                startDate:
+                  type: string
+                  description: Start date in `MM/dd/YYYY` format.
+                endDate:
+                  type: string
+                  description: End date in `MM/dd/YYYY` format.
+                businessNumbers:
+                  type: array
+                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  items:
+                    type: integer
+                reviewSites:
+                  type: array
+                  description: Review source ids to include, for example `2` Google and `110` Facebook. Send `[]` for all sources.
+                  items:
+                    type: integer
+                employeeIds:
+                  type: array
+                  description: Employee ids to include. Send `[]` for all.
+                  items:
+                    type: integer
+            example:
+              startDate: 11/01/2026
+              endDate: 11/30/2026
+              businessNumbers:
+              - 169876543210123
+              - 169876543210456
+              reviewSites: []
+              employeeIds: []
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  summary:
+                    type: object
+                    properties:
+                      actual:
+                        type: object
+                        properties:
+                          totalCount:
+                            type: integer
+                            description: Total reviews.
+                        description: Totals.
+                    description: Totals for the period.
+                  dataPoints:
+                    type: array
+                    description: One entry per employee.
+                    items:
+                      type: object
+                      properties:
+                        actual:
+                          type: object
+                          properties:
+                            userId:
+                              type: integer
+                              description: Employee id.
+                            label:
+                              type: string
+                              description: Employee name.
+                            emailId:
+                              type: string
+                              description: Employee email.
+                            totalCount:
+                              type: integer
+                              description: Reviews for the employee.
+                          description: Numbers for this entry.
+                  totalCount:
+                    type: integer
+                    description: Number of employees.
+              example:
+                summary:
+                  actual:
+                    totalCount: 38
+                dataPoints:
+                - actual:
+                    userId: 55231
+                    label: Jane Doe
+                    emailId: jane.doe@example.com
+                    totalCount: 21
+                totalCount: 12
+        '400':
+          description: Bad Request
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1167Model"
+              examples:
+                api_key_missing:
+                  value:
+                    code: 1167
+                    message: API key is missing
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
   "/v1/survey/{survey_id}":
     get:
       responses:
