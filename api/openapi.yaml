@@ -15013,7 +15013,7 @@ paths:
     post:
       summary: Review Rating Distribution Over Time
       operationId: getReviewRatingDistributionOverTime
-      description: Review Rating Distribution Over Time API returns, for each period, how many reviews were received at each star rating for the selected locations and sources.
+      description: Review Rating Distribution Over Time API returns how many reviews were received at each star rating across the whole selected date range, for the selected locations and sources. The response has a single data point covering the range.
       tags:
       - Report
       parameters:
@@ -15051,7 +15051,7 @@ paths:
                   description: End date in `MM/dd/YYYY` format.
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  description: Business Numbers under enterprise account. Send `[]` for all locations. Numbers that do not belong to the account are ignored.
                   items:
                     type: integer
                 reviewSites:
@@ -15076,47 +15076,40 @@ paths:
                 properties:
                   dataPoints:
                     type: array
-                    description: One entry per period.
+                    description: One entry covering the selected date range.
                     items:
                       type: object
                       properties:
                         actual:
                           type: object
+                          description: Numbers for this entry.
                           properties:
-                            label:
-                              type: string
-                              description: Period label.
-                            shortLabel:
-                              type: string
-                              description: Short period label.
                             startDate:
                               type: string
-                              description: Period start date.
+                              description: Range start date.
                             endDate:
                               type: string
-                              description: Period end date.
+                              description: Range end date.
                             countByRating:
                               type: object
-                              description: Review count for each star rating, keyed `1` to `5`.
+                              description: Review count for each star rating, keyed `1` to `5`. Key `0` counts reviews without a star rating.
                               additionalProperties:
                                 type: integer
-                          description: Numbers for this entry.
                   dataPresent:
                     type: boolean
-                    description: Whether any reviews exist in the period.
+                    description: Whether any reviews match the filters.
               example:
                 dataPoints:
                 - actual:
-                    label: Nov 01, 2026
-                    shortLabel: Nov 01
                     startDate: 11/01/2026
-                    endDate: 11/01/2026
+                    endDate: 11/30/2026
                     countByRating:
-                      '1': 1
-                      '2': 0
-                      '3': 2
-                      '4': 6
-                      '5': 21
+                      '0': 3
+                      '1': 23
+                      '2': 4
+                      '3': 9
+                      '4': 15
+                      '5': 169
                 dataPresent: true
         '400':
           description: Bad Request
@@ -15155,7 +15148,7 @@ paths:
     post:
       summary: Review Sentiment Distribution Over Time
       operationId: getReviewSentimentDistributionOverTime
-      description: Review Sentiment Distribution Over Time API returns, for each period, how many reviews were positive, neutral and negative for the selected locations and sources.
+      description: 'Review Sentiment Distribution Over Time API returns how many reviews were negative, neutral and positive across the whole selected date range, for the selected locations and sources. Sentiment follows the star rating: 1-2 stars negative, 3 stars or no rating neutral, 4-5 stars positive. The response has a single data point covering the range.'
       tags:
       - Report
       parameters:
@@ -15193,7 +15186,7 @@ paths:
                   description: End date in `MM/dd/YYYY` format.
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  description: Business Numbers under enterprise account. Send `[]` for all locations. Numbers that do not belong to the account are ignored.
                   items:
                     type: integer
                 reviewSites:
@@ -15218,45 +15211,29 @@ paths:
                 properties:
                   dataPoints:
                     type: array
-                    description: One entry per period.
+                    description: One entry covering the selected date range.
                     items:
                       type: object
                       properties:
                         actual:
                           type: object
+                          description: Numbers for this entry.
                           properties:
-                            label:
-                              type: string
-                              description: Period label.
-                            shortLabel:
-                              type: string
-                              description: Short period label.
-                            startDate:
-                              type: string
-                              description: Period start date.
-                            endDate:
-                              type: string
-                              description: Period end date.
                             countBySentiment:
                               type: object
-                              description: Review count for each sentiment.
+                              description: 'Review count by sentiment: `-1` negative, `0` neutral, `1` positive.'
                               additionalProperties:
                                 type: integer
-                          description: Numbers for this entry.
                   dataPresent:
                     type: boolean
-                    description: Whether any reviews exist in the period.
+                    description: Whether any reviews match the filters.
               example:
                 dataPoints:
                 - actual:
-                    label: Nov 01, 2026
-                    shortLabel: Nov 01
-                    startDate: 11/01/2026
-                    endDate: 11/01/2026
                     countBySentiment:
-                      positive: 24
-                      neutral: 3
-                      negative: 2
+                      "-1": 27
+                      '0': 12
+                      '1': 184
                 dataPresent: true
         '400':
           description: Bad Request
@@ -15335,7 +15312,7 @@ paths:
       - name: sortBy
         in: query
         required: false
-        description: Field to sort by.
+        description: Field to sort by. Rows are ordered by review count when omitted.
         schema:
           type: string
       - name: sortOrder
@@ -15363,7 +15340,7 @@ paths:
                   description: End date in `MM/dd/YYYY` format.
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  description: Business Numbers under enterprise account. Send `[]` for all locations. Numbers that do not belong to the account are ignored.
                   items:
                     type: integer
                 reviewSites:
@@ -15388,9 +15365,11 @@ paths:
                 properties:
                   summary:
                     type: object
+                    description: Totals for the period.
                     properties:
                       actual:
                         type: object
+                        description: Totals.
                         properties:
                           totalCount:
                             type: integer
@@ -15398,8 +15377,9 @@ paths:
                           avgRating:
                             type: number
                             description: Average rating.
-                        description: Totals.
-                    description: Totals for the period.
+                          avgRatingDecimaled:
+                            type: number
+                            description: Average rating rounded to one decimal place.
                   dataPoints:
                     type: array
                     description: One entry per review source.
@@ -15408,40 +15388,46 @@ paths:
                       properties:
                         actual:
                           type: object
+                          description: Numbers for this entry.
                           properties:
                             label:
                               type: string
                               description: Review source name.
-                            sourceId:
-                              type: integer
-                              description: Review source id.
                             totalCount:
                               type: integer
                               description: Reviews from the source.
                             avgRating:
                               type: number
                               description: Average rating from the source.
-                          description: Numbers for this entry.
-                  totalCount:
-                    type: integer
-                    description: Number of sources.
+                            avgRatingDecimaled:
+                              type: number
+                              description: Average rating rounded to one decimal place.
+                            sourceId:
+                              type: integer
+                              description: Review source id.
+                  dataPresent:
+                    type: boolean
+                    description: Whether any reviews match the filters.
               example:
                 summary:
                   actual:
                     totalCount: 56
                     avgRating: 4.5
+                    avgRatingDecimaled: 4.5
                 dataPoints:
                 - actual:
                     label: Google
-                    sourceId: 2
                     totalCount: 41
                     avgRating: 4.6
+                    avgRatingDecimaled: 4.6
+                    sourceId: 2
                 - actual:
                     label: Facebook
-                    sourceId: 110
                     totalCount: 15
                     avgRating: 4.2
-                totalCount: 2
+                    avgRatingDecimaled: 4.2
+                    sourceId: 110
+                dataPresent: true
         '400':
           description: Bad Request
           content:
@@ -15479,7 +15465,7 @@ paths:
     post:
       summary: Leaderboard Average Rating
       operationId: getLeaderboardAverageRating
-      description: Leaderboard Average Rating API returns the number of reviews and the average rating for each employee tagged on reviews, for the selected period and locations.
+      description: Leaderboard Average Rating API returns, for each employee tagged on reviews, the number of tagged reviews and their average rating, for the selected period and locations. A review tagged with several employees counts once for each of them.
       tags:
       - Report
       parameters:
@@ -15548,7 +15534,7 @@ paths:
                   description: End date in `MM/dd/YYYY` format.
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  description: Business Numbers under enterprise account. Send `[]` for all locations. Numbers that do not belong to the account are ignored.
                   items:
                     type: integer
                 reviewSites:
@@ -15579,18 +15565,25 @@ paths:
                 properties:
                   summary:
                     type: object
+                    description: Totals for the period.
                     properties:
                       actual:
                         type: object
+                        description: Totals.
                         properties:
                           totalCount:
                             type: integer
-                            description: Total reviews.
+                            description: Total tagged reviews.
                           avgRating:
                             type: number
                             description: Average rating.
-                        description: Totals.
-                    description: Totals for the period.
+                          avgRatingDecimaled:
+                            type: number
+                            description: Average rating rounded to one decimal place.
+                      compare:
+                        type: object
+                        description: Comparison totals. Empty unless a comparison period is requested.
+                        properties: {}
                   dataPoints:
                     type: array
                     description: One entry per employee.
@@ -15599,6 +15592,7 @@ paths:
                       properties:
                         actual:
                           type: object
+                          description: Numbers for this entry.
                           properties:
                             userId:
                               type: integer
@@ -15611,19 +15605,20 @@ paths:
                               description: Employee email.
                             totalCount:
                               type: integer
-                              description: Reviews for the employee.
+                              description: Reviews tagged with the employee.
                             avgRating:
                               type: number
                               description: Average rating for the employee.
-                          description: Numbers for this entry.
-                  totalCount:
-                    type: integer
-                    description: Number of employees.
+                            avgRatingDecimaled:
+                              type: number
+                              description: Average rating rounded to one decimal place.
               example:
                 summary:
                   actual:
                     totalCount: 38
                     avgRating: 4.7
+                    avgRatingDecimaled: 4.7
+                  compare: {}
                 dataPoints:
                 - actual:
                     userId: 55231
@@ -15631,7 +15626,7 @@ paths:
                     emailId: jane.doe@example.com
                     totalCount: 21
                     avgRating: 4.8
-                totalCount: 12
+                    avgRatingDecimaled: 4.8
         '400':
           description: Bad Request
           content:
@@ -15669,7 +15664,7 @@ paths:
     post:
       summary: Review Distribution Over Time
       operationId: getReviewDistributionOverTime
-      description: Review Distribution Over Time API returns the total review count and the count at each star rating for each period, for the selected locations and sources.
+      description: Review Distribution Over Time API returns the review count and the count at each star rating for each period in the selected date range, for the selected locations and sources.
       tags:
       - Report
       parameters:
@@ -15707,7 +15702,7 @@ paths:
                   description: End date in `MM/dd/YYYY` format.
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  description: Business Numbers under enterprise account. Send `[]` for all locations. Numbers that do not belong to the account are ignored.
                   items:
                     type: integer
                 reviewSites:
@@ -15715,6 +15710,15 @@ paths:
                   description: Review source ids to include, for example `2` Google and `110` Facebook. Send `[]` for all sources.
                   items:
                     type: integer
+                groupByType:
+                  type: string
+                  description: 'Period size for each data point. When omitted it is picked from the date range: `day` up to 89 days, `week` up to 364 days, `month` up to about 5 years, then `quarter`.'
+                  enum:
+                  - day
+                  - week
+                  - month
+                  - quarter
+                  - year
             example:
               startDate: 11/01/2026
               endDate: 11/30/2026
@@ -15732,15 +15736,15 @@ paths:
                 properties:
                   summary:
                     type: object
+                    description: Totals for the period.
                     properties:
                       actual:
                         type: object
+                        description: Totals.
                         properties:
                           totalCount:
                             type: integer
                             description: Total reviews.
-                        description: Totals.
-                    description: Totals for the period.
                   dataPoints:
                     type: array
                     description: One entry per period.
@@ -15749,6 +15753,7 @@ paths:
                       properties:
                         actual:
                           type: object
+                          description: Numbers for this entry.
                           properties:
                             label:
                               type: string
@@ -15756,38 +15761,50 @@ paths:
                             shortLabel:
                               type: string
                               description: Short period label.
+                            totalCount:
+                              type: integer
+                              description: Reviews in the period.
                             startDate:
                               type: string
                               description: Period start date.
                             endDate:
                               type: string
                               description: Period end date.
-                            totalCount:
-                              type: integer
-                              description: Reviews in the period.
                             countByRating:
                               type: object
-                              description: Review count for each star rating, keyed `1` to `5`.
+                              description: Review count for each star rating, keyed `1` to `5`. Key `0` counts reviews without a star rating.
                               additionalProperties:
                                 type: integer
-                          description: Numbers for this entry.
+                  dataPresent:
+                    type: boolean
+                    description: Whether any reviews match the filters.
+                  dateDiff:
+                    type: integer
+                    description: Number of days in the selected range.
+                  groupByType:
+                    type: string
+                    description: Period size used for the data points.
               example:
                 summary:
                   actual:
-                    totalCount: 56
+                    totalCount: 223
                 dataPoints:
                 - actual:
-                    label: Nov 01, 2026
-                    shortLabel: Nov 01
+                    label: Nov 1, 2026
+                    shortLabel: Nov 1 '26
+                    totalCount: 11
                     startDate: 11/01/2026
                     endDate: 11/01/2026
-                    totalCount: 23
                     countByRating:
-                      '1': 1
+                      '0': 0
+                      '1': 4
                       '2': 0
-                      '3': 2
-                      '4': 8
-                      '5': 12
+                      '3': 0
+                      '4': 0
+                      '5': 7
+                dataPresent: true
+                dateDiff: 30
+                groupByType: day
         '400':
           description: Bad Request
           content:
@@ -15825,7 +15842,7 @@ paths:
     post:
       summary: Review Distribution By Location
       operationId: getReviewDistributionByLocation
-      description: Review Distribution By Location API returns the review count at each star rating for each location, for the selected period and sources.
+      description: Review Distribution By Location API returns the review count and the count at each star rating for each location, for the selected period and sources. Locations without reviews are listed with a zero count.
       tags:
       - Report
       parameters:
@@ -15894,7 +15911,7 @@ paths:
                   description: End date in `MM/dd/YYYY` format.
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  description: Business Numbers under enterprise account. Send `[]` for all locations. Numbers that do not belong to the account are ignored.
                   items:
                     type: integer
                 reviewSites:
@@ -15919,15 +15936,15 @@ paths:
                 properties:
                   summary:
                     type: object
+                    description: Totals for the period.
                     properties:
                       actual:
                         type: object
+                        description: Totals.
                         properties:
                           totalCount:
                             type: integer
                             description: Total reviews.
-                        description: Totals.
-                    description: Totals for the period.
                   dataPoints:
                     type: array
                     description: One entry per location.
@@ -15936,45 +15953,50 @@ paths:
                       properties:
                         actual:
                           type: object
+                          description: Numbers for this entry.
                           properties:
                             label:
                               type: string
                               description: Location name.
-                            locationId:
-                              type: integer
-                              description: Location id.
                             totalCount:
                               type: integer
                               description: Reviews for the location.
                             countByRating:
                               type: object
-                              description: Review count for each star rating, keyed `1` to `5`.
+                              description: Review count for each star rating, keyed `1` to `5`. Key `0` counts reviews without a star rating.
                               additionalProperties:
                                 type: integer
-                          description: Numbers for this entry.
-                  totalCount:
-                    type: integer
-                    description: Number of locations.
-                  totalNonZeroCount:
-                    type: integer
-                    description: Locations with at least one review.
+                            nodeId:
+                              type: integer
+                              description: Location node id.
+                            locationId:
+                              type: integer
+                              description: Location id.
+                            totalNonZeroCount:
+                              type: integer
+                              description: Reviews for the location that have a star rating.
+                  dataPresent:
+                    type: boolean
+                    description: Whether any reviews match the filters.
               example:
                 summary:
                   actual:
-                    totalCount: 56
+                    totalCount: 26
                 dataPoints:
                 - actual:
                     label: Downtown Austin, TX
-                    locationId: 1110001
                     totalCount: 26
                     countByRating:
+                      '0': 0
                       '1': 0
                       '2': 0
                       '3': 0
                       '4': 6
                       '5': 20
-                totalCount: 2
-                totalNonZeroCount: 2
+                    nodeId: 1110001
+                    locationId: 1110001
+                    totalNonZeroCount: 26
+                dataPresent: true
         '400':
           description: Bad Request
           content:
@@ -16012,7 +16034,7 @@ paths:
     post:
       summary: Review Distribution By Source
       operationId: getReviewDistributionBySource
-      description: Review Distribution By Source API returns the review count at each star rating for each review source, for the selected period and locations.
+      description: Review Distribution By Source API returns the review count and the count at each star rating for each review source, for the selected period and locations.
       tags:
       - Report
       parameters:
@@ -16081,7 +16103,7 @@ paths:
                   description: End date in `MM/dd/YYYY` format.
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  description: Business Numbers under enterprise account. Send `[]` for all locations. Numbers that do not belong to the account are ignored.
                   items:
                     type: integer
                 reviewSites:
@@ -16106,15 +16128,15 @@ paths:
                 properties:
                   summary:
                     type: object
+                    description: Totals for the period.
                     properties:
                       actual:
                         type: object
+                        description: Totals.
                         properties:
                           totalCount:
                             type: integer
                             description: Total reviews.
-                        description: Totals.
-                    description: Totals for the period.
                   dataPoints:
                     type: array
                     description: One entry per review source.
@@ -16123,25 +16145,25 @@ paths:
                       properties:
                         actual:
                           type: object
+                          description: Numbers for this entry.
                           properties:
                             label:
                               type: string
                               description: Review source name.
-                            sourceId:
-                              type: integer
-                              description: Review source id.
                             totalCount:
                               type: integer
                               description: Reviews from the source.
                             countByRating:
                               type: object
-                              description: Review count for each star rating, keyed `1` to `5`.
+                              description: Review count for each star rating, keyed `1` to `5`. Key `0` counts reviews without a star rating.
                               additionalProperties:
                                 type: integer
-                          description: Numbers for this entry.
+                            sourceId:
+                              type: integer
+                              description: Review source id.
                   dataPresent:
                     type: boolean
-                    description: Whether any reviews exist in the period.
+                    description: Whether any reviews match the filters.
               example:
                 summary:
                   actual:
@@ -16149,14 +16171,15 @@ paths:
                 dataPoints:
                 - actual:
                     label: Google
-                    sourceId: 2
                     totalCount: 41
                     countByRating:
+                      '0': 0
                       '1': 1
                       '2': 0
                       '3': 0
                       '4': 7
                       '5': 33
+                    sourceId: 2
                 dataPresent: true
         '400':
           description: Bad Request
@@ -16195,7 +16218,7 @@ paths:
     post:
       summary: Leaderboard Reviews Received
       operationId: getLeaderboardReviewsReceived
-      description: Leaderboard Reviews Received API returns how many reviews each employee was tagged on, for the selected period and locations.
+      description: Leaderboard Reviews Received API returns how many reviews each employee was tagged on, for the selected period and locations. A review tagged with several employees counts once for each of them.
       tags:
       - Report
       parameters:
@@ -16264,7 +16287,7 @@ paths:
                   description: End date in `MM/dd/YYYY` format.
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  description: Business Numbers under enterprise account. Send `[]` for all locations. Numbers that do not belong to the account are ignored.
                   items:
                     type: integer
                 reviewSites:
@@ -16295,15 +16318,19 @@ paths:
                 properties:
                   summary:
                     type: object
+                    description: Totals for the period.
                     properties:
                       actual:
                         type: object
+                        description: Totals.
                         properties:
                           totalCount:
                             type: integer
-                            description: Total reviews.
-                        description: Totals.
-                    description: Totals for the period.
+                            description: Total tagged reviews.
+                      compare:
+                        type: object
+                        description: Comparison totals. Empty unless a comparison period is requested.
+                        properties: {}
                   dataPoints:
                     type: array
                     description: One entry per employee.
@@ -16312,6 +16339,7 @@ paths:
                       properties:
                         actual:
                           type: object
+                          description: Numbers for this entry.
                           properties:
                             userId:
                               type: integer
@@ -16324,22 +16352,18 @@ paths:
                               description: Employee email.
                             totalCount:
                               type: integer
-                              description: Reviews for the employee.
-                          description: Numbers for this entry.
-                  totalCount:
-                    type: integer
-                    description: Number of employees.
+                              description: Reviews tagged with the employee.
               example:
                 summary:
                   actual:
                     totalCount: 38
+                  compare: {}
                 dataPoints:
                 - actual:
                     userId: 55231
                     label: Jane Doe
                     emailId: jane.doe@example.com
                     totalCount: 21
-                totalCount: 12
         '400':
           description: Bad Request
           content:
