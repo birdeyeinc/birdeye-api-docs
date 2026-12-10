@@ -13363,7 +13363,7 @@ paths:
                   description: End date in `MM/dd/YYYY` format.
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  description: Business Numbers under enterprise account. Send `[]` for all locations. Numbers outside your account return `400` with code `5556`.
                   items:
                     type: integer
                 socialChannels:
@@ -13472,6 +13472,10 @@ paths:
                   value:
                     code: 1167
                     message: API key is missing
+                invalid_business_numbers:
+                  value:
+                    code: 5556
+                    message: One or few BusinessIds are Invalid
         '401':
           description: Unauthorized
           content:
@@ -13550,7 +13554,7 @@ paths:
                   description: End date in `MM/dd/YYYY` format.
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  description: Business Numbers under enterprise account. Send `[]` for all locations. Numbers outside your account return `400` with code `5556`.
                   items:
                     type: integer
                 socialChannels:
@@ -13662,6 +13666,10 @@ paths:
                   value:
                     code: 1167
                     message: API key is missing
+                invalid_business_numbers:
+                  value:
+                    code: 5556
+                    message: One or few BusinessIds are Invalid
         '401':
           description: Unauthorized
           content:
@@ -13688,7 +13696,7 @@ paths:
     post:
       summary: Social Engagement Rate
       operationId: getSocialEngagementRate
-      description: Social Engagement Rate API returns the post engagement rate of a social channel over time for the selected locations.
+      description: Social Engagement Rate API returns the post engagement rate of a social channel over time for the selected locations. Supported for enterprise accounts only; a reseller business number returns `400`, since this data exists per business.
       tags:
       - Report
       parameters:
@@ -13733,7 +13741,7 @@ paths:
                   description: End date in `MM/dd/YYYY` format.
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  description: Business Numbers under enterprise account. Send `[]` for all locations. Numbers outside your account return `400` with code `5556`.
                   items:
                     type: integer
             example:
@@ -13788,6 +13796,10 @@ paths:
                   value:
                     code: 1167
                     message: API key is missing
+                invalid_business_numbers:
+                  value:
+                    code: 5556
+                    message: One or few BusinessIds are Invalid
         '401':
           description: Unauthorized
           content:
@@ -13852,7 +13864,7 @@ paths:
                   description: End date in `MM/dd/YYYY` format.
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  description: Business Numbers under enterprise account. Send `[]` for all locations. Numbers outside your account return `400` with code `5556`.
                   items:
                     type: integer
                 socialChannels:
@@ -13913,6 +13925,10 @@ paths:
                   value:
                     code: 1167
                     message: API key is missing
+                invalid_business_numbers:
+                  value:
+                    code: 5556
+                    message: One or few BusinessIds are Invalid
         '401':
           description: Unauthorized
           content:
@@ -13977,7 +13993,7 @@ paths:
                   description: End date in `MM/dd/YYYY` format.
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  description: Business Numbers under enterprise account. Send `[]` for all locations. Numbers outside your account return `400` with code `5556`.
                   items:
                     type: integer
                 reviewSites:
@@ -14039,6 +14055,10 @@ paths:
                   value:
                     code: 1167
                     message: API key is missing
+                invalid_business_numbers:
+                  value:
+                    code: 5556
+                    message: One or few BusinessIds are Invalid
         '401':
           description: Unauthorized
           content:
@@ -14103,7 +14123,7 @@ paths:
                   description: End date in `MM/dd/YYYY` format.
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  description: Business Numbers under enterprise account. Send `[]` for all locations. Numbers outside your account return `400` with code `5556`.
                   items:
                     type: integer
                 reviewSites:
@@ -14187,6 +14207,10 @@ paths:
                   value:
                     code: 1167
                     message: API key is missing
+                invalid_business_numbers:
+                  value:
+                    code: 5556
+                    message: One or few BusinessIds are Invalid
         '401':
           description: Unauthorized
           content:
@@ -14251,7 +14275,7 @@ paths:
                   description: End date in `MM/dd/YYYY` format.
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  description: Business Numbers under enterprise account. Send `[]` for all locations. Numbers outside your account return `400` with code `5556`.
                   items:
                     type: integer
                 reviewSites:
@@ -14337,6 +14361,10 @@ paths:
                   value:
                     code: 1167
                     message: API key is missing
+                invalid_business_numbers:
+                  value:
+                    code: 5556
+                    message: One or few BusinessIds are Invalid
         '401':
           description: Unauthorized
           content:
@@ -14363,7 +14391,7 @@ paths:
     post:
       summary: Review Tags Over Time
       operationId: getReviewTagsOverTime
-      description: Review Tags Over Time API returns how many reviews carried a review tag over time for the selected locations.
+      description: Review Tags Over Time API returns how many reviews carried a review tag over time for the selected locations. Supported for enterprise accounts only; a reseller business number returns `400`, since this data exists per business.
       tags:
       - Report
       parameters:
@@ -14401,7 +14429,7 @@ paths:
                   description: End date in `MM/dd/YYYY` format.
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  description: Business Numbers under enterprise account. Send `[]` for all locations. Numbers outside your account return `400` with code `5556`.
                   items:
                     type: integer
                 tagId:
@@ -14476,6 +14504,10 @@ paths:
                   value:
                     code: 1167
                     message: API key is missing
+                invalid_business_numbers:
+                  value:
+                    code: 5556
+                    message: One or few BusinessIds are Invalid
         '401':
           description: Unauthorized
           content:
@@ -14502,7 +14534,7 @@ paths:
     post:
       summary: Review Tags By Count
       operationId: getReviewTagsByCount
-      description: Review Tags By Count API returns how many reviews carried each review tag for the selected period and locations.
+      description: Review Tags By Count API returns how many reviews carried each review tag for the selected period and locations. Supported for enterprise accounts only; a reseller business number returns `400`, since this data exists per business.
       tags:
       - Report
       parameters:
@@ -14571,7 +14603,7 @@ paths:
                   description: End date in `MM/dd/YYYY` format.
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  description: Business Numbers under enterprise account. Send `[]` for all locations. Numbers outside your account return `400` with code `5556`.
                   items:
                     type: integer
                 tagIds:
@@ -14642,6 +14674,10 @@ paths:
                   value:
                     code: 1167
                     message: API key is missing
+                invalid_business_numbers:
+                  value:
+                    code: 5556
+                    message: One or few BusinessIds are Invalid
         '401':
           description: Unauthorized
           content:
@@ -14737,7 +14773,7 @@ paths:
                   description: End date in `MM/dd/YYYY` format.
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  description: Business Numbers under enterprise account. Send `[]` for all locations. Numbers outside your account return `400` with code `5556`.
                   items:
                     type: integer
                 employeeIds:
@@ -14822,6 +14858,10 @@ paths:
                   value:
                     code: 1167
                     message: API key is missing
+                invalid_business_numbers:
+                  value:
+                    code: 5556
+                    message: One or few BusinessIds are Invalid
         '401':
           description: Unauthorized
           content:
@@ -14916,7 +14956,7 @@ paths:
                   description: End date in `MM/dd/YYYY` format.
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  description: Business Numbers under enterprise account. Send `[]` for all locations. Numbers outside your account return `400` with code `5556`.
                   items:
                     type: integer
             example:
@@ -14987,6 +15027,10 @@ paths:
                   value:
                     code: 1167
                     message: API key is missing
+                invalid_business_numbers:
+                  value:
+                    code: 5556
+                    message: One or few BusinessIds are Invalid
         '401':
           description: Unauthorized
           content:
@@ -16447,7 +16491,7 @@ paths:
               properties:
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  description: Business Numbers under enterprise account. Send `[]` for all locations. Numbers outside your account return `400` with code `5556`.
                   items:
                     type: integer
                 order:
@@ -16550,6 +16594,10 @@ paths:
                   value:
                     code: 1167
                     message: API key is missing
+                invalid_business_numbers:
+                  value:
+                    code: 5556
+                    message: One or few BusinessIds are Invalid
         '401':
           description: Unauthorized
           content:
@@ -16642,7 +16690,7 @@ paths:
                     type: string
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  description: Business Numbers under enterprise account. Send `[]` for all locations. Numbers outside your account return `400` with code `5556`.
                   items:
                     type: integer
                 socialChannels:
@@ -16702,6 +16750,10 @@ paths:
                   value:
                     code: 1167
                     message: API key is missing
+                invalid_business_numbers:
+                  value:
+                    code: 5556
+                    message: One or few BusinessIds are Invalid
         '401':
           description: Unauthorized
           content:
@@ -16774,7 +16826,7 @@ paths:
               properties:
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  description: Business Numbers under enterprise account. Send `[]` for all locations. Numbers outside your account return `400` with code `5556`.
                   items:
                     type: integer
                 sortOrder:
@@ -16868,6 +16920,10 @@ paths:
                   value:
                     code: 1167
                     message: API key is missing
+                invalid_business_numbers:
+                  value:
+                    code: 5556
+                    message: One or few BusinessIds are Invalid
         '401':
           description: Unauthorized
           content:
@@ -17143,7 +17199,7 @@ paths:
               properties:
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account. Send `[]` for all locations.
+                  description: Business Numbers under enterprise account. Send `[]` for all locations. Numbers outside your account return `400` with code `5556`.
                   items:
                     type: integer
             example:
@@ -17183,6 +17239,10 @@ paths:
                   value:
                     code: 1167
                     message: API key is missing
+                invalid_business_numbers:
+                  value:
+                    code: 5556
+                    message: One or few BusinessIds are Invalid
         '401':
           description: Unauthorized
           content:
@@ -32387,6 +32447,11 @@ paths:
             schema:
               type: object
               properties:
+                businessNumbers:
+                  type: array
+                  description: Business numbers of accounts under your reseller. Omit or send `[]` for all. Numbers outside your account return `400` with code `5556`.
+                  items:
+                    type: integer
                 searchStr:
                   type: string
                   description: Search text matched against business names.
@@ -32481,6 +32546,10 @@ paths:
                   value:
                     code: 1167
                     message: API key is missing
+                invalid_business_numbers:
+                  value:
+                    code: 5556
+                    message: One or few BusinessIds are Invalid
         '401':
           description: Unauthorized
           content:
@@ -32569,6 +32638,11 @@ paths:
             schema:
               type: object
               properties:
+                businessNumbers:
+                  type: array
+                  description: Business numbers of accounts under your reseller. Omit or send `[]` for all. Numbers outside your account return `400` with code `5556`.
+                  items:
+                    type: integer
                 sitesIds:
                   type: array
                   description: Ids of the listing sites to include. Use the `sourceId` values from this API. Send `[]` for all sites.
@@ -32661,6 +32735,10 @@ paths:
                   value:
                     code: 1167
                     message: API key is missing
+                invalid_business_numbers:
+                  value:
+                    code: 5556
+                    message: One or few BusinessIds are Invalid
         '401':
           description: Unauthorized
           content:
@@ -32734,7 +32812,7 @@ paths:
               properties:
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account.
+                  description: Business Numbers under enterprise account. Numbers outside your account return `400` with code `5556`.
                   items:
                     type: integer
                 recommendationStatus:
@@ -32860,6 +32938,10 @@ paths:
                   value:
                     code: 1167
                     message: API key is missing
+                invalid_business_numbers:
+                  value:
+                    code: 5556
+                    message: One or few BusinessIds are Invalid
         '401':
           description: Unauthorized
           content:
@@ -32919,7 +33001,7 @@ paths:
               properties:
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account.
+                  description: Business Numbers under enterprise account. Numbers outside your account return `400` with code `5556`.
                   items:
                     type: integer
                 rankingImpact:
@@ -32969,6 +33051,10 @@ paths:
                   value:
                     code: 1167
                     message: API key is missing
+                invalid_business_numbers:
+                  value:
+                    code: 5556
+                    message: One or few BusinessIds are Invalid
         '401':
           description: Unauthorized
           content:
@@ -32996,7 +33082,7 @@ paths:
       summary: Get Google Suggestions
       operationId: getGoogleSuggestions
       description: >-
-        Get Google Suggestions API returns edits that Google suggested for the business profile, such as a new phone number or hours, so you can see when Google tries to change listing data.
+        Get Google Suggestions API returns edits that Google suggested for the business profile, such as a new phone number or hours, so you can see when Google tries to change listing data. Supported for enterprise accounts only; a reseller business number returns `400`, since this data exists per business.
       tags:
       - Listing
       parameters:
@@ -33042,7 +33128,7 @@ paths:
               properties:
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account.
+                  description: Business Numbers under enterprise account. Numbers outside your account return `400` with code `5556`.
                   items:
                     type: integer
                 suggestionStatus:
@@ -33114,6 +33200,10 @@ paths:
                   value:
                     code: 1167
                     message: API key is missing
+                invalid_business_numbers:
+                  value:
+                    code: 5556
+                    message: One or few BusinessIds are Invalid
         '401':
           description: Unauthorized
           content:
@@ -33141,7 +33231,7 @@ paths:
       summary: Get Google Suggestions Count
       operationId: getGoogleSuggestionsCount
       description: >-
-        Get Google Suggestions Count API returns how many Google-suggested edits are pending, approved and rejected.
+        Get Google Suggestions Count API returns how many Google-suggested edits are pending, approved and rejected. Supported for enterprise accounts only; a reseller business number returns `400`, since this data exists per business.
       tags:
       - Listing
       parameters:
@@ -33173,7 +33263,7 @@ paths:
               properties:
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account.
+                  description: Business Numbers under enterprise account. Numbers outside your account return `400` with code `5556`.
                   items:
                     type: integer
                 fields:
@@ -33231,6 +33321,10 @@ paths:
                   value:
                     code: 1167
                     message: API key is missing
+                invalid_business_numbers:
+                  value:
+                    code: 5556
+                    message: One or few BusinessIds are Invalid
         '401':
           description: Unauthorized
           content:
@@ -33304,7 +33398,7 @@ paths:
               properties:
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account.
+                  description: Business Numbers under enterprise account. Numbers outside your account return `400` with code `5556`.
                   items:
                     type: integer
                 suppressionStatus:
@@ -33373,6 +33467,10 @@ paths:
                   value:
                     code: 1167
                     message: API key is missing
+                invalid_business_numbers:
+                  value:
+                    code: 5556
+                    message: One or few BusinessIds are Invalid
         '401':
           description: Unauthorized
           content:
@@ -33432,7 +33530,7 @@ paths:
               properties:
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account.
+                  description: Business Numbers under enterprise account. Numbers outside your account return `400` with code `5556`.
                   items:
                     type: integer
                 siteIds:
@@ -33494,6 +33592,10 @@ paths:
                   value:
                     code: 1167
                     message: API key is missing
+                invalid_business_numbers:
+                  value:
+                    code: 5556
+                    message: One or few BusinessIds are Invalid
         '401':
           description: Unauthorized
           content:
@@ -33560,7 +33662,7 @@ paths:
               properties:
                 businessNumbers:
                   type: array
-                  description: Business Numbers under enterprise account.
+                  description: Business Numbers under enterprise account. Numbers outside your account return `400` with code `5556`.
                   items:
                     type: integer
             example:
@@ -33595,6 +33697,10 @@ paths:
                   value:
                     code: 1167
                     message: API key is missing
+                invalid_business_numbers:
+                  value:
+                    code: 5556
+                    message: One or few BusinessIds are Invalid
         '401':
           description: Unauthorized
           content:
