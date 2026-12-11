@@ -1,0 +1,52 @@
+---
+title: "Get Social Location Insights By Location"
+description: "Get social reach, engagement and audience numbers for each location in the selected period."
+---
+
+```
+get_social_location_insights_by_location
+```
+
+## Description
+
+Get social reach, engagement and audience numbers for each location in the selected period.
+
+<Note>
+  **Account type: Enterprise and Reseller.** Reseller accounts must first select a sub-account with `select_reseller_sub_account`; the tool then runs against that sub-account.
+</Note>
+
+Use it to find out:
+
+- Which locations get the most reach or engagement on social
+- Audience size and growth per location
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in `MM/DD/YYYY` format. |
+| `endDate` | string | Yes | — | End date in `MM/DD/YYYY` format. |
+| `businessNumbers` | list[integer] | No | All locations | Location numbers to scope to. If omitted, all locations are included. |
+| `socialChannels` | list[string] | No | — | Channels to include, e.g. `facebook`, `instagram`, `linkedin`, `tiktok`. |
+| `sortBy` | string | No | `"reach"` | `reach`, `impressions`, `engagement` or `publishedPosts`. |
+| `sortOrder` | integer | No | `1` | 0 = ascending, 1 = descending. |
+| `startIndex` | integer | No | `0` | Zero-based offset for pagination. |
+| `count` | integer | No | `100` | Number of locations to return. |
+
+## Example Usage
+
+```
+Which location had the most social reach last month?
+```
+
+## Response Fields
+
+| Field | Description |
+|---|---|
+| `total` | Number of locations |
+| `dataPoints[]` | A `Total count` row, then one row per location with publishedPosts, reach, impressions, engagement, engagementRate, totalAudience, totalNetAudienceGrowth, likes, comments, shares, postLinkClicks, videoViews |
+
+## Notes
+
+- `businessNumbers` accepts location IDs from [`get_child_locations`](/mcp/tools/business/get-child-locations). Numbers outside the account return an error with code `5556`.
+- Use `startIndex` and `count` to page through results.

@@ -1,0 +1,48 @@
+---
+title: "Get QR Clicks By Source"
+description: "Get how many times review site links were clicked after scanning the review QR codes, for each review site."
+---
+
+```
+get_qr_clicks_by_source
+```
+
+## Description
+
+Get how many times review site links were clicked after scanning the review QR codes, for each review site.
+
+<Note>
+  **Account type: Enterprise and Reseller.** Reseller accounts must first select a sub-account with `select_reseller_sub_account`; the tool then runs against that sub-account.
+</Note>
+
+Use `get_qr_scan_count_over_time` for the scan trend; use this tool for the split by review site.
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in `MM/DD/YYYY` format. |
+| `endDate` | string | Yes | — | End date in `MM/DD/YYYY` format. |
+| `businessNumbers` | list[integer] | No | All locations | Location numbers to scope to. If omitted, all locations are included. |
+| `sortBy` | string | No | — | Field to sort by. |
+| `sortOrder` | integer | No | `0` | 0 = ascending, 1 = descending. |
+| `startIndex` | integer | No | `0` | Zero-based offset for pagination. |
+| `count` | integer | No | `100` | Number of review sites to return. |
+
+## Example Usage
+
+```
+Which review sites do customers pick after scanning our QR code?
+```
+
+## Response Fields
+
+| Field | Description |
+|---|---|
+| `summary.actual.clickCount` | Total clicks in the period |
+| `dataPoints[]` | One row per review site with its click count |
+
+## Notes
+
+- `businessNumbers` accepts location IDs from [`get_child_locations`](/mcp/tools/business/get-child-locations). Numbers outside the account return an error with code `5556`.
+- Use `startIndex` and `count` to page through results.

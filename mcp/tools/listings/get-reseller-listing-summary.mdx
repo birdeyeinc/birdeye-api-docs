@@ -1,0 +1,50 @@
+---
+title: "Get Reseller Listing Summary"
+description: "Get the reseller's Listings summary — how many sub-accounts, locations and listing sites the reseller manages in Listings."
+---
+
+```
+get_reseller_listing_summary
+```
+
+## Description
+
+Get the reseller's Listings summary — how many sub-accounts, locations and listing sites the reseller manages in Listings.
+
+<Note>
+  **Account type: Reseller only.** Runs against the reseller account itself, so no sub-account needs to be selected first. Enterprise accounts cannot use it.
+</Note>
+
+Use it to find out:
+
+- How many sub-accounts and locations the reseller has in Listings
+- How many listing sites are tracked across the reseller
+- Which listing site tabs are available for the reseller
+
+## Parameters
+
+This tool takes no parameters. The reseller account is resolved from the authenticated session.
+
+## Example Usage
+
+```
+How many locations do I have in Listings across my reseller?
+```
+
+```
+Give me a summary of my reseller listings
+```
+
+## Response Fields
+
+| Field | Description |
+|---|---|
+| `accountCount` | Number of sub-accounts under the reseller |
+| `locationsCount` | Number of locations across those sub-accounts |
+| `sitesCount` | Number of listing sites tracked |
+| `listingEnabled` | Whether Listings is enabled for the reseller |
+| `siteTabs[]` | Listing sites shown as tabs on the reseller Listings page |
+
+## Notes
+
+- No sub-account needs to be selected first; enterprise accounts get an error telling them the tool is for resellers only.

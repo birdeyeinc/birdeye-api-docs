@@ -5,6 +5,8 @@ description: "Tools for managing and analyzing your business listings across Goo
 
 ## Tools in this category
 
+### Listings management
+
 <CardGroup cols={1}>
   <Card title="get_listing" icon="address-card" href="/mcp/tools/listings/get-listing">
     Full listing profile for a single location — hours, categories, photos, per-site status
@@ -46,6 +48,52 @@ description: "Tools for managing and analyzing your business listings across Goo
     Permanently delete one or more Google Merchant products from the account
   </Card>
 </CardGroup>
+
+### Listing health
+
+<CardGroup cols={1}>
+  <Card title="get_listing_recommendations" icon="wand-magic-sparkles" href="/mcp/tools/listings/get-listing-recommendations">
+    AI recommendations for listing fields with their ranking impact
+  </Card>
+  <Card title="get_listing_recommendations_count" icon="hashtag" href="/mcp/tools/listings/get-listing-recommendations-count">
+    Pending, accepted and rejected listing recommendation counts
+  </Card>
+  <Card title="get_google_suggestions" icon="google" href="/mcp/tools/listings/get-google-suggestions">
+    Edits Google suggested for your business profiles (enterprise only)
+  </Card>
+  <Card title="get_google_suggestions_count" icon="hashtag" href="/mcp/tools/listings/get-google-suggestions-count">
+    Pending, approved and rejected Google suggestion counts (enterprise only)
+  </Card>
+  <Card title="get_duplicate_listings" icon="clone" href="/mcp/tools/listings/get-duplicate-listings">
+    Duplicate listings and their suppression status
+  </Card>
+  <Card title="get_duplicate_listings_count" icon="hashtag" href="/mcp/tools/listings/get-duplicate-listings-count">
+    Duplicate listing counts by suppression status
+  </Card>
+  <Card title="get_listing_connection_status" icon="plug" href="/mcp/tools/listings/get-listing-connection-status">
+    Locations not connected to a listing channel
+  </Card>
+</CardGroup>
+
+### Reseller listings
+
+<CardGroup cols={1}>
+  <Card title="get_reseller_listing_summary" icon="chart-simple" href="/mcp/tools/listings/get-reseller-listing-summary">
+    Reseller sub-account, location and listing site counts (reseller only)
+  </Card>
+  <Card title="get_reseller_listing_status_by_business" icon="building" href="/mcp/tools/listings/get-reseller-listing-status-by-business">
+    Listing sync status for each sub-account under the reseller (reseller only)
+  </Card>
+  <Card title="get_reseller_listing_status_by_site" icon="globe" href="/mcp/tools/listings/get-reseller-listing-status-by-site">
+    Listing sync status for each listing site across the reseller (reseller only)
+  </Card>
+</CardGroup>
+
+## Account Types
+
+- **Reseller only:** `get_reseller_listing_summary`, `get_reseller_listing_status_by_business` and `get_reseller_listing_status_by_site` run against the reseller account itself, so no sub-account needs to be selected first.
+- **Enterprise only:** `get_google_suggestions` and `get_google_suggestions_count` are not supported for reseller accounts.
+- All other listing tools work for enterprise accounts, and for reseller accounts once a sub-account is selected with `select_reseller_sub_account`.
 
 ## Location-Level Tools
 

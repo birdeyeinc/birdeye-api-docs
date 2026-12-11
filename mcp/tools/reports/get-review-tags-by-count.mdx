@@ -1,0 +1,46 @@
+---
+title: "Get Review Tags By Count"
+description: "Get how many reviews carried each review tag for the selected period and locations."
+---
+
+```
+get_review_tags_by_count
+```
+
+## Description
+
+Get how many reviews carried each review tag for the selected period and locations.
+
+<Warning>
+  **Account type: Enterprise only.** Not supported for reseller accounts — the reseller dashboard has no review tags report and the tool returns an error.
+</Warning>
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in `MM/DD/YYYY` format. |
+| `endDate` | string | Yes | — | End date in `MM/DD/YYYY` format. |
+| `businessNumbers` | list[integer] | No | All locations | Location numbers to scope to. If omitted, all locations are included. |
+| `tagIds` | list[integer] | No | — | Review tag ids to include, from `get_review_tags`. If omitted, all tags are included. |
+| `sortOrder` | integer | No | `1` | Sort by review count — 0 = ascending, 1 = descending. |
+| `startIndex` | integer | No | `0` | Zero-based offset for pagination. |
+| `count` | integer | No | `100` | Number of tags to return. |
+
+## Example Usage
+
+```
+Which review tags come up most often?
+```
+
+## Response Fields
+
+| Field | Description |
+|---|---|
+| `summary.actual.totalCount` | Total tagged reviews |
+| `dataPoints[]` | One row per tag with its review count |
+
+## Notes
+
+- `businessNumbers` accepts location IDs from [`get_child_locations`](/mcp/tools/business/get-child-locations). Numbers outside the account return an error with code `5556`.
+- Use `startIndex` and `count` to page through results.

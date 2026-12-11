@@ -1,0 +1,55 @@
+---
+title: "Get Google Suggestions"
+description: "Get edits Google suggested for the business profiles (for example a new phone number or hours), so the user can see when Google tries to change their listing."
+---
+
+```
+get_google_suggestions
+```
+
+## Description
+
+Get edits Google suggested for the business profiles (for example a new phone number or hours), so the user can see when Google tries to change their listing.
+
+<Warning>
+  **Account type: Enterprise only.** Not supported for reseller accounts — the reseller dashboard has no Google suggestions page and the tool returns an error.
+</Warning>
+
+Use it to find out:
+
+- Which Google-suggested edits are waiting for review
+- Which profile fields Google keeps trying to change
+- Suggestions that were approved or rejected in a period
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `businessNumbers` | list[integer] | No | All locations | Location numbers to scope to. If omitted, all locations are included. |
+| `suggestionStatus` | string | No | — | `PENDING_REVIEW`, `APPROVED` or `REJECTED`. |
+| `sortOrder` | string | No | — | Sort order of the suggestions by last update. |
+| `fields` | list[string] | No | — | Profile fields to include. |
+| `searchText` | string | No | — | Text to search for. |
+| `startDate` | string | No | — | Date range in `MM/DD/YYYY` format. |
+| `endDate` | string | No | — | Date range in `MM/DD/YYYY` format. |
+| `startIndex` | integer | No | `0` | Zero-based offset for pagination. |
+| `count` | integer | No | `100` | Number of suggestions to return. |
+
+## Example Usage
+
+```
+Has Google suggested any changes to our listings?
+```
+
+```
+Show pending Google suggestions for our phone numbers
+```
+
+## Response Fields
+
+- The Google-suggested edits with their location, field, current and suggested values and status.
+
+## Notes
+
+- `businessNumbers` accepts location IDs from [`get_child_locations`](/mcp/tools/business/get-child-locations). Numbers outside the account return an error with code `5556`.
+- Use `startIndex` and `count` to page through results.

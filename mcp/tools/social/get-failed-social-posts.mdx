@@ -1,0 +1,50 @@
+---
+title: "Get Failed Social Posts"
+description: "Get the social posts that failed to publish or were rejected by a channel."
+---
+
+```
+get_failed_social_posts
+```
+
+## Description
+
+Get the social posts that failed to publish or were rejected by a channel.
+
+<Note>
+  **Account type: Enterprise and Reseller.** Reseller accounts must first select a sub-account with `select_reseller_sub_account`; the tool then runs against that sub-account.
+</Note>
+
+Use it to find out:
+
+- Which posts failed to publish and on which channel
+- Why a post did not go out
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `businessNumbers` | list[integer] | No | All locations | Location numbers to scope to. If omitted, all locations are included. |
+| `sortOrder` | string | No | — | Sort order by publish date — `asc` or `desc`. |
+| `tagIds` | list[integer] | No | — | Social tag ids to include. |
+| `startIndex` | integer | No | `0` | Zero-based offset for pagination. |
+| `count` | integer | No | `100` | Number of posts to return. |
+
+## Example Usage
+
+```
+Did any social posts fail to publish?
+```
+
+```
+Show failed posts for our Dallas location
+```
+
+## Response Fields
+
+- The failed posts with their text, channel, location and failure reason.
+
+## Notes
+
+- `businessNumbers` accepts location IDs from [`get_child_locations`](/mcp/tools/business/get-child-locations). Numbers outside the account return an error with code `5556`.
+- Use `startIndex` and `count` to page through results.

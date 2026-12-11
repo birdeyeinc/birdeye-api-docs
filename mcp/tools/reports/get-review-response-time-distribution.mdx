@@ -1,0 +1,39 @@
+---
+title: "Get Review Response Time Distribution"
+description: "Get how quickly reviews were responded to, split by star rating, for the selected period and locations."
+---
+
+```
+get_review_response_time_distribution
+```
+
+## Description
+
+Get how quickly reviews were responded to, split by star rating, for the selected period and locations.
+
+<Note>
+  **Account type: Enterprise and Reseller.** Reseller accounts must first select a sub-account with `select_reseller_sub_account`; the tool then runs against that sub-account.
+</Note>
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in `MM/DD/YYYY` format. |
+| `endDate` | string | Yes | — | End date in `MM/DD/YYYY` format. |
+| `businessNumbers` | list[integer] | No | All locations | Location numbers to scope to. If omitted, all locations are included. |
+| `reviewSites` | list[integer] | No | — | Review site source IDs (2 = Google, 1 = Yelp, 110 = Facebook, 100 = Birdeye). If omitted, all are included. |
+
+## Example Usage
+
+```
+How fast do we reply to 1-star reviews compared to 5-star ones?
+```
+
+## Response Fields
+
+- Response time buckets per star rating for the period.
+
+## Notes
+
+- `businessNumbers` accepts location IDs from [`get_child_locations`](/mcp/tools/business/get-child-locations). Numbers outside the account return an error with code `5556`.

@@ -1,0 +1,40 @@
+---
+title: "Get Duplicate Listings Count"
+description: "Get how many duplicate listings are possible duplicates, being suppressed, failed to suppress or suppressed."
+---
+
+```
+get_duplicate_listings_count
+```
+
+## Description
+
+Get how many duplicate listings are possible duplicates, being suppressed, failed to suppress or suppressed.
+
+<Note>
+  **Account type: Enterprise and Reseller.** Reseller accounts must first select a sub-account with `select_reseller_sub_account`; the tool then runs against that sub-account.
+</Note>
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `businessNumbers` | list[integer] | No | All locations | Location numbers to scope to. If omitted, all locations are included. |
+| `siteIds` | list[integer] | No | — | Listing site ids to include. |
+| `searchStr` | string | No | — | Text to search for. |
+| `startDate` | string | No | — | Date range in `MM/DD/YYYY` format. |
+| `endDate` | string | No | — | Date range in `MM/DD/YYYY` format. |
+
+## Example Usage
+
+```
+How many duplicate listings do we have?
+```
+
+## Response Fields
+
+- totalDuplicates, possibleDuplicates, processingSuppression, failedSuppression, suppressedCount
+
+## Notes
+
+- `businessNumbers` accepts location IDs from [`get_child_locations`](/mcp/tools/business/get-child-locations). Numbers outside the account return an error with code `5556`.

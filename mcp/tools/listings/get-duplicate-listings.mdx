@@ -1,0 +1,54 @@
+---
+title: "Get Duplicate Listings"
+description: "Get duplicate listings found for the locations, with their suppression status."
+---
+
+```
+get_duplicate_listings
+```
+
+## Description
+
+Get duplicate listings found for the locations, with their suppression status.
+
+<Note>
+  **Account type: Enterprise and Reseller.** Reseller accounts must first select a sub-account with `select_reseller_sub_account`; the tool then runs against that sub-account.
+</Note>
+
+Use it to find out:
+
+- Which locations have duplicate listings on which sites
+- Which duplicates are being suppressed, failed to suppress or are suppressed
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `businessNumbers` | list[integer] | No | All locations | Location numbers to scope to. If omitted, all locations are included. |
+| `suppressionStatus` | list[string] | No | — | Any of `POSSIBLE_DUPLICATE`, `PROCESSING_SUPPRESSION`, `FAILED_SUPPRESSION`, `SUPPRESSED`. |
+| `sortOrder` | integer | No | — | Sort order by location — 0 = ascending, 1 = descending. |
+| `siteIds` | list[integer] | No | — | Listing site ids to include. |
+| `searchStr` | string | No | — | Text to search for. |
+| `startDate` | string | No | — | Date range in `MM/DD/YYYY` format. |
+| `endDate` | string | No | — | Date range in `MM/DD/YYYY` format. |
+| `startIndex` | integer | No | `0` | Zero-based offset for pagination. |
+| `count` | integer | No | `100` | Number of duplicates to return. |
+
+## Example Usage
+
+```
+Do we have any duplicate listings?
+```
+
+```
+Which duplicate listings failed to suppress?
+```
+
+## Response Fields
+
+- The duplicate listings with their location, site and suppression status (empty when no duplicates were found).
+
+## Notes
+
+- `businessNumbers` accepts location IDs from [`get_child_locations`](/mcp/tools/business/get-child-locations). Numbers outside the account return an error with code `5556`.
+- Use `startIndex` and `count` to page through results.

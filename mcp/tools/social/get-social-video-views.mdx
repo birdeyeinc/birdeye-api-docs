@@ -1,0 +1,43 @@
+---
+title: "Get Social Video Views"
+description: "Get video views over time for the selected social channels and locations."
+---
+
+```
+get_social_video_views
+```
+
+## Description
+
+Get video views over time for the selected social channels and locations.
+
+<Note>
+  **Account type: Enterprise and Reseller.** Reseller accounts must first select a sub-account with `select_reseller_sub_account`; the tool then runs against that sub-account.
+</Note>
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in `MM/DD/YYYY` format. |
+| `endDate` | string | Yes | — | End date in `MM/DD/YYYY` format. |
+| `businessNumbers` | list[integer] | No | All locations | Location numbers to scope to. If omitted, all locations are included. |
+| `socialChannels` | list[string] | No | — | Channels to include, e.g. `facebook`, `instagram`, `linkedin`, `tiktok`. |
+
+## Example Usage
+
+```
+How many video views did we get on social this quarter?
+```
+
+## Response Fields
+
+| Field | Description |
+|---|---|
+| `summary.actual` | Impressions, videoViews and channelWiseData |
+| `dataPoints[]` | One bucket per time period with video views |
+| `groupByType` | Bucket size chosen by the API |
+
+## Notes
+
+- `businessNumbers` accepts location IDs from [`get_child_locations`](/mcp/tools/business/get-child-locations). Numbers outside the account return an error with code `5556`.

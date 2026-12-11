@@ -1,0 +1,46 @@
+---
+title: "Get Leaderboard Reviews Requested"
+description: "Get how many review requests each employee sent, and how many were opened and clicked, for the selected period and locations."
+---
+
+```
+get_leaderboard_reviews_requested
+```
+
+## Description
+
+Get how many review requests each employee sent, and how many were opened and clicked, for the selected period and locations.
+
+<Note>
+  **Account type: Enterprise and Reseller.** Reseller accounts must first select a sub-account with `select_reseller_sub_account`; the tool then runs against that sub-account.
+</Note>
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in `MM/DD/YYYY` format. |
+| `endDate` | string | Yes | — | End date in `MM/DD/YYYY` format. |
+| `businessNumbers` | list[integer] | No | All locations | Location numbers to scope to. If omitted, all locations are included. |
+| `employeeIds` | list[integer] | No | — | Employee ids to include. If omitted, all employees are included. |
+| `sortOrder` | integer | No | `1` | Sort by request count — 0 = ascending, 1 = descending. |
+| `startIndex` | integer | No | `0` | Zero-based offset for pagination. |
+| `count` | integer | No | `100` | Number of employees to return. |
+
+## Example Usage
+
+```
+Which employees sent the most review requests last month?
+```
+
+## Response Fields
+
+| Field | Description |
+|---|---|
+| `summary.actual.totalCount` | Total review requests sent |
+| `dataPoints[]` | One row per employee with requests sent, opened and clicked |
+
+## Notes
+
+- `businessNumbers` accepts location IDs from [`get_child_locations`](/mcp/tools/business/get-child-locations). Numbers outside the account return an error with code `5556`.
+- Use `startIndex` and `count` to page through results.

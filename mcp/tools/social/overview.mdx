@@ -16,6 +16,23 @@ description: "Tools for publishing, tracking, and measuring social posts across 
   </Card>
 </CardGroup>
 
+### Location reports
+
+<CardGroup cols={1}>
+  <Card title="get_social_location_insights_by_location" icon="location-dot" href="/mcp/tools/social/get-social-location-insights-by-location">
+    Social reach, engagement and audience by location
+  </Card>
+  <Card title="get_social_top_posts_by_location" icon="trophy" href="/mcp/tools/social/get-social-top-posts-by-location">
+    Best performing social posts
+  </Card>
+  <Card title="get_social_engagement_rate" icon="chart-line" href="/mcp/tools/social/get-social-engagement-rate">
+    Post engagement rate of a channel over time (enterprise only)
+  </Card>
+  <Card title="get_social_video_views" icon="video" href="/mcp/tools/social/get-social-video-views">
+    Social video views over time
+  </Card>
+</CardGroup>
+
 ### Posts
 
 <CardGroup cols={1}>
@@ -32,6 +49,34 @@ description: "Tools for publishing, tracking, and measuring social posts across 
     Delete a scheduled or published social post
   </Card>
 </CardGroup>
+
+### Publishing workflow
+
+<CardGroup cols={1}>
+  <Card title="get_social_drafts" icon="file-pen" href="/mcp/tools/social/get-social-drafts">
+    Draft social posts
+  </Card>
+  <Card title="get_social_approvals" icon="circle-check" href="/mcp/tools/social/get-social-approvals">
+    Social posts waiting for approval, approved or rejected
+  </Card>
+  <Card title="get_failed_social_posts" icon="circle-exclamation" href="/mcp/tools/social/get-failed-social-posts">
+    Social posts that failed to publish
+  </Card>
+  <Card title="get_social_channels_by_location" icon="share-nodes" href="/mcp/tools/social/get-social-channels-by-location">
+    Social pages connected to each location
+  </Card>
+  <Card title="get_social_best_times_to_post" icon="clock" href="/mcp/tools/social/get-social-best-times-to-post">
+    Best days and hours to post
+  </Card>
+  <Card title="get_social_best_times_per_week" icon="calendar-week" href="/mcp/tools/social/get-social-best-times-per-week">
+    Suggested posting time slots for each day of the week
+  </Card>
+</CardGroup>
+
+## Account Types
+
+- **Enterprise only:** `get_social_engagement_rate` is not supported for reseller accounts.
+- All other social tools work for enterprise accounts, and for reseller accounts once a sub-account is selected with `select_reseller_sub_account`.
 
 ## Supported Platforms
 

@@ -1,0 +1,45 @@
+---
+title: "Get Listing Connection Status"
+description: "Get how many locations are not connected to a listing channel."
+---
+
+```
+get_listing_connection_status
+```
+
+## Description
+
+Get how many locations are not connected to a listing channel.
+
+<Note>
+  **Account type: Enterprise and Reseller.** Reseller accounts must first select a sub-account with `select_reseller_sub_account`; the tool then runs against that sub-account.
+</Note>
+
+Use it to find out:
+
+- How many locations still need to be connected to Google
+- Whether every location is connected to a channel
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `channel` | string | Yes | — | Channel to check, e.g. `gmb` for Google. |
+| `businessNumbers` | list[integer] | No | All locations | Location numbers to scope to. If omitted, all locations are included. |
+
+## Example Usage
+
+```
+How many of our locations are not connected to Google?
+```
+
+## Response Fields
+
+| Field | Description |
+|---|---|
+| `unmapped` | Number of locations not connected to the channel |
+| `totalLocations` | Number of locations checked |
+
+## Notes
+
+- `businessNumbers` accepts location IDs from [`get_child_locations`](/mcp/tools/business/get-child-locations). Numbers outside the account return an error with code `5556`.

@@ -1,0 +1,43 @@
+---
+title: "Get Social Engagement Rate"
+description: "Get the post engagement rate of a social channel over time for the selected locations."
+---
+
+```
+get_social_engagement_rate
+```
+
+## Description
+
+Get the post engagement rate of a social channel over time for the selected locations.
+
+<Warning>
+  **Account type: Enterprise only.** Not supported for reseller accounts — the reseller dashboard shows the same error for this report and the tool returns an error.
+</Warning>
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `channel` | string | Yes | — | Social channel, e.g. `instagram`. |
+| `startDate` | string | Yes | — | Start date in `MM/DD/YYYY` format. |
+| `endDate` | string | Yes | — | End date in `MM/DD/YYYY` format. |
+| `businessNumbers` | list[integer] | No | All locations | Location numbers to scope to. If omitted, all locations are included. |
+
+## Example Usage
+
+```
+What is our Instagram engagement rate this year?
+```
+
+## Response Fields
+
+| Field | Description |
+|---|---|
+| `summary.actual` | TotalPost, engRate and their growth percentages |
+| `dataPoints[]` | One bucket per time period with the engagement rate |
+| `groupByType` | Bucket size chosen by the API |
+
+## Notes
+
+- `businessNumbers` accepts location IDs from [`get_child_locations`](/mcp/tools/business/get-child-locations). Numbers outside the account return an error with code `5556`.

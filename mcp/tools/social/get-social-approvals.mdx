@@ -1,0 +1,58 @@
+---
+title: "Get Social Approvals"
+description: "Get the social posts that are waiting for approval, or were approved or rejected."
+---
+
+```
+get_social_approvals
+```
+
+## Description
+
+Get the social posts that are waiting for approval, or were approved or rejected.
+
+<Note>
+  **Account type: Enterprise and Reseller.** Reseller accounts must first select a sub-account with `select_reseller_sub_account`; the tool then runs against that sub-account.
+</Note>
+
+Use it to find out:
+
+- Which posts are waiting for approval
+- Which posts were approved or rejected
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `postStatus` | list[string] | No | — | Approval statuses to include, e.g. `pending`. If omitted, all statuses are included. |
+| `businessNumbers` | list[integer] | No | All locations | Location numbers to scope to. If omitted, all locations are included. |
+| `socialChannels` | list[string] | No | — | Channels to include, e.g. `facebook`, `google`. If omitted, all channels are included. |
+| `searchStr` | string | No | — | Text matched against the post text. |
+| `timeZone` | string | No | — | Time zone for the post dates, e.g. `America/Los_Angeles`. |
+| `tagIds` | list[integer] | No | — | Social tag ids to include. |
+| `sortBy` | string | No | — | Field to sort by. |
+| `sortOrder` | integer | No | — | 0 = ascending, 1 = descending. |
+| `startIndex` | integer | No | `0` | Zero-based offset for pagination. |
+| `count` | integer | No | `100` | Number of posts to return. |
+
+## Example Usage
+
+```
+Which social posts are waiting for my approval?
+```
+
+```
+Show rejected posts from last month
+```
+
+## Response Fields
+
+| Field | Description |
+|---|---|
+| `posts[]` | The posts with their text, channels, approval status and dates |
+| `totalCount` | Total number of matching posts |
+
+## Notes
+
+- `businessNumbers` accepts location IDs from [`get_child_locations`](/mcp/tools/business/get-child-locations). Numbers outside the account return an error with code `5556`.
+- Use `startIndex` and `count` to page through results.

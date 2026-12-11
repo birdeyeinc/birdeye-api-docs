@@ -1,0 +1,57 @@
+---
+title: "Get Listing Recommendations"
+description: "Get AI recommendations for listing fields (descriptions, photos, Q&A and more), with their expected impact on search ranking."
+---
+
+```
+get_listing_recommendations
+```
+
+## Description
+
+Get AI recommendations for listing fields (descriptions, photos, Q&A and more), with their expected impact on search ranking.
+
+<Note>
+  **Account type: Enterprise and Reseller.** Reseller accounts must first select a sub-account with `select_reseller_sub_account`; the tool then runs against that sub-account.
+</Note>
+
+Use it to find out:
+
+- Which listing improvements are recommended and how much they matter
+- Which recommendations are pending, accepted or rejected
+- Recommendations for specific locations or listing fields
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `businessNumbers` | list[integer] | No | All locations | Location numbers to scope to. If omitted, all locations are included. |
+| `recommendationStatus` | string | No | — | `PENDING`, `ACCEPTED` or `REJECTED`. |
+| `sortedBy` | string | No | — | `ranking_impact` or `updated_on`. |
+| `sortOrder` | integer | No | — | 0 = ascending, 1 = descending. |
+| `rankingImpact` | list[string] | No | — | Ranking impact levels to include. |
+| `fieldIds` | list[integer] | No | — | Listing field ids to include. |
+| `startIndex` | integer | No | `0` | Zero-based offset for pagination. |
+| `count` | integer | No | `100` | Number of recommendations to return. |
+
+## Example Usage
+
+```
+What listing recommendations are pending?
+```
+
+```
+Which listing changes would help our search ranking most?
+```
+
+## Response Fields
+
+| Field | Description |
+|---|---|
+| `recommendations[]` | The recommendations with their field, status and ranking impact |
+| `size` | Total number of matching recommendations |
+
+## Notes
+
+- `businessNumbers` accepts location IDs from [`get_child_locations`](/mcp/tools/business/get-child-locations). Numbers outside the account return an error with code `5556`.
+- Use `startIndex` and `count` to page through results.

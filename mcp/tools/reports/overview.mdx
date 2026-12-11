@@ -45,6 +45,31 @@ description: "Tools for review performance, response operations, QR scan and Inb
   </Card>
 </CardGroup>
 
+### Response distribution
+
+<CardGroup cols={1}>
+  <Card title="get_review_response_time_distribution" icon="stopwatch" href="/mcp/tools/reports/get-review-response-time-distribution">
+    Review response time split by star rating
+  </Card>
+  <Card title="get_responded_review_distribution" icon="reply" href="/mcp/tools/reports/get-responded-review-distribution">
+    Received and responded reviews over time by star rating
+  </Card>
+  <Card title="get_review_response_rate_distribution" icon="percent" href="/mcp/tools/reports/get-review-response-rate-distribution">
+    Review response rate and unresponded reviews by star rating
+  </Card>
+</CardGroup>
+
+### Review tags
+
+<CardGroup cols={1}>
+  <Card title="get_review_tags_over_time" icon="tag" href="/mcp/tools/reports/get-review-tags-over-time">
+    Reviews carrying a review tag over time (enterprise only)
+  </Card>
+  <Card title="get_review_tags_by_count" icon="tags" href="/mcp/tools/reports/get-review-tags-by-count">
+    Review counts for each review tag (enterprise only)
+  </Card>
+</CardGroup>
+
 ### Engagement reporting
 
 <CardGroup cols={1}>
@@ -53,6 +78,12 @@ description: "Tools for review performance, response operations, QR scan and Inb
   </Card>
   <Card title="get_inbox_active_conversations_over_time" icon="comments" href="/mcp/tools/reports/get-inbox-active-conversations-over-time">
     Track active Inbox conversations over time
+  </Card>
+  <Card title="get_qr_clicks_by_source" icon="qrcode" href="/mcp/tools/reports/get-qr-clicks-by-source">
+    Review site clicks after scanning review QR codes
+  </Card>
+  <Card title="get_leaderboard_reviews_requested" icon="ranking-star" href="/mcp/tools/reports/get-leaderboard-reviews-requested">
+    Review requests sent, opened and clicked per employee
   </Card>
 </CardGroup>
 
@@ -82,4 +113,5 @@ description: "Tools for review performance, response operations, QR scan and Inb
 - Use `businessNumbers` to scope supported reports to location IDs returned by [`get_child_locations`](/mcp/tools/business/get-child-locations).
 - Use over-time tools for trends and by-location tools for branch comparisons.
 - All report tools are read-only and automatically use the authenticated account context.
+- `get_review_tags_over_time` and `get_review_tags_by_count` are enterprise only. All other report tools also work for reseller accounts once a sub-account is selected with `select_reseller_sub_account`.
 - **NPS here is review-derived.** `get_reviews_nps_over_time` and `get_reviews_nps_by_location` are computed from review data, served by the review service, and can be narrowed with `reviewSites`.

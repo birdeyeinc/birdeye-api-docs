@@ -65,6 +65,13 @@ description: "Birdeye MCP provides a variety of read-only tools across different
 | `get_review_count_by_rating_by_employee` | Reports | Review distribution by rating and assisted employee |
 | `get_qr_scan_count_over_time` | Reports | Review QR code scan counts over time |
 | `get_inbox_active_conversations_over_time` | Reports | Active Inbox conversations over time |
+| `get_qr_clicks_by_source` | Reports | Review site clicks after scanning review QR codes |
+| `get_review_response_time_distribution` | Reports | Review response time split by star rating |
+| `get_responded_review_distribution` | Reports | Received and responded reviews over time by star rating |
+| `get_review_response_rate_distribution` | Reports | Review response rate and unresponded reviews by star rating |
+| `get_leaderboard_reviews_requested` | Reports | Review requests sent, opened and clicked per employee |
+| `get_review_tags_over_time` | Reports | Reviews carrying a review tag over time (enterprise only) |
+| `get_review_tags_by_count` | Reports | Review counts for each review tag (enterprise only) |
 | `get_business_info` | Business | Business profile of the authenticated user |
 | `get_child_locations` | Business | All child locations of the enterprise account |
 | `get_all_surveys` | Surveys | All surveys for the business |
@@ -75,6 +82,16 @@ description: "Birdeye MCP provides a variety of read-only tools across different
 | `get_listing_profile_completeness_by_site` | Listings | Profile completeness by listing site with period comparison |
 | `get_listing_category_list` | Listings | Available listing categories by source and country |
 | `get_product_listing_list` | Listings | Google Merchant product listings |
+| `get_listing_recommendations` | Listings | AI recommendations for listing fields with their ranking impact |
+| `get_listing_recommendations_count` | Listings | Pending, accepted and rejected listing recommendation counts |
+| `get_duplicate_listings` | Listings | Duplicate listings and their suppression status |
+| `get_duplicate_listings_count` | Listings | Duplicate listing counts by suppression status |
+| `get_listing_connection_status` | Listings | Locations not connected to a listing channel |
+| `get_google_suggestions` | Listings | Edits Google suggested for your business profiles (enterprise only) |
+| `get_google_suggestions_count` | Listings | Pending, approved and rejected Google suggestion counts (enterprise only) |
+| `get_reseller_listing_summary` | Listings | Reseller sub-account, location and listing site counts (reseller only) |
+| `get_reseller_listing_status_by_business` | Listings | Listing sync status for each sub-account under the reseller (reseller only) |
+| `get_reseller_listing_status_by_site` | Listings | Listing sync status for each listing site across the reseller (reseller only) |
 | `get_search_ai_configuration` | AI Search | AI Search themes and prompt configuration |
 | `get_search_ai_available_runs` | AI Search | Past AI Search run dates and themes |
 | `get_search_ai_citations` | AI Search | URLs cited by AI engines (ChatGPT, Gemini, Perplexity) |
@@ -86,6 +103,16 @@ description: "Birdeye MCP provides a variety of read-only tools across different
 | `get_search_ai_recommendation_summary` | AI Search | Implementation steps and competitor gaps for a recommendation |
 | `get_social_open_url_performance_report` | Social | Channel-level social performance with comparison |
 | `get_social_audience_growth` | Social | Follower growth across social channels with period comparison |
+| `get_social_drafts` | Social | Draft social posts |
+| `get_social_approvals` | Social | Social posts waiting for approval, approved or rejected |
+| `get_failed_social_posts` | Social | Social posts that failed to publish |
+| `get_social_best_times_to_post` | Social | Best days and hours to post |
+| `get_social_best_times_per_week` | Social | Suggested posting time slots for each day of the week |
+| `get_social_channels_by_location` | Social | Social pages connected to each location |
+| `get_social_location_insights_by_location` | Social | Social reach, engagement and audience by location |
+| `get_social_top_posts_by_location` | Social | Best performing social posts |
+| `get_social_video_views` | Social | Social video views over time |
+| `get_social_engagement_rate` | Social | Post engagement rate of a channel over time (enterprise only) |
 | `get_all_ticket_data` | Ticketing | Tickets with full filtering and pagination |
 | `get_all_aggregation_sources` | Aggregation | Review monitoring URLs configured for the business |
 | `retrieve_competitor_reviews` | Competitor AI | Paginated individual reviews for competitor locations |

@@ -1,0 +1,43 @@
+---
+title: "Get Review Tags Over Time"
+description: "Get how many reviews carried a review tag over time for the selected locations."
+---
+
+```
+get_review_tags_over_time
+```
+
+## Description
+
+Get how many reviews carried a review tag over time for the selected locations.
+
+<Warning>
+  **Account type: Enterprise only.** Not supported for reseller accounts — the reseller dashboard has no review tags report and the tool returns an error.
+</Warning>
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `tagId` | integer | Yes | — | Id of the review tag, from `get_review_tags`. |
+| `startDate` | string | Yes | — | Start date in `MM/DD/YYYY` format. |
+| `endDate` | string | Yes | — | End date in `MM/DD/YYYY` format. |
+| `businessNumbers` | list[integer] | No | All locations | Location numbers to scope to. If omitted, all locations are included. |
+
+## Example Usage
+
+```
+How has the 'Wait time' tag trended this year?
+```
+
+## Response Fields
+
+| Field | Description |
+|---|---|
+| `summary.actual.totalCount` | Reviews carrying the tag in the period |
+| `dataPoints[]` | One bucket per time period with the tagged review count |
+| `groupByType` | Bucket size chosen by the API |
+
+## Notes
+
+- `businessNumbers` accepts location IDs from [`get_child_locations`](/mcp/tools/business/get-child-locations). Numbers outside the account return an error with code `5556`.

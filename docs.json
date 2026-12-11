@@ -67,7 +67,14 @@
                   "mcp/tools/reports/get-review-count-by-rating",
                   "mcp/tools/reports/get-review-count-by-rating-by-employee",
                   "mcp/tools/reports/get-qr-scan-count-over-time",
-                  "mcp/tools/reports/get-inbox-active-conversations-over-time"
+                  "mcp/tools/reports/get-inbox-active-conversations-over-time",
+                  "mcp/tools/reports/get-qr-clicks-by-source",
+                  "mcp/tools/reports/get-review-response-time-distribution",
+                  "mcp/tools/reports/get-responded-review-distribution",
+                  "mcp/tools/reports/get-review-response-rate-distribution",
+                  "mcp/tools/reports/get-leaderboard-reviews-requested",
+                  "mcp/tools/reports/get-review-tags-over-time",
+                  "mcp/tools/reports/get-review-tags-by-count"
                 ]
               },
               {
@@ -140,7 +147,17 @@
                   "mcp/tools/listings/update-product",
                   "mcp/tools/listings/add-products",
                   "mcp/tools/listings/remove-products",
-                  "mcp/tools/listings/delete-products"
+                  "mcp/tools/listings/delete-products",
+                  "mcp/tools/listings/get-listing-recommendations",
+                  "mcp/tools/listings/get-listing-recommendations-count",
+                  "mcp/tools/listings/get-duplicate-listings",
+                  "mcp/tools/listings/get-duplicate-listings-count",
+                  "mcp/tools/listings/get-listing-connection-status",
+                  "mcp/tools/listings/get-google-suggestions",
+                  "mcp/tools/listings/get-google-suggestions-count",
+                  "mcp/tools/listings/get-reseller-listing-summary",
+                  "mcp/tools/listings/get-reseller-listing-status-by-business",
+                  "mcp/tools/listings/get-reseller-listing-status-by-site"
                 ]
               },
               {
@@ -171,7 +188,17 @@
                   "mcp/tools/social/create-social-post",
                   "mcp/tools/social/get-social-post",
                   "mcp/tools/social/edit-published-social-post",
-                  "mcp/tools/social/delete-social-post"
+                  "mcp/tools/social/delete-social-post",
+                  "mcp/tools/social/get-social-drafts",
+                  "mcp/tools/social/get-social-approvals",
+                  "mcp/tools/social/get-failed-social-posts",
+                  "mcp/tools/social/get-social-best-times-to-post",
+                  "mcp/tools/social/get-social-best-times-per-week",
+                  "mcp/tools/social/get-social-channels-by-location",
+                  "mcp/tools/social/get-social-location-insights-by-location",
+                  "mcp/tools/social/get-social-top-posts-by-location",
+                  "mcp/tools/social/get-social-video-views",
+                  "mcp/tools/social/get-social-engagement-rate"
                 ]
               },
               {

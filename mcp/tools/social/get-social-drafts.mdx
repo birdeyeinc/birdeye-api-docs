@@ -1,0 +1,52 @@
+---
+title: "Get Social Drafts"
+description: "Get the draft social posts of the business."
+---
+
+```
+get_social_drafts
+```
+
+## Description
+
+Get the draft social posts of the business.
+
+<Note>
+  **Account type: Enterprise and Reseller.** Reseller accounts must first select a sub-account with `select_reseller_sub_account`; the tool then runs against that sub-account.
+</Note>
+
+Use it to find out:
+
+- Which social posts are still in draft
+- Drafts for specific channels, locations or tags
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `businessNumbers` | list[integer] | No | All locations | Location numbers to scope to. If omitted, all locations are included. |
+| `order` | string | No | — | Sort order of the drafts by date — `asc` or `desc`. |
+| `searchStr` | string | No | — | Text matched against the post text. |
+| `socialChannels` | list[string] | No | — | Channels to include, e.g. `facebook`, `instagram`. If omitted, all channels are included. |
+| `tagIds` | list[integer] | No | — | Social tag ids to include. |
+| `startIndex` | integer | No | `0` | Zero-based offset for pagination. |
+| `count` | integer | No | `100` | Number of drafts to return. |
+
+## Example Usage
+
+```
+Show my draft social posts
+```
+
+```
+Do we have any Instagram drafts?
+```
+
+## Response Fields
+
+- The draft posts with their text, channels, locations and dates.
+
+## Notes
+
+- `businessNumbers` accepts location IDs from [`get_child_locations`](/mcp/tools/business/get-child-locations). Numbers outside the account return an error with code `5556`.
+- Use `startIndex` and `count` to page through results.

@@ -1,0 +1,40 @@
+---
+title: "Get Google Suggestions Count"
+description: "Get how many Google-suggested edits are pending, approved and rejected."
+---
+
+```
+get_google_suggestions_count
+```
+
+## Description
+
+Get how many Google-suggested edits are pending, approved and rejected.
+
+<Warning>
+  **Account type: Enterprise only.** Not supported for reseller accounts — the reseller dashboard has no Google suggestions page and the tool returns an error.
+</Warning>
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `businessNumbers` | list[integer] | No | All locations | Location numbers to scope to. If omitted, all locations are included. |
+| `fields` | list[string] | No | — | Profile fields to include. |
+| `searchText` | string | No | — | Text to search for. |
+| `startDate` | string | No | — | Date range in `MM/DD/YYYY` format. |
+| `endDate` | string | No | — | Date range in `MM/DD/YYYY` format. |
+
+## Example Usage
+
+```
+How many Google suggestions are waiting for review?
+```
+
+## Response Fields
+
+- Counts of pending, approved and rejected Google suggestions.
+
+## Notes
+
+- `businessNumbers` accepts location IDs from [`get_child_locations`](/mcp/tools/business/get-child-locations). Numbers outside the account return an error with code `5556`.

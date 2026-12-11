@@ -1,0 +1,38 @@
+---
+title: "Get Listing Recommendations Count"
+description: "Get how many listing recommendations are pending, accepted and rejected."
+---
+
+```
+get_listing_recommendations_count
+```
+
+## Description
+
+Get how many listing recommendations are pending, accepted and rejected.
+
+<Note>
+  **Account type: Enterprise and Reseller.** Reseller accounts must first select a sub-account with `select_reseller_sub_account`; the tool then runs against that sub-account.
+</Note>
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `businessNumbers` | list[integer] | No | All locations | Location numbers to scope to. If omitted, all locations are included. |
+| `rankingImpact` | list[string] | No | — | Ranking impact levels to include. |
+| `fieldIds` | list[integer] | No | — | Listing field ids to include. |
+
+## Example Usage
+
+```
+How many listing recommendations are still pending?
+```
+
+## Response Fields
+
+- pendingCount, acceptedCount, rejectedCount
+
+## Notes
+
+- `businessNumbers` accepts location IDs from [`get_child_locations`](/mcp/tools/business/get-child-locations). Numbers outside the account return an error with code `5556`.

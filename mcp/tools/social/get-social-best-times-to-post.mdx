@@ -1,0 +1,33 @@
+---
+title: "Get Social Best Times To Post"
+description: "Get the best days and hours to post, based on the account's industry and country."
+---
+
+```
+get_social_best_times_to_post
+```
+
+## Description
+
+Get the best days and hours to post, based on the account's industry and country.
+
+<Note>
+  **Account type: Enterprise and Reseller.** Reseller accounts must first select a sub-account with `select_reseller_sub_account`; the tool then runs against that sub-account.
+</Note>
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `reportType` | string | No | `"INCREASE_ENGAGEMENT"` | Goal the best times are calculated for. |
+| `channels` | list[string] | No | — | Channels to include, e.g. `facebook`, `instagram`. If omitted, all channels are included. |
+
+## Example Usage
+
+```
+When is the best time to post on Instagram?
+```
+
+## Response Fields
+
+- The best posting days and hours per channel.

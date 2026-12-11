@@ -1,0 +1,33 @@
+---
+title: "Get Social Best Times Per Week"
+description: "Get the suggested posting time slots for each day of the week, based on the account's industry and country."
+---
+
+```
+get_social_best_times_per_week
+```
+
+## Description
+
+Get the suggested posting time slots for each day of the week, based on the account's industry and country.
+
+<Note>
+  **Account type: Enterprise and Reseller.** Reseller accounts must first select a sub-account with `select_reseller_sub_account`; the tool then runs against that sub-account.
+</Note>
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `reportType` | string | No | `"INCREASE_ENGAGEMENT"` | Goal the time slots are calculated for. |
+| `channels` | list[string] | No | — | Channels to include, e.g. `facebook`, `instagram`. If omitted, all channels are included. |
+
+## Example Usage
+
+```
+Give me a weekly posting schedule for Facebook
+```
+
+## Response Fields
+
+- Suggested posting time slots for each day of the week.

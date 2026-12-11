@@ -1,0 +1,44 @@
+---
+title: "Get Social Top Posts By Location"
+description: "Get the best performing social posts of the selected locations in the selected period."
+---
+
+```
+get_social_top_posts_by_location
+```
+
+## Description
+
+Get the best performing social posts of the selected locations in the selected period.
+
+<Note>
+  **Account type: Enterprise and Reseller.** Reseller accounts must first select a sub-account with `select_reseller_sub_account`; the tool then runs against that sub-account.
+</Note>
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in `MM/DD/YYYY` format. |
+| `endDate` | string | Yes | — | End date in `MM/DD/YYYY` format. |
+| `businessNumbers` | list[integer] | No | All locations | Location numbers to scope to. If omitted, all locations are included. |
+| `socialChannels` | list[string] | No | — | Channels to include, e.g. `facebook`, `instagram`, `linkedin`, `tiktok`. |
+| `fieldSort` | string | No | — | Field to rank the posts by, e.g. `engagement`. |
+| `order` | string | No | — | `asc` or `desc`. |
+| `startIndex` | integer | No | `0` | Zero-based offset for pagination. |
+| `count` | integer | No | `100` | Number of posts to return. |
+
+## Example Usage
+
+```
+What were our best social posts last quarter?
+```
+
+## Response Fields
+
+- The top posts with their text, channel, location and engagement metrics.
+
+## Notes
+
+- `businessNumbers` accepts location IDs from [`get_child_locations`](/mcp/tools/business/get-child-locations). Numbers outside the account return an error with code `5556`.
+- Use `startIndex` and `count` to page through results.

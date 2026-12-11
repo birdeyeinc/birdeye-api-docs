@@ -1,0 +1,43 @@
+---
+title: "Get Social Channels By Location"
+description: "Get the social pages connected to each location, grouped by channel."
+---
+
+```
+get_social_channels_by_location
+```
+
+## Description
+
+Get the social pages connected to each location, grouped by channel.
+
+<Note>
+  **Account type: Enterprise and Reseller.** Reseller accounts must first select a sub-account with `select_reseller_sub_account`; the tool then runs against that sub-account.
+</Note>
+
+Use it to find out:
+
+- Which social pages are connected for each location
+- Which locations have no page connected on a channel
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `businessNumbers` | list[integer] | No | All locations | Location numbers to scope to. If omitted, all locations are included. |
+
+## Example Usage
+
+```
+Which Facebook pages are connected to our locations?
+```
+
+## Response Fields
+
+| Field | Description |
+|---|---|
+| `data` | One list of connected pages per channel (facebook, instagram, twitter, ...) |
+
+## Notes
+
+- `businessNumbers` accepts location IDs from [`get_child_locations`](/mcp/tools/business/get-child-locations). Numbers outside the account return an error with code `5556`.

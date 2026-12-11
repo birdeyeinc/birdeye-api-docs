@@ -1,0 +1,57 @@
+---
+title: "Get Reseller Listing Status By Site"
+description: "Get the listing sync status for each listing site (Google, Facebook, Bing, Apple and others) across all sub-accounts under the reseller."
+---
+
+```
+get_reseller_listing_status_by_site
+```
+
+## Description
+
+Get the listing sync status for each listing site (Google, Facebook, Bing, Apple and others) across all sub-accounts under the reseller.
+
+<Note>
+  **Account type: Reseller only.** Runs against the reseller account itself, so no sub-account needs to be selected first. Enterprise accounts cannot use it.
+</Note>
+
+Use it to find out:
+
+- Which listing sites have the most errors or unconnected listings
+- How far listing sync has progressed on each site
+- Site-level listing status for specific sub-accounts
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `businessNumbers` | list[integer] | No | All sub-accounts | Business numbers of sub-accounts under the reseller to include (from `get_reseller_sub_accounts`). If omitted, all sub-accounts are included. |
+| `sitesIds` | list[integer] | No | — | Listing site ids to include, using the `sourceId` values returned by this tool. If omitted, all sites are included. |
+| `searchStr` | string | No | — | Text matched against site names. |
+| `sortBy` | string | No | — | `syncCount`. If omitted, sites are returned in the default site order. |
+| `sortOrder` | integer | No | — | 0 = ascending, 1 = descending. |
+| `startIndex` | integer | No | `0` | Zero-based offset for pagination. |
+| `count` | integer | No | `100` | Number of sites to return. |
+
+## Example Usage
+
+```
+Which listing sites have the most errors across my reseller?
+```
+
+```
+Show Google listing status across all my sub-accounts
+```
+
+## Response Fields
+
+| Field | Description |
+|---|---|
+| `totalSearches` | Total number of matching sites |
+| `siteList[]` | One entry per site with sourceId, sourceName, syncCount, totalCount, syncedCount, submittedCount, errorsCount, optoutCount, notConnectedCount |
+
+## Notes
+
+- `businessNumbers` accepts business numbers from `get_reseller_sub_accounts`. Numbers outside the reseller return an error with code `5556`.
+- Use `startIndex` and `count` to page through results.
+- No sub-account needs to be selected first; enterprise accounts get an error telling them the tool is for resellers only.
