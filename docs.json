@@ -715,5 +715,15 @@
     "socials": {
       "linkedin": "https://www.linkedin.com/company/birdeye"
     }
-  }
+  },
+  "redirects": [
+    {
+      "source": "/mcp/tools/reports/get-nps-over-time",
+      "destination": "/mcp/tools/reports/get-reviews-nps-over-time"
+    },
+    {
+      "source": "/mcp/tools/reports/get-nps-by-location",
+      "destination": "/mcp/tools/reports/get-reviews-nps-by-location"
+    }
+  ]
 }
