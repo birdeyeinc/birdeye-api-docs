@@ -21412,7 +21412,7 @@ paths:
                 - Region2
               groupByLevel: Region
               userEmail: test@example.com
-  "/resources/v1/insight/sentiment/business":
+  "/v1/insight/sentiment/business":
     post:
       responses:
         '200':
