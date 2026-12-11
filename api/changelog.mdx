@@ -1,6 +1,14 @@
 ---
 title: "Change Logs"
 ---
+- <b>12/11/2026</b> - Added Insight Sentiment for Business API (`POST
+  /resources/v1/insight/sentiment/business`) to retrieve business-level
+  (account-wide) sentiment score and mention counts, broken down by sentiment
+  polarity, for a given date range.
+- <b>12/11/2026</b> - Added `mentionBreakdown` (`positive`, `negative`,
+  `neutral`) to the Insight Sentiment Location Info API (`POST
+  /v1/insight/sentiment/locationInfo`) and Insight Sentiment Location Info Rank
+  API (`POST /v1/insight/sentiment/locationInfo/rank`) responses.
 - <b>12/09/2026</b> - Added `bingWebsiteUrl` field to the `bingListing` object in
   Create, Update, and Get Listing APIs to override the website URL on your Bing
   listing, matching the existing `googleWebsiteUrl` and `appleWebsiteUrl`
