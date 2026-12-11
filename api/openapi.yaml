@@ -27498,6 +27498,7 @@ paths:
                       bingCategories:
                       - Art Restoration Service
                       bingPhoneNumber: "(415) 673-0868"
+                      bingWebsiteUrl: https://www.bing.com
                     internalListing:
                       description: ipsum dolor sit amet, consectetuer adipiscing elit.
                         Aenean commodo ligula eget dolor. Aenean massa. Cum sociis
@@ -42528,11 +42529,15 @@ components:
               description: Update cover photo on your facebook profile.
             gmbProfileOptOut:
               type: boolean
-              description: Opt out from the google specific section on the profile
-                page.
+              description: 'Sync categories and related fields. Changes to your categories,
+                attributes, action links, and Google More Hours sync to your Google
+                Business Profile. Set to false to sync these changes, or true to
+                opt out and stop syncing them.'
             businessProfileOptOut:
               type: boolean
-              description: Opt out from the business profile section.
+              description: 'Sync name and address. Changes to your name and address
+                sync to your Google Business Profile. Set to false to sync these
+                changes, or true to opt out and stop syncing them.'
           description: Opt out section
         covidInfo:
           type: object
@@ -42569,6 +42574,10 @@ components:
               type: string
               description: An ‘About the business description’. Bing description cannot
                 be more than 4096 characters.
+            bingWebsiteUrl:
+              type: string
+              description: Website url will update on bing listing. This website
+                URL will override your existing website URL on your Bing listing.
           description: This data will be used to update your Bing listing.
         internalListing:
           type: object
@@ -43144,6 +43153,7 @@ components:
           bingCategories:
           - Art Restoration Service
           bingPhoneNumber: "(415) 673-0868"
+          bingWebsiteUrl: https://www.bing.com
         internalListing:
           description: ipsum dolor sit amet, consectetuer adipiscing elit. Aenean
             commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus
@@ -43573,11 +43583,15 @@ components:
               description: Update cover photo on your facebook profile.
             gmbProfileOptOut:
               type: boolean
-              description: Opt out from the google specific section on the profile
-                page.
+              description: 'Sync categories and related fields. Changes to your categories,
+                attributes, action links, and Google More Hours sync to your Google
+                Business Profile. Set to false to sync these changes, or true to
+                opt out and stop syncing them.'
             businessProfileOptOut:
               type: boolean
-              description: Opt out from the business profile section.
+              description: 'Sync name and address. Changes to your name and address
+                sync to your Google Business Profile. Set to false to sync these
+                changes, or true to opt out and stop syncing them.'
           description: Opt out section
         covidInfo:
           type: object
@@ -43614,6 +43628,10 @@ components:
               type: string
               description: An ‘About the business description’. Bing description cannot
                 be more than 4096 characters.
+            bingWebsiteUrl:
+              type: string
+              description: Website url will update on bing listing. This website
+                URL will override your existing website URL on your Bing listing.
           description: This data will be used to update your Bing listing.
         internalListing:
           type: object
@@ -44189,6 +44207,7 @@ components:
           bingCategories:
           - Art Restoration Service
           bingPhoneNumber: "(415) 673-0868"
+          bingWebsiteUrl: https://www.bing.com
         internalListing:
           description: ipsum dolor sit amet, consectetuer adipiscing elit. Aenean
             commodo ligula eget dolor. Aenean massa. Cum sociis natoque penatibus
@@ -44617,11 +44636,15 @@ components:
               description: Update cover photo on your facebook profile.
             gmbProfileOptOut:
               type: boolean
-              description: Opt out from the google specific section on the profile
-                page.
+              description: 'Sync categories and related fields. Changes to your categories,
+                attributes, action links, and Google More Hours sync to your Google
+                Business Profile. Set to false to sync these changes, or true to
+                opt out and stop syncing them.'
             businessProfileOptOut:
               type: boolean
-              description: Opt out from the business profile section.
+              description: 'Sync name and address. Changes to your name and address
+                sync to your Google Business Profile. Set to false to sync these
+                changes, or true to opt out and stop syncing them.'
           description: Opt out section
         covidInfo:
           type: object
@@ -44658,6 +44681,10 @@ components:
               type: string
               description: An ‘About the business description’. Bing description cannot
                 be more than 4096 characters.
+            bingWebsiteUrl:
+              type: string
+              description: Website url will update on bing listing. This website
+                URL will override your existing website URL on your Bing listing.
           description: This data will be used to update your Bing listing.
         internalListing:
           type: object
