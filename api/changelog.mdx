@@ -9,6 +9,13 @@ title: "Change Logs"
   `neutral`) to the Insight Sentiment Location Info API (`POST
   /v1/insight/sentiment/locationInfo`) and Insight Sentiment Location Info Rank
   API (`POST /v1/insight/sentiment/locationInfo/rank`) responses.
+- <b>12/09/2026</b> - Added `bingWebsiteUrl` field to the `bingListing` object in
+  Create, Update, and Get Listing APIs to override the website URL on your Bing
+  listing, matching the existing `googleWebsiteUrl` and `appleWebsiteUrl`
+  behavior. Also clarified the `optOut.gmbProfileOptOut` and
+  `optOut.businessProfileOptOut` descriptions in these APIs: `gmbProfileOptOut`
+  controls syncing of categories, attributes, action links, and Google More
+  Hours, while `businessProfileOptOut` controls syncing of name and address.
 - <b>12/02/2026</b> - Added Get Survey Usage by Channel API (`POST
   /v1/survey/usage/by-channel`) to retrieve survey usage metrics (requests sent,
   opened, link clicked, partially completed, fully completed and total
