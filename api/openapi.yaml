@@ -6142,181 +6142,181 @@ paths:
                 type: text
                 fieldValue: Paper
               externalId: ABC123
-  "/v1/customer-v2/external/getCustomer":
-    post:
-      responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/Apiary_getContact_Response200"
-              example:
-                id: 115339282
-                firstName: Michael
-                lastName: Scott
-                email: test.user@test.com
-                phone: "(212) xxx-xxxx"
-                countryCode: US
-                blocked: false
-                emailOtin: true
-                smsOptin: true
-                source: api
-                created: January 12, 2021
-                mappings:
-                - cid: 1234451
-                  location: new horizon
-                  bid: 710687
-                  businessNumber: 161458406365307
-                - cid: 1235452
-                  location: North Carolina
-                  bid: 714169
-                  businessNumber: 161072537475129
-                tags:
-                - Tag One
-                - Tag Two
-                customFields:
-                - fieldName: Company
-                  type: text
-                  fieldValue: Dunder Mifflin
-                - fieldName: Product
-                  type: text
-                  fieldValue: Paper
-                externalId: ABC123
-                experienceScore: 8
-                experienceScoreSource: review
-        '400':
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/1167Model"
-              x-apiary-response-models:
-              - "$ref": "#/components/schemas/1167Model"
-              - "$ref": "#/components/schemas/5043Model"
-              x-apiary-response-examples:
-                error_1167:
-                  value:
-                    code: 1167
-                    message: API key is missing
-                error_5043:
-                  value:
-                    code: 5043
-                    message: Contact not found for the given request
-              examples:
-                response:
-                  value:
-                    code: 1167
-                    message: API key is missing
-        '401':
-          description: Unauthorized
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/1161Model"
-              examples:
-                response:
-                  value:
-                    code: 1161
-                    message: Invalid API key
-        '404':
-          description: Not Found
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/1532Model"
-              examples:
-                response:
-                  value:
-                    code: 1532
-                    message: Business id is missing or invalid.
-        '429':
-          description: Too Many Requests
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/89Model"
-              examples:
-                response:
-                  value:
-                    code: 89
-                    message: Rate limit exceeded
-      summary: Get Contact
-      operationId: getContact
-      description: Get Contact fetches Customer details.
-      tags:
-      - Contact
-      parameters:
-      - name: businessId
-        in: query
-        description: Id of the business.
-        required: true
-        example: '12345678'
-        schema:
-          type: string
-      - name: Accept
-        in: header
-        description: e.g. application/json
-        required: false
-        example: application/json
-        schema:
-          type: string
-          default: application/json
-      - name: x-api-key
-        in: header
-        description: e.g. [Required] Partner specific API key provided by Birdeye
-          for data exchange.
-        required: false
-        example: "[Required] Partner specific API key provided by Birdeye for data
-          exchange."
-        schema:
-          type: string
-      - name: Content-Type
-        in: header
-        description: Media type of the JSON request body.
-        required: false
-        example: application/json
-        schema:
-          type: string
-          default: application/json
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                id:
-                  type: string
-                  description: Id of enterprise customer. optional (if cid, phone
-                    or email is provided).
-                cid:
-                  type: string
-                  description: Id of customer mapping on a location. optional (if
-                    id, phone or email is provided).
-                email:
-                  type: string
-                  description: Email of customer, optional (if phone, id or cid is
-                    provided).
-                phone:
-                  type: string
-                  description: Phone of customer optional (if email, id or cid is
-                    provided).
-                experienceScore:
-                  type: boolean
-                  description: If true, includes the experience score of the customer
-                    in the response. Default is false.
-              example:
-                id: 115339282
-                cid: 293847172
-                email: test.user@test.com
-                phone: "(212) xxx-xxxx"
-                experienceScore: false
-            example:
-              id: 115339282
-              cid: 293847172
-              email: test.user@test.com
-              phone: "(212) xxx-xxxx"
-              experienceScore: false
+#   "/v1/customer-v2/external/getCustomer":
+#     post:
+#       responses:
+#         '200':
+#           description: OK
+#           content:
+#             application/json:
+#               schema:
+#                 "$ref": "#/components/schemas/Apiary_getContact_Response200"
+#               example:
+#                 id: 115339282
+#                 firstName: Michael
+#                 lastName: Scott
+#                 email: test.user@test.com
+#                 phone: "(212) xxx-xxxx"
+#                 countryCode: US
+#                 blocked: false
+#                 emailOtin: true
+#                 smsOptin: true
+#                 source: api
+#                 created: January 12, 2021
+#                 mappings:
+#                 - cid: 1234451
+#                   location: new horizon
+#                   bid: 710687
+#                   businessNumber: 161458406365307
+#                 - cid: 1235452
+#                   location: North Carolina
+#                   bid: 714169
+#                   businessNumber: 161072537475129
+#                 tags:
+#                 - Tag One
+#                 - Tag Two
+#                 customFields:
+#                 - fieldName: Company
+#                   type: text
+#                   fieldValue: Dunder Mifflin
+#                 - fieldName: Product
+#                   type: text
+#                   fieldValue: Paper
+#                 externalId: ABC123
+#                 experienceScore: 8
+#                 experienceScoreSource: review
+#         '400':
+#           description: Bad Request
+#           content:
+#             application/json:
+#               schema:
+#                 "$ref": "#/components/schemas/1167Model"
+#               x-apiary-response-models:
+#               - "$ref": "#/components/schemas/1167Model"
+#               - "$ref": "#/components/schemas/5043Model"
+#               x-apiary-response-examples:
+#                 error_1167:
+#                   value:
+#                     code: 1167
+#                     message: API key is missing
+#                 error_5043:
+#                   value:
+#                     code: 5043
+#                     message: Contact not found for the given request
+#               examples:
+#                 response:
+#                   value:
+#                     code: 1167
+#                     message: API key is missing
+#         '401':
+#           description: Unauthorized
+#           content:
+#             application/json:
+#               schema:
+#                 "$ref": "#/components/schemas/1161Model"
+#               examples:
+#                 response:
+#                   value:
+#                     code: 1161
+#                     message: Invalid API key
+#         '404':
+#           description: Not Found
+#           content:
+#             application/json:
+#               schema:
+#                 "$ref": "#/components/schemas/1532Model"
+#               examples:
+#                 response:
+#                   value:
+#                     code: 1532
+#                     message: Business id is missing or invalid.
+#         '429':
+#           description: Too Many Requests
+#           content:
+#             application/json:
+#               schema:
+#                 "$ref": "#/components/schemas/89Model"
+#               examples:
+#                 response:
+#                   value:
+#                     code: 89
+#                     message: Rate limit exceeded
+#       summary: Get Contact
+#       operationId: getContact
+#       description: Get Contact fetches Customer details.
+#       tags:
+#       - Contact
+#       parameters:
+#       - name: businessId
+#         in: query
+#         description: Id of the business.
+#         required: true
+#         example: '12345678'
+#         schema:
+#           type: string
+#       - name: Accept
+#         in: header
+#         description: e.g. application/json
+#         required: false
+#         example: application/json
+#         schema:
+#           type: string
+#           default: application/json
+#       - name: x-api-key
+#         in: header
+#         description: e.g. [Required] Partner specific API key provided by Birdeye
+#           for data exchange.
+#         required: false
+#         example: "[Required] Partner specific API key provided by Birdeye for data
+#           exchange."
+#         schema:
+#           type: string
+#       - name: Content-Type
+#         in: header
+#         description: Media type of the JSON request body.
+#         required: false
+#         example: application/json
+#         schema:
+#           type: string
+#           default: application/json
+#       requestBody:
+#         content:
+#           application/json:
+#             schema:
+#               type: object
+#               properties:
+#                 id:
+#                   type: string
+#                   description: Id of enterprise customer. optional (if cid, phone
+#                     or email is provided).
+#                 cid:
+#                   type: string
+#                   description: Id of customer mapping on a location. optional (if
+#                     id, phone or email is provided).
+#                 email:
+#                   type: string
+#                   description: Email of customer, optional (if phone, id or cid is
+#                     provided).
+#                 phone:
+#                   type: string
+#                   description: Phone of customer optional (if email, id or cid is
+#                     provided).
+#                 experienceScore:
+#                   type: boolean
+#                   description: If true, includes the experience score of the customer
+#                     in the response. Default is false.
+#               example:
+#                 id: 115339282
+#                 cid: 293847172
+#                 email: test.user@test.com
+#                 phone: "(212) xxx-xxxx"
+#                 experienceScore: false
+#             example:
+#               id: 115339282
+#               cid: 293847172
+#               email: test.user@test.com
+#               phone: "(212) xxx-xxxx"
+#               experienceScore: false
   "/v1/customer-v2/external/deleteCustomer":
     post:
       responses:
@@ -6956,402 +6956,402 @@ paths:
               phone:
               - '2345654326'
               accountNumber: 123456789876543
-  "/v2/customer/list":
-    post:
-      responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/Apiary_contact_Response200"
-              example:
-                page: 0
-                size: 25
-                totalPages: 68
-                totalCount: 1679
-                customers:
-                - customerId: 12345
-                  name: Dummy1
-                  email: sam@gmail.com
-                  phone: xxx-xxx-xxxx
-                  lastActivityWithTime: 12 Aug 2019 02:05 PM PDT
-                - customerId: 54321
-                  name: Summy2
-                  email: samuel@gmail.com
-                  phone: xxx-xxx-xxxx
-                  lastActivityWithTime: 12 Aug 2019 02:05 PM PDT
-        '401':
-          description: Unauthorized
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/1161Model"
-              x-apiary-response-models:
-              - "$ref": "#/components/schemas/1161Model"
-              - "$ref": "#/components/schemas/1167Model"
-              x-apiary-response-examples:
-                error_1161:
-                  value:
-                    code: 1161
-                    message: Invalid API key
-                error_1167:
-                  value:
-                    code: 1167
-                    message: API key is missing
-              examples:
-                response:
-                  value:
-                    code: 1161
-                    message: Invalid API key
-        '404':
-          description: Not Found
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/1011Model"
-              examples:
-                response:
-                  value:
-                    code: 1011
-                    message: Business id is invalid
-        '429':
-          description: Too Many Requests
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/89Model"
-              examples:
-                response:
-                  value:
-                    code: 89
-                    message: Rate limit exceeded
-      summary: Contact
-      operationId: contact
-      description: Contact list API fetches contact list for a business.
-      tags:
-      - Contact
-      parameters:
-      - name: businessId
-        in: query
-        description: Id of the Business.
-        required: true
-        example: '12345678'
-        schema:
-          type: string
-      - name: page
-        in: query
-        description: The page number.
-        required: true
-        example: '0'
-        schema:
-          type: number
-      - name: size
-        in: query
-        description: Maximum number of contacts return in response.
-        required: true
-        example: '30'
-        schema:
-          type: number
-      - name: sortby
-        in: query
-        description: The sorting order of the list.
-        required: true
-        example: lastActivityOn
-        schema:
-          type: string
-      - name: Accept
-        in: header
-        description: e.g. application/json
-        required: false
-        example: application/json
-        schema:
-          type: string
-          default: application/json
-      - name: x-api-key
-        in: header
-        description: e.g. [Required] Partner specific API key provided by Birdeye
-          for data exchange.
-        required: false
-        example: "[Required] Partner specific API key provided by Birdeye for data
-          exchange."
-        schema:
-          type: string
-      - name: Content-Type
-        in: header
-        description: Media type of the JSON request body.
-        required: false
-        example: application/json
-        schema:
-          type: string
-          default: application/json
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                startDate:
-                  type: string
-                  description: Start Date in format mm/dd/yyyy
-                endDate:
-                  type: string
-                  description: End Date in format mm/dd/yyyy
-              example:
-                startDate: 07/01/2019
-                endDate: 07/19/2019
-            example:
-              startDate: 07/01/2019
-              endDate: 07/19/2019
-  "/v1/contact/details":
-    post:
-      responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/Apiary_customerOrLeadList_Response200"
-              example:
-                page: 0
-                size: 100
-                totalPages: 310
-                totalCount: 30983
-                contacts:
-                - firstName: Dummy1F
-                  lastName: Dummy1L
-                  email: sam@gmail.com
-                  phone: xxx-xxx-xxxx
-                  created: '2021-01-06T22:25:12.000+0000'
-                  contactType: customer
-                  source: facebook
-                  mappings:
-                  - businessId: 123456789909
-                    customerId: 2341
-                  - businessId: 123456789910
-                    customerId: 2342
-                - firstName: Dummy2F
-                  lastName: Dummy2L
-                  email: samuel@gmail.com
-                  phone: ''
-                  created: '2021-01-06T22:06:41.000+0000'
-                  contactType: lead
-                  source: webchat
-                  mappings:
-                  - businessId: 123456789909
-                    customerId: 2343
-        '400':
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/21121Model"
-              x-apiary-response-models:
-              - "$ref": "#/components/schemas/21121Model"
-              - "$ref": "#/components/schemas/21120Model"
-              - "$ref": "#/components/schemas/21122Model"
-              - "$ref": "#/components/schemas/2347Model"
-              - "$ref": "#/components/schemas/2348Model"
-              x-apiary-response-examples:
-                error_21121:
-                  value:
-                    code: 21121
-                    message: Invalid contact source provided in the request.
-                error_21120:
-                  value:
-                    code: 21120
-                    message: Invalid contact type provided in the request. Valid contact
-                      types are lead or customer
-                error_21122:
-                  value:
-                    code: 21122
-                    message: Reseller business is not supported in this request
-                error_2347:
-                  value:
-                    code: 2347
-                    message: Max page size allowed is 1,000
-                error_2348:
-                  value:
-                    code: 2348
-                    message: Max window size allowed is 60000 for a filter selection
-              examples:
-                response:
-                  value:
-                    code: 21121
-                    message: Invalid contact source provided in the request.
-        '401':
-          description: Unauthorized
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/1161Model"
-              x-apiary-response-models:
-              - "$ref": "#/components/schemas/1161Model"
-              - "$ref": "#/components/schemas/1167Model"
-              x-apiary-response-examples:
-                error_1161:
-                  value:
-                    code: 1161
-                    message: Invalid API key
-                error_1167:
-                  value:
-                    code: 1167
-                    message: API key is missing
-              examples:
-                response:
-                  value:
-                    code: 1161
-                    message: Invalid API key
-        '404':
-          description: Not Found
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/1175Model"
-              examples:
-                response:
-                  value:
-                    code: 1175
-                    message: No business found with the given id
-        '429':
-          description: Too Many Requests
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/89Model"
-              examples:
-                response:
-                  value:
-                    code: 89
-                    message: Rate limit exceeded
-      summary: Customer or Lead list
-      operationId: customerOrLeadList
-      description: Customer or Lead list fetches the contact list for a business,
-        which can be filtered based on contact type (Lead or Customer) & source of
-        the contact.
-      tags:
-      - Contact
-      parameters:
-      - name: tags
-        in: query
-        description: If tag data is required send true, default value is false.
-        required: false
-        example: 'true'
-        schema:
-          type: boolean
-      - name: customfields
-        in: query
-        description: If custom fields data is required send true, default is false.
-        required: false
-        example: 'true'
-        schema:
-          type: boolean
-      - name: Accept
-        in: header
-        description: e.g. application/json
-        required: false
-        example: application/json
-        schema:
-          type: string
-          default: application/json
-      - name: x-api-key
-        in: header
-        description: e.g. [Required] Partner specific API key provided by Birdeye
-          for data exchange.
-        required: false
-        example: "[Required] Partner specific API key provided by Birdeye for data
-          exchange."
-        schema:
-          type: string
-      - name: Content-Type
-        in: header
-        description: Media type of the JSON request body.
-        required: false
-        example: application/json
-        schema:
-          type: string
-          default: application/json
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                sources:
-                  type: array
-                  description: Source of the customer/lead. Possible values are api,dashboard,facebook,integration,sftp,bulkupload,webchat,crmimport,other,referral,voicecall,text,email,google.
-                  items:
-                    type: string
-                startDateUtc:
-                  type: string
-                  description: Start date in format mm/dd/yyyy.
-                endDateUtc:
-                  type: string
-                  description: End date in format mm/dd/yyyy.
-                contactType:
-                  type: string
-                  description: Possible values are "lead", "customer".  If blank then
-                    all contact types are returned.
-                businessId:
-                  type: number
-                  description: Business number of the location, when enterprise number
-                    is provided, then fetch data for all locations.
-                page:
-                  type: string
-                  description: Page number to request.
-                size:
-                  type: string
-                  description: Number of records per page, max is 5000.
-              required:
-              - startDateUtc
-              - endDateUtc
-              - businessId
-              - page
-              - size
-              example:
-                sources:
-                - api
-                - dashboard
-                - facebook
-                - integration
-                - sftp
-                - bulkupload
-                - webchat
-                - crmimport
-                - other
-                - referral
-                - voicecall
-                - text
-                - email
-                - google
-                startDateUtc: 10/01/2020
-                endDateUtc: 11/01/2021
-                contactType: customer
-                businessId: 158629168202762
-                page: 0
-                size: 100
-            example:
-              sources:
-              - api
-              - dashboard
-              - facebook
-              - integration
-              - sftp
-              - bulkupload
-              - webchat
-              - crmimport
-              - other
-              - referral
-              - voicecall
-              - text
-              - email
-              - google
-              startDateUtc: 10/01/2020
-              endDateUtc: 11/01/2021
-              contactType: customer
-              businessId: 158629168202762
-              page: 0
-              size: 100
+#   "/v2/customer/list":
+#     post:
+#       responses:
+#         '200':
+#           description: OK
+#           content:
+#             application/json:
+#               schema:
+#                 "$ref": "#/components/schemas/Apiary_contact_Response200"
+#               example:
+#                 page: 0
+#                 size: 25
+#                 totalPages: 68
+#                 totalCount: 1679
+#                 customers:
+#                 - customerId: 12345
+#                   name: Dummy1
+#                   email: sam@gmail.com
+#                   phone: xxx-xxx-xxxx
+#                   lastActivityWithTime: 12 Aug 2019 02:05 PM PDT
+#                 - customerId: 54321
+#                   name: Summy2
+#                   email: samuel@gmail.com
+#                   phone: xxx-xxx-xxxx
+#                   lastActivityWithTime: 12 Aug 2019 02:05 PM PDT
+#         '401':
+#           description: Unauthorized
+#           content:
+#             application/json:
+#               schema:
+#                 "$ref": "#/components/schemas/1161Model"
+#               x-apiary-response-models:
+#               - "$ref": "#/components/schemas/1161Model"
+#               - "$ref": "#/components/schemas/1167Model"
+#               x-apiary-response-examples:
+#                 error_1161:
+#                   value:
+#                     code: 1161
+#                     message: Invalid API key
+#                 error_1167:
+#                   value:
+#                     code: 1167
+#                     message: API key is missing
+#               examples:
+#                 response:
+#                   value:
+#                     code: 1161
+#                     message: Invalid API key
+#         '404':
+#           description: Not Found
+#           content:
+#             application/json:
+#               schema:
+#                 "$ref": "#/components/schemas/1011Model"
+#               examples:
+#                 response:
+#                   value:
+#                     code: 1011
+#                     message: Business id is invalid
+#         '429':
+#           description: Too Many Requests
+#           content:
+#             application/json:
+#               schema:
+#                 "$ref": "#/components/schemas/89Model"
+#               examples:
+#                 response:
+#                   value:
+#                     code: 89
+#                     message: Rate limit exceeded
+#       summary: Contact
+#       operationId: contact
+#       description: Contact list API fetches contact list for a business.
+#       tags:
+#       - Contact
+#       parameters:
+#       - name: businessId
+#         in: query
+#         description: Id of the Business.
+#         required: true
+#         example: '12345678'
+#         schema:
+#           type: string
+#       - name: page
+#         in: query
+#         description: The page number.
+#         required: true
+#         example: '0'
+#         schema:
+#           type: number
+#       - name: size
+#         in: query
+#         description: Maximum number of contacts return in response.
+#         required: true
+#         example: '30'
+#         schema:
+#           type: number
+#       - name: sortby
+#         in: query
+#         description: The sorting order of the list.
+#         required: true
+#         example: lastActivityOn
+#         schema:
+#           type: string
+#       - name: Accept
+#         in: header
+#         description: e.g. application/json
+#         required: false
+#         example: application/json
+#         schema:
+#           type: string
+#           default: application/json
+#       - name: x-api-key
+#         in: header
+#         description: e.g. [Required] Partner specific API key provided by Birdeye
+#           for data exchange.
+#         required: false
+#         example: "[Required] Partner specific API key provided by Birdeye for data
+#           exchange."
+#         schema:
+#           type: string
+#       - name: Content-Type
+#         in: header
+#         description: Media type of the JSON request body.
+#         required: false
+#         example: application/json
+#         schema:
+#           type: string
+#           default: application/json
+#       requestBody:
+#         content:
+#           application/json:
+#             schema:
+#               type: object
+#               properties:
+#                 startDate:
+#                   type: string
+#                   description: Start Date in format mm/dd/yyyy
+#                 endDate:
+#                   type: string
+#                   description: End Date in format mm/dd/yyyy
+#               example:
+#                 startDate: 07/01/2019
+#                 endDate: 07/19/2019
+#             example:
+#               startDate: 07/01/2019
+#               endDate: 07/19/2019
+#   "/v1/contact/details":
+#     post:
+#       responses:
+#         '200':
+#           description: OK
+#           content:
+#             application/json:
+#               schema:
+#                 "$ref": "#/components/schemas/Apiary_customerOrLeadList_Response200"
+#               example:
+#                 page: 0
+#                 size: 100
+#                 totalPages: 310
+#                 totalCount: 30983
+#                 contacts:
+#                 - firstName: Dummy1F
+#                   lastName: Dummy1L
+#                   email: sam@gmail.com
+#                   phone: xxx-xxx-xxxx
+#                   created: '2021-01-06T22:25:12.000+0000'
+#                   contactType: customer
+#                   source: facebook
+#                   mappings:
+#                   - businessId: 123456789909
+#                     customerId: 2341
+#                   - businessId: 123456789910
+#                     customerId: 2342
+#                 - firstName: Dummy2F
+#                   lastName: Dummy2L
+#                   email: samuel@gmail.com
+#                   phone: ''
+#                   created: '2021-01-06T22:06:41.000+0000'
+#                   contactType: lead
+#                   source: webchat
+#                   mappings:
+#                   - businessId: 123456789909
+#                     customerId: 2343
+#         '400':
+#           description: Bad Request
+#           content:
+#             application/json:
+#               schema:
+#                 "$ref": "#/components/schemas/21121Model"
+#               x-apiary-response-models:
+#               - "$ref": "#/components/schemas/21121Model"
+#               - "$ref": "#/components/schemas/21120Model"
+#               - "$ref": "#/components/schemas/21122Model"
+#               - "$ref": "#/components/schemas/2347Model"
+#               - "$ref": "#/components/schemas/2348Model"
+#               x-apiary-response-examples:
+#                 error_21121:
+#                   value:
+#                     code: 21121
+#                     message: Invalid contact source provided in the request.
+#                 error_21120:
+#                   value:
+#                     code: 21120
+#                     message: Invalid contact type provided in the request. Valid contact
+#                       types are lead or customer
+#                 error_21122:
+#                   value:
+#                     code: 21122
+#                     message: Reseller business is not supported in this request
+#                 error_2347:
+#                   value:
+#                     code: 2347
+#                     message: Max page size allowed is 1,000
+#                 error_2348:
+#                   value:
+#                     code: 2348
+#                     message: Max window size allowed is 60000 for a filter selection
+#               examples:
+#                 response:
+#                   value:
+#                     code: 21121
+#                     message: Invalid contact source provided in the request.
+#         '401':
+#           description: Unauthorized
+#           content:
+#             application/json:
+#               schema:
+#                 "$ref": "#/components/schemas/1161Model"
+#               x-apiary-response-models:
+#               - "$ref": "#/components/schemas/1161Model"
+#               - "$ref": "#/components/schemas/1167Model"
+#               x-apiary-response-examples:
+#                 error_1161:
+#                   value:
+#                     code: 1161
+#                     message: Invalid API key
+#                 error_1167:
+#                   value:
+#                     code: 1167
+#                     message: API key is missing
+#               examples:
+#                 response:
+#                   value:
+#                     code: 1161
+#                     message: Invalid API key
+#         '404':
+#           description: Not Found
+#           content:
+#             application/json:
+#               schema:
+#                 "$ref": "#/components/schemas/1175Model"
+#               examples:
+#                 response:
+#                   value:
+#                     code: 1175
+#                     message: No business found with the given id
+#         '429':
+#           description: Too Many Requests
+#           content:
+#             application/json:
+#               schema:
+#                 "$ref": "#/components/schemas/89Model"
+#               examples:
+#                 response:
+#                   value:
+#                     code: 89
+#                     message: Rate limit exceeded
+#       summary: Customer or Lead list
+#       operationId: customerOrLeadList
+#       description: Customer or Lead list fetches the contact list for a business,
+#         which can be filtered based on contact type (Lead or Customer) & source of
+#         the contact.
+#       tags:
+#       - Contact
+#       parameters:
+#       - name: tags
+#         in: query
+#         description: If tag data is required send true, default value is false.
+#         required: false
+#         example: 'true'
+#         schema:
+#           type: boolean
+#       - name: customfields
+#         in: query
+#         description: If custom fields data is required send true, default is false.
+#         required: false
+#         example: 'true'
+#         schema:
+#           type: boolean
+#       - name: Accept
+#         in: header
+#         description: e.g. application/json
+#         required: false
+#         example: application/json
+#         schema:
+#           type: string
+#           default: application/json
+#       - name: x-api-key
+#         in: header
+#         description: e.g. [Required] Partner specific API key provided by Birdeye
+#           for data exchange.
+#         required: false
+#         example: "[Required] Partner specific API key provided by Birdeye for data
+#           exchange."
+#         schema:
+#           type: string
+#       - name: Content-Type
+#         in: header
+#         description: Media type of the JSON request body.
+#         required: false
+#         example: application/json
+#         schema:
+#           type: string
+#           default: application/json
+#       requestBody:
+#         content:
+#           application/json:
+#             schema:
+#               type: object
+#               properties:
+#                 sources:
+#                   type: array
+#                   description: Source of the customer/lead. Possible values are api,dashboard,facebook,integration,sftp,bulkupload,webchat,crmimport,other,referral,voicecall,text,email,google.
+#                   items:
+#                     type: string
+#                 startDateUtc:
+#                   type: string
+#                   description: Start date in format mm/dd/yyyy.
+#                 endDateUtc:
+#                   type: string
+#                   description: End date in format mm/dd/yyyy.
+#                 contactType:
+#                   type: string
+#                   description: Possible values are "lead", "customer".  If blank then
+#                     all contact types are returned.
+#                 businessId:
+#                   type: number
+#                   description: Business number of the location, when enterprise number
+#                     is provided, then fetch data for all locations.
+#                 page:
+#                   type: string
+#                   description: Page number to request.
+#                 size:
+#                   type: string
+#                   description: Number of records per page, max is 5000.
+#               required:
+#               - startDateUtc
+#               - endDateUtc
+#               - businessId
+#               - page
+#               - size
+#               example:
+#                 sources:
+#                 - api
+#                 - dashboard
+#                 - facebook
+#                 - integration
+#                 - sftp
+#                 - bulkupload
+#                 - webchat
+#                 - crmimport
+#                 - other
+#                 - referral
+#                 - voicecall
+#                 - text
+#                 - email
+#                 - google
+#                 startDateUtc: 10/01/2020
+#                 endDateUtc: 11/01/2021
+#                 contactType: customer
+#                 businessId: 158629168202762
+#                 page: 0
+#                 size: 100
+#             example:
+#               sources:
+#               - api
+#               - dashboard
+#               - facebook
+#               - integration
+#               - sftp
+#               - bulkupload
+#               - webchat
+#               - crmimport
+#               - other
+#               - referral
+#               - voicecall
+#               - text
+#               - email
+#               - google
+#               startDateUtc: 10/01/2020
+#               endDateUtc: 11/01/2021
+#               contactType: customer
+#               businessId: 158629168202762
+#               page: 0
+#               size: 100
   "/v1/contactUs/{businessId}":
     post:
       responses:
@@ -7837,180 +7837,180 @@ paths:
                 marketingOptin: true
                 feedbackOptin: true
                 serviceOptin: true
-  "/v1/contact/external/preferences/getCustomer":
-    post:
-      responses:
-        '200':
-          description: OK
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/Apiary_retrieveContact_Response200"
-              example:
-                id: 115339282
-                firstName: Michael
-                lastName: Scott
-                email: test.user@test.com
-                phone: "(212) xxx-xxxx"
-                countryCode: US
-                blocked: false
-                smsOptin: true
-                source: api
-                created: January 12, 2021
-                mappings:
-                - cid: 1234451
-                  location: new horizon
-                  bid: 710687
-                  businessNumber: 161458406365307
-                - cid: 1235452
-                  location: North Carolina
-                  bid: 714169
-                  businessNumber: 161072537475129
-                tags:
-                - Tag One
-                - Tag Two
-                customFields:
-                - fieldName: Company
-                  type: text
-                  fieldValue: Dunder Mifflin
-                - fieldName: Product
-                  type: text
-                  fieldValue: Paper
-                externalId: ABC123
-                emailPreferences:
-                  marketingOptin: true
-                  feedbackOptin: true
-                  serviceOptin: true
-                smsPreferences:
-                  marketingOptin: true
-                  feedbackOptin: true
-                  serviceOptin: true
-        '400':
-          description: Bad Request
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/1167Model"
-              x-apiary-response-models:
-              - "$ref": "#/components/schemas/1167Model"
-              - "$ref": "#/components/schemas/5043Model"
-              x-apiary-response-examples:
-                error_1167:
-                  value:
-                    code: 1167
-                    message: API key is missing
-                error_5043:
-                  value:
-                    code: 5043
-                    message: Contact not found for the given request
-              examples:
-                response:
-                  value:
-                    code: 1167
-                    message: API key is missing
-        '401':
-          description: Unauthorized
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/1161Model"
-              examples:
-                response:
-                  value:
-                    code: 1161
-                    message: Invalid API key
-        '404':
-          description: Not Found
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/1532Model"
-              examples:
-                response:
-                  value:
-                    code: 1532
-                    message: Business id is missing or invalid.
-        '429':
-          description: Too Many Requests
-          content:
-            application/json:
-              schema:
-                "$ref": "#/components/schemas/89Model"
-              examples:
-                response:
-                  value:
-                    code: 89
-                    message: Rate limit exceeded
-      summary: Retrieve Contact
-      operationId: retrieveContact
-      description: Retrieve a customer's contact profile and associated details.
-      tags:
-      - Contact V2
-      parameters:
-      - name: Accept
-        in: header
-        description: e.g. application/json
-        required: false
-        example: application/json
-        schema:
-          type: string
-          default: application/json
-      - name: x-api-key
-        in: header
-        description: e.g. [Required] Partner specific API key provided by Birdeye
-          for data exchange.
-        required: false
-        example: "[Required] Partner specific API key provided by Birdeye for data
-          exchange."
-        schema:
-          type: string
-      - name: x-business-number
-        in: header
-        description: e.g. [Required] User assosiated businessNumber
-        required: false
-        example: "[Required] User assosiated businessNumber"
-        schema:
-          type: string
-      - name: Content-Type
-        in: header
-        description: Media type of the JSON request body.
-        required: false
-        example: application/json
-        schema:
-          type: string
-          default: application/json
-      requestBody:
-        content:
-          application/json:
-            schema:
-              type: object
-              properties:
-                id:
-                  type: string
-                  description: Id of enterprise customer. optional (if cid, phone
-                    or email is provided).
-                cid:
-                  type: string
-                  description: Id of customer mapping on a location. optional (if
-                    id, phone or email is provided).
-                email:
-                  type: string
-                  description: Email of customer, optional (if phone, id or cid is
-                    provided).
-                phone:
-                  type: string
-                  description: Phone of customer optional (if email, id or cid is
-                    provided).
-              example:
-                id: 115339282
-                cid: 293847172
-                email: test.user@test.com
-                phone: "(212) xxx-xxxx"
-            example:
-              id: 115339282
-              cid: 293847172
-              email: test.user@test.com
-              phone: "(212) xxx-xxxx"
+#   "/v1/contact/external/preferences/getCustomer":
+#     post:
+#       responses:
+#         '200':
+#           description: OK
+#           content:
+#             application/json:
+#               schema:
+#                 "$ref": "#/components/schemas/Apiary_retrieveContact_Response200"
+#               example:
+#                 id: 115339282
+#                 firstName: Michael
+#                 lastName: Scott
+#                 email: test.user@test.com
+#                 phone: "(212) xxx-xxxx"
+#                 countryCode: US
+#                 blocked: false
+#                 smsOptin: true
+#                 source: api
+#                 created: January 12, 2021
+#                 mappings:
+#                 - cid: 1234451
+#                   location: new horizon
+#                   bid: 710687
+#                   businessNumber: 161458406365307
+#                 - cid: 1235452
+#                   location: North Carolina
+#                   bid: 714169
+#                   businessNumber: 161072537475129
+#                 tags:
+#                 - Tag One
+#                 - Tag Two
+#                 customFields:
+#                 - fieldName: Company
+#                   type: text
+#                   fieldValue: Dunder Mifflin
+#                 - fieldName: Product
+#                   type: text
+#                   fieldValue: Paper
+#                 externalId: ABC123
+#                 emailPreferences:
+#                   marketingOptin: true
+#                   feedbackOptin: true
+#                   serviceOptin: true
+#                 smsPreferences:
+#                   marketingOptin: true
+#                   feedbackOptin: true
+#                   serviceOptin: true
+#         '400':
+#           description: Bad Request
+#           content:
+#             application/json:
+#               schema:
+#                 "$ref": "#/components/schemas/1167Model"
+#               x-apiary-response-models:
+#               - "$ref": "#/components/schemas/1167Model"
+#               - "$ref": "#/components/schemas/5043Model"
+#               x-apiary-response-examples:
+#                 error_1167:
+#                   value:
+#                     code: 1167
+#                     message: API key is missing
+#                 error_5043:
+#                   value:
+#                     code: 5043
+#                     message: Contact not found for the given request
+#               examples:
+#                 response:
+#                   value:
+#                     code: 1167
+#                     message: API key is missing
+#         '401':
+#           description: Unauthorized
+#           content:
+#             application/json:
+#               schema:
+#                 "$ref": "#/components/schemas/1161Model"
+#               examples:
+#                 response:
+#                   value:
+#                     code: 1161
+#                     message: Invalid API key
+#         '404':
+#           description: Not Found
+#           content:
+#             application/json:
+#               schema:
+#                 "$ref": "#/components/schemas/1532Model"
+#               examples:
+#                 response:
+#                   value:
+#                     code: 1532
+#                     message: Business id is missing or invalid.
+#         '429':
+#           description: Too Many Requests
+#           content:
+#             application/json:
+#               schema:
+#                 "$ref": "#/components/schemas/89Model"
+#               examples:
+#                 response:
+#                   value:
+#                     code: 89
+#                     message: Rate limit exceeded
+#       summary: Retrieve Contact
+#       operationId: retrieveContact
+#       description: Retrieve a customer's contact profile and associated details.
+#       tags:
+#       - Contact V2
+#       parameters:
+#       - name: Accept
+#         in: header
+#         description: e.g. application/json
+#         required: false
+#         example: application/json
+#         schema:
+#           type: string
+#           default: application/json
+#       - name: x-api-key
+#         in: header
+#         description: e.g. [Required] Partner specific API key provided by Birdeye
+#           for data exchange.
+#         required: false
+#         example: "[Required] Partner specific API key provided by Birdeye for data
+#           exchange."
+#         schema:
+#           type: string
+#       - name: x-business-number
+#         in: header
+#         description: e.g. [Required] User assosiated businessNumber
+#         required: false
+#         example: "[Required] User assosiated businessNumber"
+#         schema:
+#           type: string
+#       - name: Content-Type
+#         in: header
+#         description: Media type of the JSON request body.
+#         required: false
+#         example: application/json
+#         schema:
+#           type: string
+#           default: application/json
+#       requestBody:
+#         content:
+#           application/json:
+#             schema:
+#               type: object
+#               properties:
+#                 id:
+#                   type: string
+#                   description: Id of enterprise customer. optional (if cid, phone
+#                     or email is provided).
+#                 cid:
+#                   type: string
+#                   description: Id of customer mapping on a location. optional (if
+#                     id, phone or email is provided).
+#                 email:
+#                   type: string
+#                   description: Email of customer, optional (if phone, id or cid is
+#                     provided).
+#                 phone:
+#                   type: string
+#                   description: Phone of customer optional (if email, id or cid is
+#                     provided).
+#               example:
+#                 id: 115339282
+#                 cid: 293847172
+#                 email: test.user@test.com
+#                 phone: "(212) xxx-xxxx"
+#             example:
+#               id: 115339282
+#               cid: 293847172
+#               email: test.user@test.com
+#               phone: "(212) xxx-xxxx"
   "/v1/contact/external/preferences/checkin":
     post:
       responses:
