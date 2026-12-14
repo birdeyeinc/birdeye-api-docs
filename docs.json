@@ -353,14 +353,11 @@
                 "pages": [
                   "api/contact/overview",
                   "api/contact/create-or-update-contact",
-                  "api/contact/get-contact",
                   "api/contact/delete-contact",
                   "api/contact/customer-checkin",
                   "api/contact/customer-activity-log",
                   "api/contact/customer-delete",
                   "api/contact/subscribe-unsubscribe-customer",
-                  "api/contact/contact",
-                  "api/contact/customer-or-lead-list",
                   "api/contact/contact-us-request",
                   "api/contact/get-opt-out-contact-data"
                 ],
@@ -372,7 +369,6 @@
                 "pages": [
                   "api/contact-v2/overview",
                   "api/contact-v2/upsert-contact",
-                  "api/contact-v2/retrieve-contact",
                   "api/contact-v2/customer-checkin",
                   "api/contact-v2/update-communication-preferences",
                   "api/contact-v2/retrieve-opted-out-contacts"

@@ -4503,14 +4503,14 @@ paths:
                   description: Reviews with assigned tags
                   items:
                     type: string
-                fetchExtraParams:
-                  type: boolean
-                  description: To fetch custom field(s) associated with the customer
-                    attributed to the review [if any].
-                needCustomerInfo:
-                  type: boolean
-                  description: To fetch customer information associated with the reviewer
-                    [if attributed].
+                # fetchExtraParams:
+                  # type: boolean
+                  # description: To fetch custom field(s) associated with the customer
+                    # attributed to the review [if any].
+                # needCustomerInfo:
+                  # type: boolean
+                  # description: To fetch customer information associated with the reviewer
+                    # [if attributed].
                 fetchAssitedByDetails:
                   type: boolean
                   description: To retrieve employees associated with the review [if
@@ -4558,8 +4558,8 @@ paths:
                 tags:
                 - positive
                 - negative
-                fetchExtraParams: false
-                needCustomerInfo: false
+                # fetchExtraParams: false
+                # needCustomerInfo: false
                 fetchAssitedByDetails: true
                 messageOptions:
                   reviewFilterOptions:
@@ -4590,8 +4590,8 @@ paths:
               tags:
               - positive
               - negative
-              fetchExtraParams: false
-              needCustomerInfo: false
+              # fetchExtraParams: false
+              # needCustomerInfo: false
               fetchAssitedByDetails: true
               messageOptions:
                 reviewFilterOptions:
