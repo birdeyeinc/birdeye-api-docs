@@ -19,7 +19,7 @@ Compare business information accuracy across locations, per AI site.
 | `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
 | `businessNumbers` | list[integer] | No | All | Specific location numbers to scope the report to. If omitted, all accessible locations are used. |
 | `search` | string | No | — | Return only locations matching this text. |
-| `startIndex` | integer | No | `0` | 0-based start index for pagination. |
+| `startIndex` | integer | No | `0` | 0-based position of the first location to return. Increase by `pageSize` for the next page. |
 | `pageSize` | integer | No | `25` | Number of locations per page. |
 | `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
 

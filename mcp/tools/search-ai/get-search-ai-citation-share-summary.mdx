@@ -1,6 +1,6 @@
 ---
 title: "Get AI Search Citation Share Summary"
-description: "Get the AI Search citation share, overall and per AI site, month by month."
+description: "Get the AI Search citation share, overall and per AI site, for one month."
 ---
 
 ```
@@ -9,9 +9,9 @@ get_search_ai_citation_share_summary
 
 ## Description
 
-Returns the AI Search citation share, overall and per AI site, month by month. Citation share is the percentage of AI answer citations that point to the business's website.
+Returns the AI Search citation share, overall and per AI site, for one month. Citation share is the percentage of AI answer citations that point to the business's website.
 
-Use a date range covering several months to see the trend. To list the cited URLs for each prompt, use [`get_search_ai_citations`](/mcp/tools/search-ai/get-search-ai-citations).
+Use a date range covering one calendar month. To see the trend, call this tool once per month. To list the cited URLs for each prompt, use [`get_search_ai_citations`](/mcp/tools/search-ai/get-search-ai-citations).
 
 ## Parameters
 
@@ -25,7 +25,7 @@ Use a date range covering several months to see the trend. To list the cited URL
 
 ## Returns
 
-- `dataPoints[]`: one entry per month; each `actual` object holds the month (label) and `subDataPoints[]` (label, value) with "Citation share" and one percentage per AI site
+- `dataPoints[]`: one entry; its `actual` object holds the month (label) and `subDataPoints[]` (label, value) with "Citation share" and one percentage per AI site
 - dateDiff, groupByType: number of days covered and bucket size used
 
 ## Example Usage
@@ -44,29 +44,6 @@ Is our citation share going up?
 {
   "summary": {},
   "dataPoints": [
-    {
-      "actual": {
-        "label": "Aug 2026",
-        "subDataPoints": [
-          {
-            "label": "Citation share",
-            "value": 23.6
-          },
-          {
-            "label": "ChatGPT",
-            "value": 33.0
-          },
-          {
-            "label": "Gemini",
-            "value": 20.6
-          },
-          {
-            "label": "Perplexity",
-            "value": 17.2
-          }
-        ]
-      }
-    },
     {
       "actual": {
         "label": "Sep 2026",
@@ -91,7 +68,7 @@ Is our citation share going up?
       }
     }
   ],
-  "dateDiff": 60,
+  "dateDiff": 29,
   "groupByType": "month"
 }
 ```

@@ -25,7 +25,6 @@ Compare the business's AI Search visibility with its competitors, month by month
 ## Returns
 
 - `dataPoints[]`: one entry per month; each `actual` object holds the month (label) and `subDataPoints[]` with one entry per business (competitors and your own): label is the business name and value its visibility percentage
-- dateDiff, groupByType: number of days covered and bucket size used
 
 ## Example Usage
 
@@ -41,7 +40,6 @@ Compare our AI Search visibility with competitors on Gemini
 
 ```json
 {
-  "summary": {},
   "dataPoints": [
     {
       "actual": {
@@ -62,8 +60,6 @@ Compare our AI Search visibility with competitors on Gemini
         ]
       }
     }
-  ],
-  "dateDiff": 29,
-  "groupByType": "month"
+  ]
 }
 ```

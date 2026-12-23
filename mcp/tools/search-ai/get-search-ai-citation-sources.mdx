@@ -24,7 +24,7 @@ To list the cited URLs for each prompt, use [`get_search_ai_citations`](/mcp/too
 | `themes` | list[string] | No | All | AI Search theme names. Use [`get_search_ai_configuration`](/mcp/tools/search-ai/get-search-ai-configuration) to discover themes. |
 | `search` | string | No | — | Return only sources matching this text. |
 | `sortOrder` | string | No | `"desc"` | `"desc"` (default, most pages first) or `"asc"`. |
-| `startIndex` | integer | No | `0` | 0-based start index for pagination. |
+| `startIndex` | integer | No | `0` | 0-based page number (`0` is the first page, `1` the second). |
 | `pageSize` | integer | No | `25` | Number of sources per page. |
 | `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
 

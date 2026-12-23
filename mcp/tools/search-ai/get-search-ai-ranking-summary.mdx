@@ -11,6 +11,8 @@ get_search_ai_ranking_summary
 
 Returns the average rank of the business in AI answers with its perception, alignment and confidence scores.
 
+Use a date range covering one calendar month. To see the trend, call this tool once per month.
+
 ## Parameters
 
 | Parameter | Type | Required | Default | Description |
@@ -22,7 +24,7 @@ Returns the average rank of the business in AI answers with its perception, alig
 
 ## Returns
 
-- `dataPoints[]`: each `actual` object holds the period (label) and `subDataPoints[]` (labelKey, value) for "avgRank", "perception", "alignment" and "confidence"
+- `dataPoints[]`: one entry; its `actual` object holds the month (label) and `subDataPoints[]` (labelKey, value) for "avgRank", "perception", "alignment" and "confidence"
 - dateDiff, groupByType: number of days covered and bucket size used
 
 ## Example Usage

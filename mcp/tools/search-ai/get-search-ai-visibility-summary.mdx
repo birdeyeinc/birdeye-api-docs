@@ -1,6 +1,6 @@
 ---
 title: "Get AI Search Visibility Summary"
-description: "Get the AI Search visibility score, overall and per AI site (ChatGPT, Gemini, Perplexity), month by month."
+description: "Get the AI Search visibility score, overall and per AI site (ChatGPT, Gemini, Perplexity), for one month."
 ---
 
 ```
@@ -9,9 +9,9 @@ get_search_ai_visibility_summary
 
 ## Description
 
-Returns the AI Search visibility score, overall and per AI site (ChatGPT, Gemini, Perplexity), month by month. The visibility score shows how often the business appears in AI answers to its tracked prompts.
+Returns the AI Search visibility score, overall and per AI site (ChatGPT, Gemini, Perplexity), for one month. The visibility score shows how often the business appears in AI answers to its tracked prompts.
 
-Use a date range covering several months to see the trend.
+Use a date range covering one calendar month. To see the trend, call this tool once per month.
 
 ## Parameters
 
@@ -24,7 +24,7 @@ Use a date range covering several months to see the trend.
 
 ## Returns
 
-- `dataPoints[]`: one entry per month; each `actual` object holds the month (label) and `subDataPoints[]` (label, value) with "Overall visibility" and one percentage per AI site
+- `dataPoints[]`: one entry; its `actual` object holds the month (label) and `subDataPoints[]` (label, value) with "Overall visibility" and one percentage per AI site
 - dateDiff, groupByType: number of days covered and bucket size used
 
 ## Example Usage
@@ -43,29 +43,6 @@ How has our AI Search visibility changed over the last 6 months?
 {
   "summary": {},
   "dataPoints": [
-    {
-      "actual": {
-        "label": "Aug 2026",
-        "subDataPoints": [
-          {
-            "label": "Overall visibility",
-            "value": 60.1
-          },
-          {
-            "label": "ChatGPT",
-            "value": 70.2
-          },
-          {
-            "label": "Gemini",
-            "value": 58.6
-          },
-          {
-            "label": "Perplexity",
-            "value": 51.5
-          }
-        ]
-      }
-    },
     {
       "actual": {
         "label": "Sep 2026",
@@ -90,7 +67,7 @@ How has our AI Search visibility changed over the last 6 months?
       }
     }
   ],
-  "dateDiff": 60,
+  "dateDiff": 29,
   "groupByType": "month"
 }
 ```
