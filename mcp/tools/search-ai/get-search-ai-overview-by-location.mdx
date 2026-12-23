@@ -1,0 +1,82 @@
+---
+title: "Get AI Search Overview by Location"
+description: "Compare AI Search scores across locations, sorted by AI Search score."
+---
+
+```
+get_search_ai_overview_by_location
+```
+
+## Description
+
+Compare AI Search scores across locations, sorted by AI Search score.
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in MM/DD/YYYY format. |
+| `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
+| `businessNumbers` | list[integer] | No | All | Specific location numbers to scope the report to. If omitted, all accessible locations are used. |
+| `search` | string | No | — | Return only locations matching this text. |
+| `sortOrder` | string | No | `"desc"` | `"desc"` (default, highest first) or `"asc"`. |
+| `startIndex` | integer | No | `0` | 0-based start index for pagination. |
+| `pageSize` | integer | No | `25` | Number of locations per page. |
+| `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
+
+## Returns
+
+- `dataPoints[]`: one entry per location; each `actual` object holds the location name (label), locationId and `subDataPoints[]` with searchAiScore, visibilityScore, citationShare, rank (lower is better) and sentimentScore
+- totalCount: number of matching locations
+- dateDiff, groupByType: number of days covered and bucket size used
+
+## Example Usage
+
+```
+Which locations have the best AI Search score?
+```
+
+```
+Show the 10 lowest scoring locations in AI Search
+```
+
+## Example Response
+
+```json
+{
+  "summary": {},
+  "dataPoints": [
+    {
+      "actual": {
+        "label": "Acme Dental - Austin",
+        "subDataPoints": [
+          {
+            "label": "searchAiScore",
+            "value": 58.4
+          },
+          {
+            "label": "visibilityScore",
+            "value": 43.9
+          },
+          {
+            "label": "citationShare",
+            "value": 21.6
+          },
+          {
+            "label": "rank",
+            "value": 3
+          },
+          {
+            "label": "sentimentScore",
+            "value": 82.1
+          }
+        ],
+        "locationId": "100001"
+      }
+    }
+  ],
+  "dateDiff": 29,
+  "groupByType": "day",
+  "totalCount": 24
+}
+```

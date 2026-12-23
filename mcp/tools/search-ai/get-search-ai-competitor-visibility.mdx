@@ -1,0 +1,69 @@
+---
+title: "Get AI Search Competitor Visibility"
+description: "Compare the business's AI Search visibility with its competitors, month by month."
+---
+
+```
+get_search_ai_competitor_visibility
+```
+
+## Description
+
+Compare the business's AI Search visibility with its competitors, month by month.
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in MM/DD/YYYY format. |
+| `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
+| `businessNumbers` | list[integer] | No | All | Specific location numbers to scope the report to. If omitted, all accessible locations are used. |
+| `themes` | list[string] | No | All | AI Search theme names. Use [`get_search_ai_configuration`](/mcp/tools/search-ai/get-search-ai-configuration) to discover themes. |
+| `aiModel` | string | No | All | AI site to report on — `"CHATGPT"`, `"GEMINI"` or `"PERPLEXITY"`. If omitted, all AI sites are combined. |
+| `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
+
+## Returns
+
+- `dataPoints[]`: one entry per month; each `actual` object holds the month (label) and `subDataPoints[]` with one entry per business (competitors and your own): label is the business name and value its visibility percentage
+- dateDiff, groupByType: number of days covered and bucket size used
+
+## Example Usage
+
+```
+Which competitors are more visible than me in AI answers?
+```
+
+```
+Compare our AI Search visibility with competitors on Gemini
+```
+
+## Example Response
+
+```json
+{
+  "summary": {},
+  "dataPoints": [
+    {
+      "actual": {
+        "label": "Sep 2026",
+        "subDataPoints": [
+          {
+            "label": "Acme Dental",
+            "value": 72.1
+          },
+          {
+            "label": "Bright Smiles",
+            "value": 68.4
+          },
+          {
+            "label": "City Dental Care",
+            "value": 54.2
+          }
+        ]
+      }
+    }
+  ],
+  "dateDiff": 29,
+  "groupByType": "month"
+}
+```

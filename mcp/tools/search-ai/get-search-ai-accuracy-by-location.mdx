@@ -1,0 +1,100 @@
+---
+title: "Get AI Search Accuracy by Location"
+description: "Compare business information accuracy across locations, per AI site."
+---
+
+```
+get_search_ai_accuracy_by_location
+```
+
+## Description
+
+Compare business information accuracy across locations, per AI site.
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in MM/DD/YYYY format. |
+| `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
+| `businessNumbers` | list[integer] | No | All | Specific location numbers to scope the report to. If omitted, all accessible locations are used. |
+| `search` | string | No | — | Return only locations matching this text. |
+| `startIndex` | integer | No | `0` | 0-based start index for pagination. |
+| `pageSize` | integer | No | `25` | Number of locations per page. |
+| `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
+
+## Returns
+
+- `dataPoints[]`: the first entry is the "Average" across locations; each following entry is one location. Each `actual` object holds the name (label), businessId and `subDataPoints[]` (label, value) for "Average Accuracy" and each AI site (percentage)
+- totalLocationCount: number of locations
+- dateDiff, groupByType: number of days covered and bucket size used
+
+## Example Usage
+
+```
+Which locations have inaccurate info on AI sites?
+```
+
+```
+How accurate is the Chicago location on Gemini?
+```
+
+## Example Response
+
+```json
+{
+  "summary": {},
+  "dataPoints": [
+    {
+      "actual": {
+        "label": "Average",
+        "subDataPoints": [
+          {
+            "label": "Average Accuracy",
+            "value": 80
+          },
+          {
+            "label": "ChatGPT",
+            "value": 85
+          },
+          {
+            "label": "Gemini",
+            "value": 75
+          },
+          {
+            "label": "Perplexity",
+            "value": 80
+          }
+        ]
+      }
+    },
+    {
+      "actual": {
+        "label": "Acme Dental - Austin",
+        "businessId": 100001,
+        "subDataPoints": [
+          {
+            "label": "Average Accuracy",
+            "value": 87
+          },
+          {
+            "label": "ChatGPT",
+            "value": 100
+          },
+          {
+            "label": "Gemini",
+            "value": 80
+          },
+          {
+            "label": "Perplexity",
+            "value": 80
+          }
+        ]
+      }
+    }
+  ],
+  "dateDiff": 29,
+  "groupByType": "month",
+  "totalLocationCount": 24
+}
+```

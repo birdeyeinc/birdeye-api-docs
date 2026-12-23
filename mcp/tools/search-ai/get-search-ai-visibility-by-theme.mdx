@@ -1,0 +1,78 @@
+---
+title: "Get AI Search Visibility by Theme"
+description: "Get the AI Search visibility of each theme per AI site, sorted by average visibility."
+---
+
+```
+get_search_ai_visibility_by_theme
+```
+
+## Description
+
+Returns the AI Search visibility of each theme per AI site, sorted by average visibility.
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in MM/DD/YYYY format. |
+| `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
+| `businessNumbers` | list[integer] | No | All | Specific location numbers to scope the report to. If omitted, all accessible locations are used. |
+| `themes` | list[string] | No | All | AI Search theme names. Use [`get_search_ai_configuration`](/mcp/tools/search-ai/get-search-ai-configuration) to discover themes. |
+| `search` | string | No | — | Return only themes matching this text. |
+| `sortOrder` | string | No | `"desc"` | `"desc"` (default, highest first) or `"asc"`. |
+| `startIndex` | integer | No | `0` | 0-based start index for pagination. |
+| `pageSize` | integer | No | `25` | Number of themes per page. |
+| `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
+
+## Returns
+
+- `dataPoints[]`: one entry per theme; each `actual` object holds the theme name (label) and `subDataPoints[]` (label, value) for "Average visibility" and each AI site (percentage)
+- totalCount: number of matching themes
+- dateDiff, groupByType: number of days covered and bucket size used
+
+## Example Usage
+
+```
+Which themes am I most visible for in AI search?
+```
+
+```
+Which themes need better AI visibility?
+```
+
+## Example Response
+
+```json
+{
+  "summary": {},
+  "dataPoints": [
+    {
+      "actual": {
+        "label": "Dental implants",
+        "subDataPoints": [
+          {
+            "label": "Average visibility",
+            "value": 43.9
+          },
+          {
+            "label": "ChatGPT",
+            "value": 42.5
+          },
+          {
+            "label": "Gemini",
+            "value": 38.0
+          },
+          {
+            "label": "Perplexity",
+            "value": 51.2
+          }
+        ]
+      }
+    }
+  ],
+  "dateDiff": 29,
+  "groupByType": "month",
+  "totalCount": 6
+}
+```

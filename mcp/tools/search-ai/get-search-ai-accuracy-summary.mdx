@@ -1,0 +1,73 @@
+---
+title: "Get AI Search Accuracy Summary"
+description: "Get the overall accuracy of the business information shown by AI sites - the average and the score per AI site."
+---
+
+```
+get_search_ai_accuracy_summary
+```
+
+## Description
+
+Returns the overall accuracy of the business information shown by AI sites - the average and the score per AI site.
+
+To see the actual values each AI site reports, use [`get_search_ai_accuracy_report`](/mcp/tools/search-ai/get-search-ai-accuracy-report).
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in MM/DD/YYYY format. |
+| `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
+| `businessNumbers` | list[integer] | No | All | Specific location numbers to scope the report to. If omitted, all accessible locations are used. |
+| `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
+
+## Returns
+
+- summary.`actual[]`: one entry (label, value) for "Average" and each AI site (percentage of accurate business fields)
+- dateDiff, groupByType: number of days covered and bucket size used
+
+## Example Usage
+
+```
+How accurate is my business info on AI sites?
+```
+
+```
+Which AI site has the least accurate data about us?
+```
+
+## Example Response
+
+```json
+{
+  "summary": {
+    "actual": [
+      {
+        "label": "Average",
+        "value": 80
+      },
+      {
+        "label": "ChatGPT",
+        "value": 85
+      },
+      {
+        "label": "Gemini",
+        "value": 75
+      },
+      {
+        "label": "Perplexity",
+        "value": 80
+      }
+    ],
+    "compare": []
+  },
+  "dataPoints": [],
+  "dateDiff": 29,
+  "groupByType": "month"
+}
+```
+
+## Notes
+
+- Use [`get_search_ai_accuracy_report`](/mcp/tools/search-ai/get-search-ai-accuracy-report) to see the actual values each AI site reports.

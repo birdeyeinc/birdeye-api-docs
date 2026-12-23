@@ -1,0 +1,35 @@
+---
+title: "Get AI Search Sentiment Over Time"
+description: "Get the positive and negative AI Search sentiment percentages over time."
+---
+
+```
+get_search_ai_sentiment_over_time
+```
+
+## Description
+
+Returns the positive and negative AI Search sentiment percentages over time.
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in MM/DD/YYYY format. |
+| `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
+| `businessNumbers` | list[integer] | No | All | Specific location numbers to scope the report to. If omitted, all accessible locations are used. |
+| `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
+
+## Returns
+
+- `dataPoints[]`: one entry per month with the positive and negative sentiment percentages
+
+## Example Usage
+
+```
+How has AI sentiment about us changed over the last 6 months?
+```
+
+```
+Is negative sentiment in AI answers going down?
+```
