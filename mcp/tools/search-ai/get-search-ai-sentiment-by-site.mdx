@@ -1,0 +1,56 @@
+---
+title: "Get AI Search Sentiment by Site"
+description: "Get the sentiment score of each AI site with a written summary of how it describes the business."
+---
+
+```
+get_search_ai_sentiment_by_site
+```
+
+## Description
+
+Returns the sentiment score of each AI site with a written summary of how it describes the business.
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in MM/DD/YYYY format. |
+| `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
+| `businessNumbers` | list[integer] | No | All | Specific location numbers to scope the report to. If omitted, all accessible locations are used. |
+| `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
+
+## Returns
+
+- `dataPoints[]`: one entry per AI site; each `actual` object holds site, sentiment (percentage) and summary (text explaining the score)
+- dateDiff, groupByType: number of days covered and bucket size used
+
+## Example Usage
+
+```
+What does ChatGPT say about my business?
+```
+
+```
+Why is our sentiment low on Gemini?
+```
+
+## Example Response
+
+```json
+{
+  "summary": {},
+  "dataPoints": [
+    {
+      "actual": {
+        "label": "ChatGPT",
+        "site": "ChatGPT",
+        "sentiment": 88.0,
+        "summary": "Patients praise the friendly staff and clear pricing. Some mention longer waits on weekends."
+      }
+    }
+  ],
+  "dateDiff": 29,
+  "groupByType": "month"
+}
+```

@@ -1,0 +1,61 @@
+---
+title: "Get AI Search Theme Rank Distribution"
+description: "Get how many locations rank in the top, middle and lower positions on an AI site for each theme."
+---
+
+```
+get_search_ai_theme_rank_distribution
+```
+
+## Description
+
+Returns how many locations rank in the top, middle and lower positions on an AI site for each theme.
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in MM/DD/YYYY format. |
+| `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
+| `aiModel` | string | Yes | — | AI site to report on — `"CHATGPT"`, `"GEMINI"` or `"PERPLEXITY"`. |
+| `businessNumbers` | list[integer] | No | All | Specific location numbers to scope the report to. If omitted, all accessible locations are used. |
+| `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
+
+## Returns
+
+- `dataPoints[]`: one entry per theme; each `actual` object holds the theme name (label) and rankingStats with the number of locations (value) in rank1to3, rank4to10 and rank10plus
+
+## Example Usage
+
+```
+How many locations rank in the top 3 for each theme on ChatGPT?
+```
+
+```
+Which themes have the most locations ranking below 10?
+```
+
+## Example Response
+
+```json
+{
+  "dataPoints": [
+    {
+      "actual": {
+        "label": "Dental implants",
+        "rankingStats": {
+          "rank1to3": {
+            "value": 9
+          },
+          "rank4to10": {
+            "value": 11
+          },
+          "rank10plus": {
+            "value": 4
+          }
+        }
+      }
+    }
+  ]
+}
+```

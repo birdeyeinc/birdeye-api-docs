@@ -1,0 +1,65 @@
+---
+title: "Get AI Search Location Rank Distribution"
+description: "Get how many themes each location ranks for in the top, middle and lower positions on an AI site."
+---
+
+```
+get_search_ai_location_rank_distribution
+```
+
+## Description
+
+Returns how many themes each location ranks for in the top, middle and lower positions on an AI site.
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in MM/DD/YYYY format. |
+| `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
+| `aiModel` | string | Yes | — | AI site to report on — `"CHATGPT"`, `"GEMINI"` or `"PERPLEXITY"`. |
+| `businessNumbers` | list[integer] | No | All | Specific location numbers to scope the report to. If omitted, all accessible locations are used. |
+| `search` | string | No | — | Return only locations matching this text. |
+| `startIndex` | integer | No | `0` | 0-based start index for pagination. |
+| `pageSize` | integer | No | `25` | Number of locations per page. |
+| `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
+
+## Returns
+
+- `businessDetails[]`: one entry per location with businessName, businessId and businessRanking, the number of themes (value) in rank1to3, rank4to10 and rank11plus
+- totalCount: number of matching locations
+
+## Example Usage
+
+```
+Which locations rank in the top 3 for the most themes on Gemini?
+```
+
+```
+Which locations need attention in ChatGPT rankings?
+```
+
+## Example Response
+
+```json
+{
+  "totalCount": 1,
+  "businessDetails": [
+    {
+      "businessName": "Acme Dental - Austin",
+      "businessId": 100001,
+      "businessRanking": {
+        "rank1to3": {
+          "value": 4
+        },
+        "rank4to10": {
+          "value": 2
+        },
+        "rank11plus": {
+          "value": 1
+        }
+      }
+    }
+  ]
+}
+```

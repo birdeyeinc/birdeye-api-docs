@@ -1,0 +1,77 @@
+---
+title: "Get AI Search Sentiment by Location"
+description: "Compare AI Search sentiment across locations, per AI site."
+---
+
+```
+get_search_ai_sentiment_by_location
+```
+
+## Description
+
+Compare AI Search sentiment across locations, per AI site.
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in MM/DD/YYYY format. |
+| `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
+| `businessNumbers` | list[integer] | No | All | Specific location numbers to scope the report to. If omitted, all accessible locations are used. |
+| `search` | string | No | — | Return only locations matching this text. |
+| `startIndex` | integer | No | `0` | 0-based start index for pagination. |
+| `pageSize` | integer | No | `25` | Number of locations per page. |
+| `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
+
+## Returns
+
+- `dataPoints[]`: one entry per location; each `actual` object holds the location name (label), businessId and `subDataPoints[]` (label, value) for "Average" and each AI site (percentage)
+- totalCount: number of matching locations
+- dateDiff, groupByType: number of days covered and bucket size used
+
+## Example Usage
+
+```
+Which locations have the worst AI sentiment?
+```
+
+```
+Compare Perplexity sentiment across my locations
+```
+
+## Example Response
+
+```json
+{
+  "summary": {},
+  "dataPoints": [
+    {
+      "actual": {
+        "label": "Acme Dental - Austin",
+        "businessId": 100001,
+        "subDataPoints": [
+          {
+            "label": "Average",
+            "value": 82.1
+          },
+          {
+            "label": "ChatGPT",
+            "value": 88.0
+          },
+          {
+            "label": "Gemini",
+            "value": 74.5
+          },
+          {
+            "label": "Perplexity",
+            "value": 83.8
+          }
+        ]
+      }
+    }
+  ],
+  "dateDiff": 29,
+  "groupByType": "month",
+  "totalCount": 24
+}
+```

@@ -1,0 +1,78 @@
+---
+title: "Get AI Search Citation Share Summary"
+description: "Get the AI Search citation share, overall and per AI site, for one month."
+---
+
+```
+get_search_ai_citation_share_summary
+```
+
+## Description
+
+Returns the AI Search citation share, overall and per AI site, for one month. Citation share is the percentage of AI answer citations that point to the business's website.
+
+Use a date range covering one calendar month. To see the trend, call this tool once per month. To list the cited URLs for each prompt, use [`get_search_ai_citations`](/mcp/tools/search-ai/get-search-ai-citations).
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in MM/DD/YYYY format. |
+| `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
+| `businessNumbers` | list[integer] | No | All | Specific location numbers to scope the report to. If omitted, all accessible locations are used. |
+| `themes` | list[string] | No | All | AI Search theme names. Use [`get_search_ai_configuration`](/mcp/tools/search-ai/get-search-ai-configuration) to discover themes. |
+| `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
+
+## Returns
+
+- `dataPoints[]`: one entry; its `actual` object holds the month (label) and `subDataPoints[]` (label, value) with "Citation share" and one percentage per AI site
+- dateDiff, groupByType: number of days covered and bucket size used
+
+## Example Usage
+
+```
+What is our citation share on each AI site?
+```
+
+```
+Is our citation share going up?
+```
+
+## Example Response
+
+```json
+{
+  "summary": {},
+  "dataPoints": [
+    {
+      "actual": {
+        "label": "Sep 2026",
+        "subDataPoints": [
+          {
+            "label": "Citation share",
+            "value": 25.1
+          },
+          {
+            "label": "ChatGPT",
+            "value": 34.5
+          },
+          {
+            "label": "Gemini",
+            "value": 22.1
+          },
+          {
+            "label": "Perplexity",
+            "value": 18.7
+          }
+        ]
+      }
+    }
+  ],
+  "dateDiff": 29,
+  "groupByType": "month"
+}
+```
+
+## Notes
+
+- Use [`get_search_ai_citations`](/mcp/tools/search-ai/get-search-ai-citations) to list the cited URLs for each prompt.
