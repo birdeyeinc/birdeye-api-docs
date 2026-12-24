@@ -29722,6 +29722,24 @@ paths:
                       visibilityScore:
                         type: number
                         format: double
+                  Google AI Mode:
+                    type: object
+                    properties:
+                      visibilityScore:
+                        type: number
+                        format: double
+                  Google AI Overviews:
+                    type: object
+                    properties:
+                      visibilityScore:
+                        type: number
+                        format: double
+                  Meta:
+                    type: object
+                    properties:
+                      visibilityScore:
+                        type: number
+                        format: double
               example:
                 ChatGPT:
                   visibilityScore: 72.4
@@ -29857,6 +29875,24 @@ paths:
                         type: number
                         format: double
                   Grok:
+                    type: object
+                    properties:
+                      citationShare:
+                        type: number
+                        format: double
+                  Google AI Mode:
+                    type: object
+                    properties:
+                      citationShare:
+                        type: number
+                        format: double
+                  Google AI Overviews:
+                    type: object
+                    properties:
+                      citationShare:
+                        type: number
+                        format: double
+                  Meta:
                     type: object
                     properties:
                       citationShare:
@@ -30007,6 +30043,30 @@ paths:
                           citationCount:
                             type: integer
                       Grok:
+                        type: object
+                        properties:
+                          citationShare:
+                            type: number
+                            format: double
+                          citationCount:
+                            type: integer
+                      Google AI Mode:
+                        type: object
+                        properties:
+                          citationShare:
+                            type: number
+                            format: double
+                          citationCount:
+                            type: integer
+                      Google AI Overviews:
+                        type: object
+                        properties:
+                          citationShare:
+                            type: number
+                            format: double
+                          citationCount:
+                            type: integer
+                      Meta:
                         type: object
                         properties:
                           citationShare:
@@ -30325,6 +30385,24 @@ paths:
                             type: number
                             format: double
                       Grok:
+                        type: object
+                        properties:
+                          visibilityShare:
+                            type: number
+                            format: double
+                      Google AI Mode:
+                        type: object
+                        properties:
+                          visibilityShare:
+                            type: number
+                            format: double
+                      Google AI Overviews:
+                        type: object
+                        properties:
+                          visibilityShare:
+                            type: number
+                            format: double
+                      Meta:
                         type: object
                         properties:
                           visibilityShare:
@@ -31090,6 +31168,9 @@ paths:
                           type: string
                         aiModel:
                           type: string
+                          description: Possible values are [**`CHATGPT`**, **`GEMINI`**, **`PERPLEXITY`**,
+                            **`GOOGLE_AI_MODE`**, **`GOOGLE_AI_OVERVIEW`**, **`META`**,
+                            **`GROK`**, **`CLAUDE`**]
                         businessNumber:
                           type: number
                         processedDate:
@@ -31299,6 +31380,9 @@ paths:
                           type: string
                         aiModel:
                           type: string
+                          description: Possible values are [**`CHATGPT`**, **`GEMINI`**, **`PERPLEXITY`**,
+                            **`GOOGLE_AI_MODE`**, **`GOOGLE_AI_OVERVIEW`**, **`META`**,
+                            **`GROK`**, **`CLAUDE`**]
                         businessNumber:
                           type: number
                         processedDate:
@@ -31563,6 +31647,71 @@ paths:
                                     type: string
                                   website:
                                     type: string
+                              GOOGLE_AI_MODE:
+                                type: object
+                                properties:
+                                  businessName:
+                                    type: string
+                                  fullAddress:
+                                    type: string
+                                  phone:
+                                    type: string
+                                  hoursOfOperation:
+                                    type: string
+                                  website:
+                                    type: string
+                              GOOGLE_AI_OVERVIEW:
+                                type: object
+                                properties:
+                                  businessName:
+                                    type: string
+                                  fullAddress:
+                                    type: string
+                                  phone:
+                                    type: string
+                                  hoursOfOperation:
+                                    type: string
+                                  website:
+                                    type: string
+                              META:
+                                type: object
+                                properties:
+                                  businessName:
+                                    type: string
+                                  fullAddress:
+                                    type: string
+                                  phone:
+                                    type: string
+                                  hoursOfOperation:
+                                    type: string
+                                  website:
+                                    type: string
+                              GROK:
+                                type: object
+                                properties:
+                                  businessName:
+                                    type: string
+                                  fullAddress:
+                                    type: string
+                                  phone:
+                                    type: string
+                                  hoursOfOperation:
+                                    type: string
+                                  website:
+                                    type: string
+                              CLAUDE:
+                                type: object
+                                properties:
+                                  businessName:
+                                    type: string
+                                  fullAddress:
+                                    type: string
+                                  phone:
+                                    type: string
+                                  hoursOfOperation:
+                                    type: string
+                                  website:
+                                    type: string
                 example:
                   total: 4
                   hasNext: false
@@ -31739,6 +31888,36 @@ paths:
                     type: number
                   hasNext:
                     type: boolean
+                  overallSentimentScore:
+                    type: number
+                    format: double
+                  sentimentScoreByAiModel:
+                    type: object
+                    properties:
+                      CHATGPT:
+                        type: number
+                        format: double
+                      GEMINI:
+                        type: number
+                        format: double
+                      PERPLEXITY:
+                        type: number
+                        format: double
+                      CLAUDE:
+                        type: number
+                        format: double
+                      GROK:
+                        type: number
+                        format: double
+                      GOOGLE_AI_MODE:
+                        type: number
+                        format: double
+                      GOOGLE_AI_OVERVIEW:
+                        type: number
+                        format: double
+                      META:
+                        type: number
+                        format: double
                   data:
                     type: object
                     properties:
@@ -31799,6 +31978,11 @@ paths:
                                       required:
                                       - title
                                       - description
+                                  sentimentScore:
+                                    type: number
+                                    format: double
+                                  sentimentScoreReason:
+                                    type: string
                               CHATGPT:
                                 type: object
                                 properties:
@@ -31850,6 +32034,347 @@ paths:
                                       required:
                                       - title
                                       - description
+                                  sentimentScore:
+                                    type: number
+                                    format: double
+                                  sentimentScoreReason:
+                                    type: string
+                              GOOGLE_AI_MODE:
+                                type: object
+                                properties:
+                                  strengths:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                      required:
+                                      - title
+                                      - description
+                                  weaknesses:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                      required:
+                                      - title
+                                      - description
+                                  oppurtunities:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                      required:
+                                      - title
+                                      - description
+                                  threats:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                      required:
+                                      - title
+                                      - description
+                                  sentimentScore:
+                                    type: number
+                                    format: double
+                                  sentimentScoreReason:
+                                    type: string
+                              GOOGLE_AI_OVERVIEW:
+                                type: object
+                                properties:
+                                  strengths:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                      required:
+                                      - title
+                                      - description
+                                  weaknesses:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                      required:
+                                      - title
+                                      - description
+                                  oppurtunities:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                      required:
+                                      - title
+                                      - description
+                                  threats:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                      required:
+                                      - title
+                                      - description
+                                  sentimentScore:
+                                    type: number
+                                    format: double
+                                  sentimentScoreReason:
+                                    type: string
+                              META:
+                                type: object
+                                properties:
+                                  strengths:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                      required:
+                                      - title
+                                      - description
+                                  weaknesses:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                      required:
+                                      - title
+                                      - description
+                                  oppurtunities:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                      required:
+                                      - title
+                                      - description
+                                  threats:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                      required:
+                                      - title
+                                      - description
+                                  sentimentScore:
+                                    type: number
+                                    format: double
+                                  sentimentScoreReason:
+                                    type: string
+                              GEMINI:
+                                type: object
+                                properties:
+                                  strengths:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                      required:
+                                      - title
+                                      - description
+                                  weaknesses:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                      required:
+                                      - title
+                                      - description
+                                  oppurtunities:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                      required:
+                                      - title
+                                      - description
+                                  threats:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                      required:
+                                      - title
+                                      - description
+                                  sentimentScore:
+                                    type: number
+                                    format: double
+                                  sentimentScoreReason:
+                                    type: string
+                              GROK:
+                                type: object
+                                properties:
+                                  strengths:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                      required:
+                                      - title
+                                      - description
+                                  weaknesses:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                      required:
+                                      - title
+                                      - description
+                                  oppurtunities:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                      required:
+                                      - title
+                                      - description
+                                  threats:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                      required:
+                                      - title
+                                      - description
+                                  sentimentScore:
+                                    type: number
+                                    format: double
+                                  sentimentScoreReason:
+                                    type: string
+                              CLAUDE:
+                                type: object
+                                properties:
+                                  strengths:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                      required:
+                                      - title
+                                      - description
+                                  weaknesses:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                      required:
+                                      - title
+                                      - description
+                                  oppurtunities:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                      required:
+                                      - title
+                                      - description
+                                  threats:
+                                    type: array
+                                    items:
+                                      type: object
+                                      properties:
+                                        title:
+                                          type: string
+                                        description:
+                                          type: string
+                                      required:
+                                      - title
+                                      - description
+                                  sentimentScore:
+                                    type: number
+                                    format: double
+                                  sentimentScoreReason:
+                                    type: string
                 example:
                   total: 4
                   hasNext: false
@@ -45466,7 +45991,8 @@ components:
             for.
         aiModel:
           type: string
-          description: Possible values are [**`CHATGPT`**, **`GEMINI`**, **`PERPLEXITY`**]
+          description: Possible values are [**`CHATGPT`**, **`GEMINI`**, **`PERPLEXITY`**,
+            **`GOOGLE_AI_MODE`**, **`GOOGLE_AI_OVERVIEW`**, **`META`**]
         theme:
           type: string
           description: Specifies the theme or category used to filter the report data.
@@ -45516,7 +46042,8 @@ components:
             for.
         aiModel:
           type: string
-          description: Possible values are [**`CHATGPT`**, **`GEMINI`**, **`PERPLEXITY`**]
+          description: Possible values are [**`CHATGPT`**, **`GEMINI`**, **`PERPLEXITY`**,
+            **`GOOGLE_AI_MODE`**, **`GOOGLE_AI_OVERVIEW`**, **`META`**]
         theme:
           type: string
           description: Specifies the theme or category used to filter the report data.
@@ -45556,7 +46083,8 @@ components:
         aiModels:
           type: string
           description: Comma-separated list of AI models to include in the report.
-            Possible values are [**`CHATGPT`**, **`GEMINI`**, **`PERPLEXITY`**]
+            Possible values are [**`CHATGPT`**, **`GEMINI`**, **`PERPLEXITY`**,
+            **`GOOGLE_AI_MODE`**, **`GOOGLE_AI_OVERVIEW`**, **`META`**]
         startDate:
           type: string
           description: 'Start date for the report range (format: **`yyyy-MM-dd`**).'
@@ -45587,7 +46115,8 @@ components:
         aiModels:
           type: string
           description: Comma-separated list of AI models to include in the report.
-            Possible values are [**`CHATGPT`**, **`GEMINI`**, **`PERPLEXITY`**]
+            Possible values are [**`CHATGPT`**, **`GEMINI`**, **`PERPLEXITY`**,
+            **`GOOGLE_AI_MODE`**, **`GOOGLE_AI_OVERVIEW`**, **`META`**]
         startDate:
           type: string
           description: 'Start date for the report range (format: **`yyyy-MM-dd`**).'
