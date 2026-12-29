@@ -1,0 +1,119 @@
+---
+title: "Get AI Search Theme Performance"
+description: "Get AI Search performance for each theme, or for each prompt within chosen themes."
+---
+
+```
+get_search_ai_theme_performance
+```
+
+## Description
+
+Returns AI Search performance for each theme, or for each prompt within chosen themes.
+
+- Without `themes`: one row per theme.
+- With `themes`: one row per prompt, nested under its theme.
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in MM/DD/YYYY format. |
+| `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
+| `businessNumbers` | list[integer] | No | All | Specific location numbers to scope the report to. If omitted, all accessible locations are used. |
+| `themes` | list[string] | No | All | AI Search theme names to break down by prompt. Use [`get_search_ai_configuration`](/mcp/tools/search-ai/get-search-ai-configuration) to discover themes. |
+| `aiSites` | list[string] | No | All | AI sites to include — `"CHATGPT"`, `"GEMINI"`, `"PERPLEXITY"` or `"ALLSITES"`. |
+| `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
+
+## Returns
+
+- `dataPoints[]`: one entry per theme; each `actual` object holds the theme name (label) and either `subDataPoints[]` with the theme's scores, or `nestedDataPoints[]` with one entry per prompt (label is the prompt text) and its own `subDataPoints[]`
+- Scores are searchAiScore, visibilityScore, citationShare, rank (lower is better) and sentimentScore
+- totalCount: number of themes
+- dateDiff, groupByType: number of days covered and bucket size used
+
+## Example Usage
+
+```
+Which AI Search themes are we weakest in?
+```
+
+```
+How does each prompt in the dental implants theme perform?
+```
+
+```
+Show theme performance on Gemini only
+```
+
+## Example Response
+
+```json
+{
+  "summary": {},
+  "dataPoints": [
+    {
+      "actual": {
+        "label": "Dental implants",
+        "subDataPoints": [
+          {
+            "label": "searchAiScore",
+            "value": 58.4
+          },
+          {
+            "label": "visibilityScore",
+            "value": 43.9
+          },
+          {
+            "label": "citationShare",
+            "value": 21.6
+          },
+          {
+            "label": "rank",
+            "value": 3
+          },
+          {
+            "label": "sentimentScore",
+            "value": 82.1
+          }
+        ]
+      }
+    },
+    {
+      "actual": {
+        "label": "Teeth whitening",
+        "subDataPoints": [
+          {
+            "label": "searchAiScore",
+            "value": 49.7
+          },
+          {
+            "label": "visibilityScore",
+            "value": 35.2
+          },
+          {
+            "label": "citationShare",
+            "value": 15.8
+          },
+          {
+            "label": "rank",
+            "value": 5
+          },
+          {
+            "label": "sentimentScore",
+            "value": 79.4
+          }
+        ]
+      }
+    }
+  ],
+  "dateDiff": 29,
+  "groupByType": "day",
+  "totalCount": 2
+}
+```
+
+## Notes
+
+- The example shows theme rows. When `themes` is set, `subDataPoints` is empty and each prompt appears in `nestedDataPoints` with its own scores.
+- Lower `rank` is better.

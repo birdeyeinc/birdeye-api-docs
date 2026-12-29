@@ -1,0 +1,61 @@
+---
+title: "Get AI Search Location Field Accuracy"
+description: "Compare the business profile of one location with the values each AI site shows, field by field."
+---
+
+```
+get_search_ai_location_field_accuracy
+```
+
+## Description
+
+Compare the business profile of one location with the values each AI site shows, field by field.
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in MM/DD/YYYY format. |
+| `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
+| `businessNumber` | integer | Yes | — | Location number to report on. Use [`get_child_locations`](/mcp/tools/business/get-child-locations) to find it. |
+| `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
+
+## Returns
+
+- businessId, accountId: the location and account the values belong to
+- `fieldsList[]`: one entry per profile field with fieldName and `data[]`, one entry per source ("On Birdeye" or the AI site) with fieldValue and matchingStatus
+
+## Example Usage
+
+```
+Which details does ChatGPT get wrong for this location?
+```
+
+```
+Compare our business profile with what AI sites show for location 1234567890
+```
+
+## Example Response
+
+```json
+{
+  "businessId": 100001,
+  "accountId": 100000,
+  "fieldsList": [
+    {
+      "fieldName": "Phone number",
+      "data": [
+        {
+          "source": "On Birdeye",
+          "fieldValue": "(555) 010-0100"
+        },
+        {
+          "source": "ChatGPT",
+          "fieldValue": "(555) 010-0100",
+          "matchingStatus": 1
+        }
+      ]
+    }
+  ]
+}
+```

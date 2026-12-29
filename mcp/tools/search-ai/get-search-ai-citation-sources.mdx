@@ -1,0 +1,68 @@
+---
+title: "Get AI Search Citation Sources"
+description: "Get the sources an AI site uses to generate its answers, sorted by the number of unique pages cited."
+---
+
+```
+get_search_ai_citation_sources
+```
+
+## Description
+
+Returns the sources an AI site uses to generate its answers, sorted by the number of unique pages cited.
+
+To list the cited URLs for each prompt, use [`get_search_ai_citations`](/mcp/tools/search-ai/get-search-ai-citations).
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in MM/DD/YYYY format. |
+| `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
+| `aiModel` | string | Yes | — | AI site to report on — `"CHATGPT"`, `"GEMINI"` or `"PERPLEXITY"`. |
+| `businessNumbers` | list[integer] | No | All | Specific location numbers to scope the report to. If omitted, all accessible locations are used. |
+| `themes` | list[string] | No | All | AI Search theme names. Use [`get_search_ai_configuration`](/mcp/tools/search-ai/get-search-ai-configuration) to discover themes. |
+| `search` | string | No | — | Return only sources matching this text. |
+| `sortOrder` | string | No | `"desc"` | `"desc"` (default, most pages first) or `"asc"`. |
+| `startIndex` | integer | No | `0` | 0-based page number (`0` is the first page, `1` the second). |
+| `pageSize` | integer | No | `25` | Number of sources per page. |
+| `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
+
+## Returns
+
+- `citations[]`: one entry per source with citationSource (name), sourceType, domain, uniquePages (number of pages cited) and aiShareOfVoice (percentage)
+- totalCount: number of matching sources
+
+## Example Usage
+
+```
+What sources does ChatGPT use to answer questions about us?
+```
+
+```
+Which domains have the most pages cited by Gemini?
+```
+
+## Example Response
+
+```json
+{
+  "citations": [
+    {
+      "citationSource": "Acme Dental",
+      "sourceType": "Your Website",
+      "uniquePages": 12,
+      "aiShareOfVoice": "21.6%",
+      "domain": "acmedental.example.com"
+    },
+    {
+      "citationSource": "Bright Smiles",
+      "sourceType": "Competitor",
+      "uniquePages": 9,
+      "aiShareOfVoice": "18.0%",
+      "domain": "brightsmiles.example.com"
+    }
+  ],
+  "totalCount": 2
+}
+```

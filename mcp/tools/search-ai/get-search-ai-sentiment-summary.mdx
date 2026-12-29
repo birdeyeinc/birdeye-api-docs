@@ -1,0 +1,73 @@
+---
+title: "Get AI Search Sentiment Summary"
+description: "Get the overall AI Search sentiment score and the score per AI site - how positively AI sites describe the business."
+---
+
+```
+get_search_ai_sentiment_summary
+```
+
+## Description
+
+Returns the overall AI Search sentiment score and the score per AI site - how positively AI sites describe the business.
+
+For the strengths, weaknesses, opportunities and threats behind it, use [`get_search_ai_sentiment_report`](/mcp/tools/search-ai/get-search-ai-sentiment-report).
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in MM/DD/YYYY format. |
+| `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
+| `businessNumbers` | list[integer] | No | All | Specific location numbers to scope the report to. If omitted, all accessible locations are used. |
+| `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
+
+## Returns
+
+- summary.`actual[]`: one entry (label, value) for "Overall Summary" and each AI site (percentage)
+- dateDiff, groupByType: number of days covered and bucket size used
+
+## Example Usage
+
+```
+What is our sentiment score on AI sites?
+```
+
+```
+Which AI site is most negative about us?
+```
+
+## Example Response
+
+```json
+{
+  "summary": {
+    "actual": [
+      {
+        "label": "Overall Summary",
+        "value": 82.1
+      },
+      {
+        "label": "ChatGPT",
+        "value": 88.0
+      },
+      {
+        "label": "Gemini",
+        "value": 74.5
+      },
+      {
+        "label": "Perplexity",
+        "value": 83.8
+      }
+    ],
+    "compare": []
+  },
+  "dataPoints": [],
+  "dateDiff": 29,
+  "groupByType": "month"
+}
+```
+
+## Notes
+
+- Use [`get_search_ai_sentiment_report`](/mcp/tools/search-ai/get-search-ai-sentiment-report) for the strengths, weaknesses, opportunities, and threats behind the score.

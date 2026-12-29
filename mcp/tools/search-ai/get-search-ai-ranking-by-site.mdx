@@ -1,0 +1,56 @@
+---
+title: "Get AI Search Ranking by Site"
+description: "Compare how each AI site ranks the business, with perception, alignment and confidence scores."
+---
+
+```
+get_search_ai_ranking_by_site
+```
+
+## Description
+
+Compare how each AI site ranks the business, with perception, alignment and confidence scores.
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in MM/DD/YYYY format. |
+| `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
+| `businessNumbers` | list[integer] | No | All | Specific location numbers to scope the report to. If omitted, all accessible locations are used. |
+| `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
+
+## Returns
+
+- `rankingDetails[]`: one entry per AI site with aiSite, perception, alignment and confidence
+
+## Example Usage
+
+```
+Which AI site ranks us best?
+```
+
+```
+Compare our perception scores on ChatGPT and Gemini
+```
+
+## Example Response
+
+```json
+{
+  "rankingDetails": [
+    {
+      "aiSite": "ChatGPT",
+      "perception": 84,
+      "alignment": 78,
+      "confidence": 90
+    },
+    {
+      "aiSite": "Gemini",
+      "perception": 79,
+      "alignment": 73,
+      "confidence": 85
+    }
+  ]
+}
+```

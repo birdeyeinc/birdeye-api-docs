@@ -1,0 +1,75 @@
+---
+title: "Get AI Search Citation Ranking"
+description: "Get the websites an AI site cites most in each theme, including where the business's own website ranks."
+---
+
+```
+get_search_ai_citation_ranking
+```
+
+## Description
+
+Returns the websites an AI site cites most in each theme, including where the business's own website ranks.
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in MM/DD/YYYY format. |
+| `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
+| `aiModel` | string | Yes | — | AI site to report on — `"CHATGPT"`, `"GEMINI"` or `"PERPLEXITY"`. |
+| `businessNumbers` | list[integer] | No | All | Specific location numbers to scope the report to. If omitted, all accessible locations are used. |
+| `search` | string | No | — | Return only themes matching this text. |
+| `sortOrder` | string | No | `"asc"` | `"asc"` (default, A to Z by theme) or `"desc"`. |
+| `startIndex` | integer | No | `0` | 0-based page number (`0` is the first page, `1` the second). |
+| `pageSize` | integer | No | `25` | Number of themes per page. |
+| `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
+
+## Returns
+
+- `themes[]`: one entry per theme with * theme: theme name * `positions[]`: rank, competitor (name), domain and isMyBusiness (true for your own business)
+- totalThemes: number of matching themes
+
+## Example Usage
+
+```
+Which websites does Gemini cite most for each theme?
+```
+
+```
+Where does our website rank for citations on ChatGPT?
+```
+
+## Example Response
+
+```json
+{
+  "themes": [
+    {
+      "theme": "Dental implants",
+      "positions": [
+        {
+          "rank": 1,
+          "competitor": "Acme Dental",
+          "domain": "acmedental.example.com",
+          "isMyBusiness": true
+        },
+        {
+          "rank": 2,
+          "competitor": "Bright Smiles",
+          "domain": "brightsmiles.example.com",
+          "isMyBusiness": false
+        },
+        {
+          "rank": 3,
+          "competitor": "City Dental Care",
+          "domain": "citydental.example.com",
+          "isMyBusiness": false
+        }
+      ],
+      "prompts": []
+    }
+  ],
+  "totalThemes": 1
+}
+```

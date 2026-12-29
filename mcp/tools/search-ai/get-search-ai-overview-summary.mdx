@@ -1,0 +1,79 @@
+---
+title: "Get AI Search Overview Summary"
+description: "Get the overall AI Search score of the business along with the metrics behind it: visibility, citation share, rank and sentiment."
+---
+
+```
+get_search_ai_overview_summary
+```
+
+## Description
+
+Returns the overall AI Search score of the business along with the metrics behind it: visibility, citation share, rank and sentiment.
+
+Use this first for a general question about AI Search performance.
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in MM/DD/YYYY format. |
+| `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
+| `businessNumbers` | list[integer] | No | All | Specific location numbers to scope the report to. If omitted, all accessible locations are used. |
+| `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
+
+## Returns
+
+- `dataPoints[]`: one entry per period; each `actual` object holds label, startDate, endDate and `subDataPoints[]` (label, value) for "Your Score", "Visibility score", "Citation share", "Rank" (lower is better) and "Sentiment score"
+- dateDiff, groupByType: number of days covered and bucket size used
+
+## Example Usage
+
+```
+What is my AI Search score?
+```
+
+```
+Give me a summary of our AI Search performance last month
+```
+
+## Example Response
+
+```json
+{
+  "summary": {},
+  "dataPoints": [
+    {
+      "actual": {
+        "label": "Sep 1, 2026",
+        "startDate": "09/01/2026",
+        "endDate": "09/30/2026",
+        "subDataPoints": [
+          {
+            "label": "Your Score",
+            "value": 58.4
+          },
+          {
+            "label": "Visibility score",
+            "value": 43.9
+          },
+          {
+            "label": "Citation share",
+            "value": 21.6
+          },
+          {
+            "label": "Rank",
+            "value": 3
+          },
+          {
+            "label": "Sentiment score",
+            "value": 82.1
+          }
+        ]
+      }
+    }
+  ],
+  "dateDiff": 29,
+  "groupByType": "day"
+}
+```

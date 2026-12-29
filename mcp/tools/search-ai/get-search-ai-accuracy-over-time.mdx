@@ -1,0 +1,95 @@
+---
+title: "Get AI Search Accuracy Over Time"
+description: "Get the trend of business information accuracy across AI sites."
+---
+
+```
+get_search_ai_accuracy_over_time
+```
+
+## Description
+
+Returns the trend of business information accuracy across AI sites.
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in MM/DD/YYYY format. |
+| `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
+| `businessNumbers` | list[integer] | No | All | Specific location numbers to scope the report to. If omitted, all accessible locations are used. |
+| `groupByType` | string | No | `"month"` | Bucket size — `"week"`, `"month"`, `"quarter"` or `"year"`. |
+| `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
+
+## Returns
+
+- `dataPoints[]`: one entry per period; each `actual` object holds the period (label) and `subDataPoints[]` (label, value) with the accuracy percentages
+- dateDiff, groupByType: number of days covered and bucket size used
+
+## Example Usage
+
+```
+Is our AI Search accuracy improving?
+```
+
+```
+Show accuracy by month for the last 6 months
+```
+
+## Example Response
+
+```json
+{
+  "summary": {},
+  "dataPoints": [
+    {
+      "actual": {
+        "label": "Aug 2026",
+        "subDataPoints": [
+          {
+            "label": "Average Accuracy",
+            "value": 76
+          },
+          {
+            "label": "ChatGPT",
+            "value": 80
+          },
+          {
+            "label": "Gemini",
+            "value": 72
+          },
+          {
+            "label": "Perplexity",
+            "value": 76
+          }
+        ]
+      }
+    },
+    {
+      "actual": {
+        "label": "Sep 2026",
+        "subDataPoints": [
+          {
+            "label": "Average Accuracy",
+            "value": 80
+          },
+          {
+            "label": "ChatGPT",
+            "value": 85
+          },
+          {
+            "label": "Gemini",
+            "value": 75
+          },
+          {
+            "label": "Perplexity",
+            "value": 80
+          }
+        ]
+      }
+    }
+  ],
+  "dateDiff": 60,
+  "groupByType": "month"
+}
+```

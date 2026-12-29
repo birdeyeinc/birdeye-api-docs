@@ -1,0 +1,74 @@
+---
+title: "Get AI Search Ranking Summary"
+description: "Get the average rank of the business in AI answers with its perception, alignment and confidence scores."
+---
+
+```
+get_search_ai_ranking_summary
+```
+
+## Description
+
+Returns the average rank of the business in AI answers with its perception, alignment and confidence scores.
+
+Use a date range covering one calendar month. To see the trend, call this tool once per month.
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in MM/DD/YYYY format. |
+| `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
+| `businessNumbers` | list[integer] | No | All | Specific location numbers to scope the report to. If omitted, all accessible locations are used. |
+| `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
+
+## Returns
+
+- `dataPoints[]`: one entry; its `actual` object holds the month (label) and `subDataPoints[]` (labelKey, value) for "avgRank", "perception", "alignment" and "confidence"
+- dateDiff, groupByType: number of days covered and bucket size used
+
+## Example Usage
+
+```
+What is our average rank in AI answers?
+```
+
+```
+How confident are AI sites when they recommend us?
+```
+
+## Example Response
+
+```json
+{
+  "summary": {},
+  "dataPoints": [
+    {
+      "actual": {
+        "label": "Sep 2026",
+        "totalCount": 0,
+        "subDataPoints": [
+          {
+            "labelKey": "avgRank",
+            "value": 3
+          },
+          {
+            "labelKey": "perception",
+            "value": 82
+          },
+          {
+            "labelKey": "alignment",
+            "value": 76
+          },
+          {
+            "labelKey": "confidence",
+            "value": 88
+          }
+        ]
+      }
+    }
+  ],
+  "dateDiff": 29,
+  "groupByType": "month"
+}
+```

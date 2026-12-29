@@ -1,0 +1,50 @@
+---
+title: "Get AI Search Ranking by Theme"
+description: "Get the business's ranking on an AI site for each theme and prompt."
+---
+
+```
+get_search_ai_ranking_by_theme
+```
+
+## Description
+
+Returns the business's ranking on an AI site for each theme and prompt.
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in MM/DD/YYYY format. |
+| `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
+| `aiModel` | string | Yes | — | AI site to report on — `"CHATGPT"`, `"GEMINI"` or `"PERPLEXITY"`. |
+| `businessNumbers` | list[integer] | No | All | Specific location numbers to scope the report to. If omitted, all accessible locations are used. |
+| `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
+
+## Returns
+
+- `rankingDetails[]`: ranking details for each theme
+- totalThemes: number of themes
+
+## Example Usage
+
+```
+Which themes do we rank best for on ChatGPT?
+```
+
+```
+Show our Gemini ranking by theme
+```
+
+## Example Response
+
+```json
+{
+  "rankingDetails": [],
+  "totalThemes": 0
+}
+```
+
+## Notes
+
+- The example shows a response with no ranking data.

@@ -1,0 +1,52 @@
+---
+title: "Get AI Search Ranking Signals"
+description: "Get the top signals that influence the business's ranking on an AI site."
+---
+
+```
+get_search_ai_ranking_signals
+```
+
+## Description
+
+Returns the top signals that influence the business's ranking on an AI site.
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in MM/DD/YYYY format. |
+| `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
+| `aiModel` | string | Yes | — | AI site to report on — `"CHATGPT"`, `"GEMINI"` or `"PERPLEXITY"`. |
+| `businessNumbers` | list[integer] | No | All | Specific location numbers to scope the report to. If omitted, all accessible locations are used. |
+| `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
+
+## Returns
+
+- `signals[]`: the signals that influence the ranking
+- totalsignals: number of signals found
+- totalUnverifiedSignals: number of signals that are not verified
+
+## Example Usage
+
+```
+What signals influence our ranking on ChatGPT?
+```
+
+```
+What is helping us rank on Gemini?
+```
+
+## Example Response
+
+```json
+{
+  "signals": [],
+  "totalUnverifiedSignals": 0,
+  "totalsignals": 0
+}
+```
+
+## Notes
+
+- The example shows a response with no signals.

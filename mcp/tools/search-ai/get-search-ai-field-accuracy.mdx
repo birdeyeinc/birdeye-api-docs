@@ -1,0 +1,99 @@
+---
+title: "Get AI Search Field Accuracy"
+description: "Get the accuracy of each business field (business name, full address, phone number, hours of operation, website link) per AI site."
+---
+
+```
+get_search_ai_field_accuracy
+```
+
+## Description
+
+Returns the accuracy of each business field (business name, full address, phone number, hours of operation, website link) per AI site.
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in MM/DD/YYYY format. |
+| `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
+| `businessNumbers` | list[integer] | No | All | Specific location numbers to scope the report to. If omitted, all accessible locations are used. |
+| `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
+
+## Returns
+
+- summary.`actual[]`: one entry (label, value) per field with its overall accuracy (percentage of locations where the field is accurate)
+- `dataPoints[]`: one entry per field; each `actual` object holds the field name (label) and `subDataPoints[]` (label, value) per AI site
+- dateDiff, groupByType: number of days covered and bucket size used
+
+## Example Usage
+
+```
+Which business fields do AI sites get wrong?
+```
+
+```
+Are our hours of operation correct on ChatGPT?
+```
+
+## Example Response
+
+```json
+{
+  "summary": {
+    "actual": [
+      {
+        "label": "Phone number",
+        "value": 96
+      },
+      {
+        "label": "Hours of operation",
+        "value": 58
+      }
+    ],
+    "compare": []
+  },
+  "dataPoints": [
+    {
+      "actual": {
+        "label": "Phone number",
+        "subDataPoints": [
+          {
+            "label": "ChatGPT",
+            "value": 100
+          },
+          {
+            "label": "Gemini",
+            "value": 92
+          },
+          {
+            "label": "Perplexity",
+            "value": 96
+          }
+        ]
+      }
+    },
+    {
+      "actual": {
+        "label": "Hours of operation",
+        "subDataPoints": [
+          {
+            "label": "ChatGPT",
+            "value": 62
+          },
+          {
+            "label": "Gemini",
+            "value": 54
+          },
+          {
+            "label": "Perplexity",
+            "value": 58
+          }
+        ]
+      }
+    }
+  ],
+  "dateDiff": 29,
+  "groupByType": "month"
+}
+```

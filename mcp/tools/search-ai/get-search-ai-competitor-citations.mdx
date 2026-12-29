@@ -1,0 +1,73 @@
+---
+title: "Get AI Search Competitor Citations"
+description: "Compare how often an AI site cites the business's website and competitor websites, month by month."
+---
+
+```
+get_search_ai_competitor_citations
+```
+
+## Description
+
+Compare how often an AI site cites the business's website and competitor websites, month by month.
+
+## Parameters
+
+| Parameter | Type | Required | Default | Description |
+|---|---|---|---|---|
+| `startDate` | string | Yes | — | Start date in MM/DD/YYYY format. |
+| `endDate` | string | Yes | — | End date in MM/DD/YYYY format. AI Search data is collected per run, so use full calendar months. Call [`get_search_ai_available_runs`](/mcp/tools/search-ai/get-search-ai-available-runs) to see which months have data. |
+| `aiModel` | string | Yes | — | AI site to report on — `"CHATGPT"`, `"GEMINI"` or `"PERPLEXITY"`. |
+| `businessNumbers` | list[integer] | No | All | Specific location numbers to scope the report to. If omitted, all accessible locations are used. |
+| `themes` | list[string] | No | All | AI Search theme names. Use [`get_search_ai_configuration`](/mcp/tools/search-ai/get-search-ai-configuration) to discover themes. |
+| `viewReportType` | string | No | `"LOCATION_LEVEL"` | Report level — `"LOCATION_LEVEL"` or `"ACCOUNT_LEVEL"`. |
+
+## Returns
+
+- `dataPoints[]`: one entry per month; each `actual` object holds the month (label) and `subDataPoints[]` with one entry per website: label (business name), domain, rank, count (number of citations), value (citation share percentage) and myBusiness (true for your own website)
+
+## Example Usage
+
+```
+Which competitor websites does ChatGPT cite most?
+```
+
+```
+How does our citation share compare to competitors on Gemini?
+```
+
+## Example Response
+
+```json
+{
+  "dataPoints": [
+    {
+      "actual": {
+        "label": "Sep 2026",
+        "shortLabel": "Sep 2026",
+        "startDate": "09/01/2026",
+        "endDate": "09/30/2026",
+        "subDataPoints": [
+          {
+            "label": "Acme Dental (You)",
+            "value": 21.6,
+            "myBusiness": true,
+            "rank": 1,
+            "count": 42,
+            "domain": "acmedental.example.com",
+            "percentageValue": 21.6
+          },
+          {
+            "label": "Bright Smiles",
+            "value": 18.0,
+            "rank": 2,
+            "count": 35,
+            "domain": "brightsmiles.example.com",
+            "percentageValue": 18.0
+          }
+        ]
+      }
+    }
+  ]
+}
+```
