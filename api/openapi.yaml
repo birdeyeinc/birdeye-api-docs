@@ -17473,7 +17473,7 @@ paths:
                   to: "+15555550100"
                   callerNumber: "+15555550101"
                   location:
-                    businessNumber: 755009344
+                    businessNumber: 755009345
                     name: Example Dental - Downtown
                   language: en
                   intents: []
@@ -17548,7 +17548,7 @@ paths:
         > __Note__
         > - Send either `startDate` and `endDate`, or a `callId` or `sessionId`. Every filter you send must match.
         > - Dates are read in the account's time zone. Both days are included, and the range can be at most 31 days.
-        > - Only phone calls are returned by default. Use `channels` to include text and webchat sessions.
+        > - All locations of the account are returned by default. Use `businessNumbers` to get only some of them.
         > - Only the first 10,000 matching calls can be read, so `offset` plus `size` must not exceed 10,000. Use a shorter date range for more.
         > - The outcome is added shortly after a call ends. Export recent days again and update your records by `callId`.
         > - `null` means the value is not known.
@@ -17574,7 +17574,8 @@ paths:
           type: string
       - name: x-business-number
         in: header
-        description: Business number of your Birdeye account.
+        description: Business number of your Birdeye account. The API key must belong
+          to this account.
         required: true
         example: '755009344'
         schema:
@@ -17596,8 +17597,8 @@ paths:
             example:
               startDate: 12/28/2026
               endDate: 12/28/2026
-              channels:
-              - CALL
+              businessNumbers:
+              - 755009345
               offset: 0
               size: 100
   "/v1/messenger/calls/{callId}/recording":
@@ -17709,7 +17710,8 @@ paths:
           type: string
       - name: x-business-number
         in: header
-        description: Business number of your Birdeye account.
+        description: Business number of your Birdeye account. The API key must belong
+          to this account.
         required: true
         example: '755009344'
         schema:
@@ -17760,6 +17762,13 @@ paths:
                     message: Invalid API key
         '404':
           description: Not Found. The account has no transcript for this call.
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/CallErrorResponse"
+              example:
+                code: 404
+                message: Transcript not found
         '429':
           description: Too Many Requests
           content:
@@ -17826,7 +17835,8 @@ paths:
           type: string
       - name: x-business-number
         in: header
-        description: Business number of your Birdeye account.
+        description: Business number of your Birdeye account. The API key must belong
+          to this account.
         required: true
         example: '755009344'
         schema:
