@@ -17446,6 +17446,391 @@ paths:
                 phone: "(650)492-3456"
                 email: abc@test.com
               excludeCampaignMessages: 1
+  "/v1/messenger/calls/export":
+    post:
+      responses:
+        '200':
+          description: OK. When no call matches, `calls` is empty and `totalCalls`
+            is 0.
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/CallExportResponse"
+              example:
+                totalCalls: 1
+                offset: 0
+                size: 100
+                hasMore: false
+                calls:
+                - callId: CA00000000000000000000000000000001
+                  sessionId: 8f14e45f-ceea-367f-a27f-c790a5b1c0de
+                  channel: CALL
+                  direction: inbound
+                  startTime: '2026-12-28T10:15:00-05:00'
+                  endTime: '2026-12-28T10:18:20-05:00'
+                  totalDurationSeconds: 200
+                  from: "+15555550101"
+                  to: "+15555550100"
+                  callerNumber: "+15555550101"
+                  location:
+                    businessNumber: 755009344
+                    name: Example Dental - Downtown
+                  language: en
+                  intents: []
+                  outcome: Rescheduled
+                  subOutcome:
+                  transferredToHuman: false
+                  humanAttended:
+                  appointmentAction: rescheduled
+                  summary: The caller moved a cleaning appointment to Friday.
+                  recordingAvailable: true
+                  transcriptAvailable: true
+                  faqGap: false
+        '400':
+          description: Bad Request. A field is missing or invalid; `message` says
+            which.
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/CallErrorResponse"
+              example:
+                code: 3003
+                message: The date range must not exceed 31 days
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              x-apiary-response-models:
+              - "$ref": "#/components/schemas/1161Model"
+              - "$ref": "#/components/schemas/1167Model"
+              x-apiary-response-examples:
+                error_1161:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+                error_1167:
+                  value:
+                    code: 1167
+                    message: API key is missing
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+        '503':
+          description: Service Unavailable. Some call data could not be read, so nothing
+            is returned instead of incomplete data. Try again later.
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/CallErrorResponse"
+              example:
+                code: 503
+                message: Call data is temporarily unavailable, please retry
+      summary: Export Calls
+      operationId: exportCalls
+      description: |-
+        Returns one record for each call handled by the front desk AI agent, oldest first, with its outcome, summary and other details.
+
+        > __Note__
+        > - Send either `startDate` and `endDate`, or a `callId` or `sessionId`. Every filter you send must match.
+        > - Dates are read in the account's time zone. Both days are included, and the range can be at most 31 days.
+        > - Only phone calls are returned by default. Use `channels` to include text and webchat sessions.
+        > - Only the first 10,000 matching calls can be read, so `offset` plus `size` must not exceed 10,000. Use a shorter date range for more.
+        > - The outcome is added shortly after a call ends. Export recent days again and update your records by `callId`.
+        > - `null` means the value is not known.
+
+        To get the audio or the conversation text of a call, pass its `callId` to Get Call Recording or Get Call Transcript.
+      tags:
+      - Conversation
+      parameters:
+      - name: Accept
+        in: header
+        description: Preferred response media type.
+        required: false
+        example: application/json
+        schema:
+          type: string
+          default: application/json
+      - name: x-api-key
+        in: header
+        description: API key of your Birdeye account.
+        required: true
+        example: YOUR_API_KEY
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        description: Business number of your Birdeye account.
+        required: true
+        example: '755009344'
+        schema:
+          type: string
+      - name: Content-Type
+        in: header
+        description: Media type of the JSON request body.
+        required: false
+        example: application/json
+        schema:
+          type: string
+          default: application/json
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              "$ref": "#/components/schemas/CallExportRequest"
+            example:
+              startDate: 12/28/2026
+              endDate: 12/28/2026
+              channels:
+              - CALL
+              offset: 0
+              size: 100
+  "/v1/messenger/calls/{callId}/recording":
+    get:
+      responses:
+        '200':
+          description: OK. The body is the audio file itself.
+          content:
+            audio/mpeg:
+              schema:
+                type: string
+                format: binary
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              x-apiary-response-models:
+              - "$ref": "#/components/schemas/1161Model"
+              - "$ref": "#/components/schemas/1167Model"
+              x-apiary-response-examples:
+                error_1161:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+                error_1167:
+                  value:
+                    code: 1167
+                    message: API key is missing
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '404':
+          description: Not Found. The account has no recording for this call.
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/CallErrorResponse"
+              example:
+                code: 404
+                message: Recording not found
+        '410':
+          description: Gone. The recording has been deleted.
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/CallErrorResponse"
+              example:
+                code: 410
+                message: Recording no longer available
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+        '500':
+          description: Internal Server Error. The recording could not be read. Try
+            again later.
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/CallErrorResponse"
+              example:
+                code: 500
+                message: Failed to load recording
+      summary: Get Call Recording
+      operationId: getCallRecording
+      description: |-
+        Downloads the audio of one phone call. The response is the audio file, not a link, so save the response body to a file.
+
+        > __Note__
+        > - Call this only when Export Calls returns `recordingAvailable` as `true`.
+        > - Each request returns one recording and counts towards your API key's rate limit.
+        > - Recordings can contain personal and health information. Store them securely and limit who can listen to them.
+      tags:
+      - Conversation
+      parameters:
+      - name: callId
+        in: path
+        description: The `callId` returned by Export Calls.
+        required: true
+        example: CA00000000000000000000000000000001
+        schema:
+          type: string
+      - name: Accept
+        in: header
+        description: Preferred response media type. Errors are always returned as
+          JSON.
+        required: false
+        example: audio/mpeg
+        schema:
+          type: string
+          default: audio/mpeg
+      - name: x-api-key
+        in: header
+        description: API key of your Birdeye account.
+        required: true
+        example: YOUR_API_KEY
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        description: Business number of your Birdeye account.
+        required: true
+        example: '755009344'
+        schema:
+          type: string
+  "/v1/messenger/calls/{callId}/transcript":
+    get:
+      responses:
+        '200':
+          description: OK
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/CallTranscriptResponse"
+              example:
+                callSid: CA00000000000000000000000000000001
+                transcript:
+                - role: agent
+                  message: Thank you for calling Example Dental. How can I help you?
+                  timeInCallSecs: 0
+                - role: user
+                  message: I need to move my cleaning to Friday.
+                  timeInCallSecs: 4
+                offset: 0
+                limit: 20
+                total: 2
+        '401':
+          description: Unauthorized
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/1161Model"
+              x-apiary-response-models:
+              - "$ref": "#/components/schemas/1161Model"
+              - "$ref": "#/components/schemas/1167Model"
+              x-apiary-response-examples:
+                error_1161:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+                error_1167:
+                  value:
+                    code: 1167
+                    message: API key is missing
+              examples:
+                response:
+                  value:
+                    code: 1161
+                    message: Invalid API key
+        '404':
+          description: Not Found. The account has no transcript for this call.
+        '429':
+          description: Too Many Requests
+          content:
+            application/json:
+              schema:
+                "$ref": "#/components/schemas/89Model"
+              examples:
+                response:
+                  value:
+                    code: 89
+                    message: Rate limit exceeded
+      summary: Get Call Transcript
+      operationId: getCallTranscript
+      description: |-
+        Returns what the caller and the AI agent said during one phone call, in order.
+
+        > __Note__
+        > - Call this only when Export Calls returns `transcriptAvailable` as `true`.
+        > - Only phone calls are supported. Text and webchat sessions return 404.
+        > - 20 messages are returned by default. While `offset` plus `limit` is less than `total`, increase `offset` to get the rest.
+        > - Transcripts can contain personal and health information. Store them securely and limit who can read them.
+      tags:
+      - Conversation
+      parameters:
+      - name: callId
+        in: path
+        description: The `callId` returned by Export Calls.
+        required: true
+        example: CA00000000000000000000000000000001
+        schema:
+          type: string
+      - name: offset
+        in: query
+        description: Number of messages to skip.
+        required: false
+        example: 0
+        schema:
+          type: integer
+          minimum: 0
+          default: 0
+      - name: limit
+        in: query
+        description: Number of messages to return.
+        required: false
+        example: 20
+        schema:
+          type: integer
+          minimum: 1
+          default: 20
+      - name: Accept
+        in: header
+        description: Preferred response media type.
+        required: false
+        example: application/json
+        schema:
+          type: string
+          default: application/json
+      - name: x-api-key
+        in: header
+        description: API key of your Birdeye account.
+        required: true
+        example: YOUR_API_KEY
+        schema:
+          type: string
+      - name: x-business-number
+        in: header
+        description: Business number of your Birdeye account.
+        required: true
+        example: '755009344'
+        schema:
+          type: string
   "/v1/subscriptions/subscribe":
     post:
       responses:
@@ -33838,6 +34223,219 @@ components:
               - 68767cb39ebf51000815ab39
               - 68767cb39ebf51000815ab39
   schemas:
+    CallErrorResponse:
+      type: object
+      properties:
+        code:
+          type: integer
+          description: Error code.
+        message:
+          type: string
+          description: Reason for the error.
+    CallExportRequest:
+      type: object
+      properties:
+        startDate:
+          type: string
+          description: First day to export, by call start time, in MM/DD/YYYY format.
+            Required unless `callId` or `sessionId` is sent.
+        endDate:
+          type: string
+          description: Last day to export, included, in MM/DD/YYYY format. Always sent
+            together with `startDate`.
+        callId:
+          type: string
+          description: Returns only this call. No dates are needed.
+        sessionId:
+          type: string
+          description: Returns only this session. No dates are needed.
+        businessNumbers:
+          type: array
+          description: Business numbers of the locations to include. Leave empty for
+            all locations.
+          items:
+            type: integer
+            format: int64
+        channels:
+          type: array
+          description: Channels to include. When empty, only `CALL` is returned, or
+            any channel when `callId` or `sessionId` is sent.
+          items:
+            type: string
+            enum:
+            - CALL
+            - TEXT
+            - WEBCHAT
+        direction:
+          type: string
+          description: Direction to include. Leave empty for both.
+          enum:
+          - inbound
+          - outbound
+        offset:
+          type: integer
+          description: Number of calls to skip.
+          minimum: 0
+          default: 0
+        size:
+          type: integer
+          description: Number of calls to return.
+          minimum: 1
+          maximum: 500
+          default: 100
+    CallExportResponse:
+      type: object
+      properties:
+        totalCalls:
+          type: integer
+          description: Number of calls that match the filters, across all pages.
+        offset:
+          type: integer
+          description: Number of calls skipped.
+        size:
+          type: integer
+          description: Requested page size.
+        hasMore:
+          type: boolean
+          description: Whether there are more calls after this page.
+        calls:
+          type: array
+          description: Calls on this page, oldest first.
+          items:
+            "$ref": "#/components/schemas/CallExportRecord"
+    CallExportRecord:
+      type: object
+      properties:
+        callId:
+          type: string
+          description: Unique ID of the call. For text and webchat it is the session
+            ID.
+        sessionId:
+          type: string
+          nullable: true
+          description: ID of the session the call belongs to.
+        channel:
+          type: string
+          nullable: true
+          description: "`CALL`, `TEXT` or `WEBCHAT`."
+        direction:
+          type: string
+          description: "`inbound` or `outbound`."
+        startTime:
+          type: string
+          nullable: true
+          description: Start time in ISO 8601 format, with the location's UTC offset.
+        endTime:
+          type: string
+          nullable: true
+          description: End time in ISO 8601 format, with the location's UTC offset.
+        totalDurationSeconds:
+          type: integer
+          nullable: true
+          description: Duration of the conversation with the AI agent, in seconds.
+        from:
+          type: string
+          nullable: true
+          description: Number the call was made from.
+        to:
+          type: string
+          nullable: true
+          description: Number that was called.
+        callerNumber:
+          type: string
+          nullable: true
+          description: Caller's number as presented. Null for outbound calls.
+        location:
+          type: object
+          description: Birdeye location of the call.
+          properties:
+            businessNumber:
+              type: integer
+              format: int64
+              description: Business number of the location.
+            name:
+              type: string
+              description: Name of the location.
+        language:
+          type: string
+          nullable: true
+          description: Language of the conversation.
+        intents:
+          type: array
+          description: Reason for the call. Empty when it was not classified.
+          items:
+            type: string
+        outcome:
+          type: string
+          nullable: true
+          description: Result of the call, for example `Scheduled`, `Rescheduled`,
+            `Cancelled`, `Information provided`, `Human transfer`, `Action pending`,
+            `Incomplete interaction` or `Other`.
+        subOutcome:
+          type: string
+          nullable: true
+          description: More detail about the outcome, for example `Call attended` or
+            `Payment and billing`.
+        transferredToHuman:
+          type: boolean
+          nullable: true
+          description: Whether the outcome is a transfer to a person. Null when the
+            call has no outcome yet.
+        humanAttended:
+          type: string
+          nullable: true
+          description: "`ATTENDED` or `MISSED` for a transferred call, otherwise null."
+        appointmentAction:
+          type: string
+          nullable: true
+          description: "`booked`, `rescheduled` or `cancelled`, based on the conversation.
+            It is not a confirmation from the scheduling system."
+        summary:
+          type: string
+          nullable: true
+          description: Summary of the call.
+        recordingAvailable:
+          type: boolean
+          description: Whether Get Call Recording can return the audio of this call.
+        transcriptAvailable:
+          type: boolean
+          description: Whether a transcript is stored. Get Call Transcript returns it
+            for phone calls only.
+        faqGap:
+          type: boolean
+          nullable: true
+          description: Whether the caller asked something the AI agent did not answer.
+            Null when it is not known.
+    CallTranscriptResponse:
+      type: object
+      properties:
+        callSid:
+          type: string
+          description: The `callId` you requested.
+        transcript:
+          type: array
+          description: Messages in the order they were said.
+          items:
+            type: object
+            properties:
+              role:
+                type: string
+                description: "`agent` for the AI agent, `user` for the caller."
+              message:
+                type: string
+                description: What was said.
+              timeInCallSecs:
+                type: integer
+                description: Seconds from the start of the call.
+        offset:
+          type: integer
+          description: Number of messages skipped.
+        limit:
+          type: integer
+          description: Requested number of messages.
+        total:
+          type: integer
+          description: Number of messages in the transcript.
     '89': {}
     '400': {}
     '1001': {}

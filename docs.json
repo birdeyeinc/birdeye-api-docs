@@ -483,7 +483,10 @@
                 "collapsed": true,
                 "pages": [
                   "api/conversation/overview",
-                  "api/conversation/list-conversations"
+                  "api/conversation/list-conversations",
+                  "api/conversation/export-calls",
+                  "api/conversation/get-call-recording",
+                  "api/conversation/get-call-transcript"
                 ],
                 "icon": "comments"
               },
